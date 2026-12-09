@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-shop-store
+type: location
+name: Storeroom
+parent: bf-shop
+description: Crates, sacks and barrels, a ladder to the loft.
+contents:
+  - id: bf-orr-crate
+    type: loot
+    name: Master Orr's order
+    container: a crate marked ORR — HILLS
+    items:
+      - name: Miner's pick
+        quantity: 4
+        catalog: srd-5.2:miner-s-pick
+      - name: Lantern, hooded
+        quantity: 2
+        catalog: srd-5.2:lantern-hooded
+shape: |
+  ....
+  .B..
+  .A..
+legend:
+  A: bf-p-shop-store
+  B: bf-orr-crate
+origin:
+  x: 0
+  y: 0

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-w-guardroom
+type: passage
+name: Guard room door
+a: bf-w-gallery
+b: bf-w-guardroom
+nature: door
+closure: open

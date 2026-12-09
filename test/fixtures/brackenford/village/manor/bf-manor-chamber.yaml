@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-chamber
+type: location
+name: Lady's chamber
+parent: bf-manor-upper
+description: A great curtained bed, a writing desk, a sword on the wall above the fireplace.
+contents:
+  - id: bf-corva-sword
+    type: loot
+    name: Lady Corva's sword
+    items:
+      - name: Longsword
+        catalog: srd-5.2:longsword
+        notes: Her late husband's; she would never part with it.
+shape: |
+  B.....
+  ......
+  .....A
+  ......
+  ......
+  ......
+legend:
+  A: bf-p-manor-chamber
+  B: bf-corva-sword
+origin:
+  x: 0
+  y: 3

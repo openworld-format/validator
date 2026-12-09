@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-fields
+type: location
+name: The open vale
+parent: bf-vale
+description: Rolling pasture cropped short by sheep, stone walls half-swallowed by turf, and the river glinting between alders.
+contents:
+  - id: bf-wenna
+    type: npc
+    name: Old Wenna
+    role: shepherd
+    catalog: srd-5.2:commoner
+    attitude: friendly
+    description: A small, weathered woman in a sheepskin coat, with a crook taller than herself and three black-and-white dogs.
+    personality: Talks to her dogs more than to people. Knows every hex of the vale and every rumour in it.
+    goals: Keep her flock out of the brake, where things have been taking sheep.
+    contents:
+      - id: bf-wenna-hut
+        type: fixture
+        name: Wenna's hut
+        description: A turf-roofed hut with a fold of drystone walls. A pot of mutton stew is always on.
+  - id: bf-mill
+    type: fixture
+    name: Fenwick's mill
+    description: A timber watermill on the river, its wheel turning slowly. Flour dust hangs in the doorway.
+    interactions: The miller sells flour and lets travellers sleep in the loft for a copper.
+  - id: bf-fenwick
+    type: npc
+    name: Tobias Fenwick
+    role: miller
+    catalog: srd-5.2:commoner
+    attitude: neutral
+    where: at the mill
+    personality: Floury, suspicious, fair in his dealings.
+    goals: Have the river cleared of the drowned tree jamming his race.
+  - id: bf-watchtower
+    type: fixture
+    name: Ruined watchtower
+    description: The stump of a round tower, two storeys left of four, ivy to the top. It overlooks the road for miles in both directions.
+    interactions: A DC 12 Wisdom (Survival) check finds a recent campfire and boot prints on the upper floor.
+    contents:
+      - id: bf-lookouts
+        type: mob
+        name: Bandit lookouts
+        creatures:
+          - name: Bandit
+            count: 2
+            catalog: srd-5.2:bandit
+        behavior: Watch the road and signal the band with a mirror. They run rather than fight.
+        presence: by day
+        contents:
+          - id: bf-lookout-purse
+            type: loot
+            coins:
+              sp: 14
+              cp: 30
+            items:
+              - name: Signal mirror
+                value: 5 gp
+  - id: bf-stones
+    type: fixture
+    name: The Nine Maidens
+    description: A ring of nine standing stones on a low rise, each leaning a little toward the centre.
+    interactions: At dawn, the shadow of the tallest stone points toward the hills to the north-east.
+  - id: bf-off-road-fields
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  ............~...
+  >..A........~....
+  ..........B~....
+  >...........~....
+  ........
+  >        ...~....
+  ...........~....
+  >....C.....~...D.
+legend:
+  A: bf-wenna
+  B: bf-mill
+  C: bf-watchtower
+  D: bf-stones
+terrain:
+  "~": shallow-water
+origin:
+  x: 4
+  y: 4

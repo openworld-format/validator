@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-caves-1
+type: location
+name: Upper caves
+parent: bf-caves
+access: passages
+description: Natural caverns of wet limestone, joined by low openings.
+grid:
+  size: 10
+  unit: ft
+conditions:
+  - darkness

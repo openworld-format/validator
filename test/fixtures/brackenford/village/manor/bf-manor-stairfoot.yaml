@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-stairfoot
+type: location
+name: Cellar stair
+parent: bf-manor-cellar
+description: The foot of the stair, damp and cold, a lamp on a hook.
+shape: |
+  ..D...
+  B.....
+  B....C
+  ....A.
+  ......
+legend:
+  A: bf-p-manor-stair-down
+  B: bf-p-manor-wine
+  C: bf-p-manor-storeroom
+  D: bf-p-manor-vault
+origin:
+  x: 6
+  y: 9

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-steward-room
+type: location
+name: Steward's chamber
+parent: bf-manor-upper
+description: "A narrow room kept very neat: one chair, one bed, a locked chest."
+contents:
+  - id: bf-venn-chest
+    type: loot
+    container: a locked chest at the foot of the bed
+    coins:
+      gp: 180
+    items:
+      - name: Letter of credit on a city bank
+        value: 300 gp
+    contents:
+      - id: bf-venn-letter
+        type: document
+        name: A letter to the steward
+        form: letter
+        text: Venn — your share for the month, as agreed. Keep the Lady at her horses and away from my hill. The work goes well; we are nearly through. — O.
+shape: |
+  ......
+  ......
+  A.....
+  ......
+  .....B
+legend:
+  A: bf-p-manor-steward
+  B: bf-venn-chest
+origin:
+  x: 12
+  y: 9

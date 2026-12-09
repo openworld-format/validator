@@ -1,0 +1,37 @@
+{
+  "name": "openworld-validator",
+  "version": "0.1.0",
+  "description": "Checks OpenWorld Format (.owf) worlds against the spec: JSON Schemas plus every validation rule and warning, for an .owf file or a YAML folder. CLI and library.",
+  "license": "MIT",
+  "author": "Gavrilo Bozovic",
+  "homepage": "https://openworld.observer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gavrilo-bozovic/openworld-validator.git"
+  },
+  "bugs": "https://github.com/gavrilo-bozovic/openworld-validator/issues",
+  "keywords": ["openworld-format", "owf", "ttrpg", "tabletop-rpg", "dungeon-master", "validator", "linter", "json-schema"],
+  "type": "module",
+  "main": "./src/index.js",
+  "bin": { "openworld-validator": "bin/openworld-validator.js" },
+  "exports": {
+    ".": "./src/index.js",
+    "./node": "./src/node.js",
+    "./schema/world.schema.json": "./schema/world.schema.json",
+    "./schema/file.schema.json": "./schema/file.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "bin", "schema", "README.md", "LICENSE", "CHANGELOG.md"],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "schemas": "cp ../dungeon-maker/schema/world.schema.json ../dungeon-maker/schema/file.schema.json schema/"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "openworld-core": "^0.1.0",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=20.10"
+  }
+}

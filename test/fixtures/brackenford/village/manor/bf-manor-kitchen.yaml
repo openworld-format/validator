@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-kitchen
+type: location
+name: Manor kitchen
+parent: bf-manor-ground
+description: A big kitchen with two hearths, copper pans, and a scullery maid scrubbing.
+contents:
+  - id: bf-manor-cook
+    type: npc
+    name: Hester
+    role: cook
+    catalog: srd-5.2:commoner
+    attitude: friendly
+    personality: Gossips about everyone above stairs.
+shape: |
+  ......
+  ......
+  ..B...
+  A.....
+  ......
+  ......
+legend:
+  A: bf-p-manor-kitchen
+  B: bf-manor-cook
+origin:
+  x: 12
+  y: 8

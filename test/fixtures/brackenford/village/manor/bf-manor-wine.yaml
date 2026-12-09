@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-wine
+type: location
+name: Wine cellar
+parent: bf-manor-cellar
+description: Racks of dusty bottles and three great casks.
+contents:
+  - id: bf-casks
+    type: fixture
+    name: Three great casks
+    description: One of them sounds hollow when knocked.
+shape: |
+  ......
+  .....A
+  .....A
+  BBB...
+  ......
+legend:
+  A: bf-p-manor-wine
+  B: bf-casks
+origin:
+  x: 0
+  y: 9

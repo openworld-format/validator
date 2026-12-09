@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-common
+type: location
+name: Common room
+parent: bf-inn-ground
+description: |-
+  > [!read]
+  > A low smoky hall with a great hearth, long tables scarred by knives, and a bar of dark oak along one wall. A dozen locals look up as you come in, then back to their ale.
+contents:
+  - id: bf-bryn
+    type: npc
+    name: Bryn Halloway
+    role: innkeeper
+    catalog: srd-5.2:commoner
+    attitude: friendly
+    description: A broad, bald man with a leather apron and a voice that carries over any noise.
+    personality: Cheerful, nosy, generous with credit to people he likes.
+    goals: Keep the inn full. He has not been paid for a month of meals by Master Orr's diggers.
+    contents:
+      - id: bf-bryn-keys
+        type: loot
+        items:
+          - name: Bryn's key ring
+            notes: Opens his room and the strongbox in it.
+  - id: bf-inn-service
+    type: service
+    name: The Ford & Lantern
+    hours: dawn to midnight
+    offers:
+      - name: Ale, a mug
+        price: 4 cp
+      - name: Hot meal
+        price: 3 sp
+      - name: Bed for the night
+        price: 5 sp
+      - name: Good room, with breakfast
+        price: 1 gp
+      - name: Stabling and feed
+        price: 5 sp
+  - id: bf-inn-regulars
+    type: npc
+    name: The regulars
+    role: villagers
+    catalog: srd-5.2:commoner
+    attitude: neutral
+    description: Farmers and drovers at the long tables, arguing about sheep prices.
+  - id: bf-hearth
+    type: fixture
+    name: The great hearth
+    description: Big enough to roast an ox. Two dogs sleep in front of it.
+shape: |
+  ..B.....
+  ......EC
+  ........
+  G.F.....
+  .......D
+  ........
+  ....A...
+legend:
+  A: bf-p-inn-door
+  B: bf-p-inn-kitchen
+  C: bf-p-inn-snug
+  D: bf-p-inn-stable-door
+  E: bf-bryn
+  F: bf-inn-regulars
+  G: bf-hearth
+origin:
+  x: 0
+  y: 4

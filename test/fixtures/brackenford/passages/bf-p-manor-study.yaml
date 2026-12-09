@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-manor-study
+type: passage
+name: Study door
+a: bf-manor-entrance
+b: bf-manor-study
+nature: door
+closure: locked
+lock:
+  skill: Dexterity (Thieves' Tools)
+  dc: 15
+key:
+  - bf-steward-keys

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-house-tamsin
+type: location
+name: Widow Tamsin's cottage
+parent: bf-lane
+description: A tidy cottage with herbs drying under the eaves and a cat on the step.
+contents:
+  - id: bf-tamsin
+    type: npc
+    name: Widow Tamsin
+    role: herbalist and midwife
+    catalog: srd-5.2:commoner
+    attitude: friendly
+    personality: Brisk, kind, sees everything from her window.
+    goals: Find out why her nephew stopped writing after he went digging in the hills.
+  - id: bf-tamsin-herbs
+    type: service
+    name: Remedies
+    offers:
+      - name: Healer's kit
+        price: 5 gp
+        catalog: srd-5.2:healer-s-kit
+      - name: Antitoxin
+        price: 50 gp
+        catalog: srd-5.2:antitoxin

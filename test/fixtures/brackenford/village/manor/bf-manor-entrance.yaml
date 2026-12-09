@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-entrance
+type: location
+name: Entrance hall
+parent: bf-manor-ground
+description: |-
+  > [!read]
+  > A cold hall of chequered stone with antlers on the walls and a portrait of a woman in armour over the cold fireplace.
+shape: |
+  ..AA..
+  ......
+  B....C
+  B.....
+  ......
+  .DDDD.
+legend:
+  A: bf-p-manor-door
+  B: bf-p-manor-hall
+  C: bf-p-manor-study
+  D: bf-p-manor-back
+origin:
+  x: 6
+  y: 3

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-t-bandits
+type: mob
+name: Road bandits
+creatures:
+  - name: Bandit
+    count: 4
+    catalog: srd-5.2:bandit
+  - name: Bandit Captain
+    catalog: srd-5.2:bandit-captain
+behavior: Block the road with a felled tree and ask for a toll of 5 gp a head. Fight only if refused, and scatter when the captain falls.
+template: true

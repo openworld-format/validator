@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-ground
+type: location
+name: Ground floor
+parent: bf-manor
+access: passages

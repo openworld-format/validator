@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-corridor
+type: location
+name: Upper corridor
+parent: bf-inn-upper
+description: A creaking corridor with a runner of faded carpet.
+shape: |
+  ...B....AAAA
+  .C...D...E..
+legend:
+  A: bf-p-inn-landing
+  B: bf-p-inn-bryn
+  C: bf-p-inn-room-1
+  D: bf-p-inn-room-2
+  E: bf-p-inn-room-3
+origin:
+  x: 0
+  y: 4

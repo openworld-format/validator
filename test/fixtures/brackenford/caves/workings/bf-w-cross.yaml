@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-cross
+type: location
+name: Cross passage
+parent: bf-caves-2
+description: A narrow passage going south, cut more carefully than the rest, toward an iron door.
+contents:
+  - id: bf-w-pit
+    type: trap
+    name: Pit
+    trigger: the third flagstone from the iron door
+    detect:
+      skill: Wisdom (Perception)
+      dc: 13
+    disarm:
+      skill: Dexterity (Thieves' Tools)
+      dc: 13
+    save:
+      skill: Dexterity
+      dc: 13
+    effect: "A 20 ft pit: 2d6 bludgeoning damage."
+    armed: true
+    resets: true
+shape: |
+  AAA
+  ...
+  ...
+  ...
+  ...
+  ...
+  .C.
+  ...
+  .B.
+legend:
+  A: bf-p-w-cross
+  B: bf-p-w-iron-door
+  C: bf-w-pit
+origin:
+  x: 10
+  y: 7

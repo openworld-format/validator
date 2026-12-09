@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-landing
+type: location
+name: Landing
+parent: bf-inn-upper
+description: The top of the stair, with a window over the green.
+shape: |
+  ....
+  ..A.
+  ....
+  BBBB
+legend:
+  A: bf-p-inn-stair
+  B: bf-p-inn-landing
+origin:
+  x: 8
+  y: 0

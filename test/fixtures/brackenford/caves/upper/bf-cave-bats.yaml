@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-cave-bats
+type: location
+name: Bat roost
+parent: bf-caves-1
+description: "A high cavern whose ceiling moves: thousands of bats. The floor is deep in guano."
+contents:
+  - id: bf-bats
+    type: mob
+    name: Bat swarm
+    creatures:
+      - name: Swarm of Bats
+        count: 2
+        catalog: srd-5.2:swarm-of-bats
+    behavior: Erupts at any bright light or loud noise, then scatters.
+shape: |
+  A...
+  >..D.B
+  .....
+  >C..
+legend:
+  A: bf-p-c1-mouth-bats
+  B: bf-p-c1-bats-spiders
+  C: bf-p-c1-bats-pool
+  D: bf-bats
+origin:
+  x: 7
+  y: 2

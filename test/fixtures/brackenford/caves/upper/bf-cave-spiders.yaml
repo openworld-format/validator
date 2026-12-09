@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-cave-spiders
+type: location
+name: Spider gallery
+parent: bf-caves-1
+description: A dry side cavern hung with old webs, thick as sailcloth, and the husks of things caught in them.
+contents:
+  - id: bf-cave-spiders-mob
+    type: mob
+    name: Giant spiders
+    creatures:
+      - name: Giant Spider
+        count: 2
+        catalog: srd-5.2:giant-spider
+    behavior: Hide in the webs above the crawl and drop on whoever comes through.
+  - id: bf-web-husk
+    type: loot
+    container: "a husk in the webs: a digger who wandered"
+    coins:
+      sp: 9
+    items:
+      - name: Miner's pick
+        catalog: srd-5.2:miner-s-pick
+    contents:
+      - id: bf-husk-token
+        type: document
+        name: A wage token
+        form: token
+        text: "A lead token stamped O and a number: 7."
+shape: |2
+   A.C
+  >..B.
+  ...
+legend:
+  A: bf-p-c1-bats-spiders
+  B: bf-cave-spiders-mob
+  C: bf-web-husk
+origin:
+  x: 11
+  y: 4

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-cave-pool
+type: location
+name: The black pool
+parent: bf-caves-1
+description: |-
+  > [!read]
+  > The cavern floor drops into still black water. Your light does not reach the bottom.
+contents:
+  - id: bf-pool-ooze
+    type: mob
+    name: Gray ooze
+    creatures:
+      - name: Gray Ooze
+        catalog: srd-5.2:gray-ooze
+    behavior: Lies on the ledge looking like wet rock.
+  - id: bf-pool-trap
+    type: trap
+    name: Slick ledge
+    trigger: crossing the pool's edge without care
+    detect:
+      skill: Wisdom (Perception)
+      dc: 12
+    save:
+      skill: Dexterity
+      dc: 12
+    effect: The creature slides into the deep water and must swim.
+shape: |
+  > ...
+  .C~~DA
+  >.~==B.
+   .~.
+legend:
+  A: bf-p-c1-bats-pool
+  B: bf-p-c1-pool-grotto
+  C: bf-pool-ooze
+  D: bf-pool-trap
+terrain:
+  "~": shallow-water
+  =: deep-water
+origin:
+  x: 2
+  y: 5

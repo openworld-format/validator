@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-vale
+type: location
+name: The Bracken Vale
+description: "A long green vale between wooded hills: pasture and bracken around a single road, a quick shallow river running north to south, and the Greywood closing in on every side."
+notes: Hexes are half a mile across. On foot, the party crosses 2 hexes an hour on the road or in the open vale, 1 hex an hour through the bracken brake or the Greywood.
+grid:
+  size: 0.5
+  unit: mi

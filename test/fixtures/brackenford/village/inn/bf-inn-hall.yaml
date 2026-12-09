@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-hall
+type: location
+name: Back hall
+parent: bf-inn-ground
+description: A narrow hall with a wooden stair to the upper floor and a side door onto the green.
+shape: |
+  ....
+  ..C.
+  ...A
+  .B..
+legend:
+  A: bf-p-inn-side-door
+  B: bf-p-inn-snug-hall
+  C: bf-p-inn-stair
+origin:
+  x: 8
+  y: 0

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-back
+type: location
+name: Back passage
+parent: bf-manor-ground
+description: A stone passage with a stair going up and another going down to the cellars.
+shape: |
+  .AAAA.
+  ......
+  C.D..B
+  ....E.
+  ......
+legend:
+  A: bf-p-manor-back
+  B: bf-p-manor-kitchen
+  C: bf-p-manor-servants
+  D: bf-p-manor-stair-up
+  E: bf-p-manor-stair-down
+origin:
+  x: 6
+  y: 9

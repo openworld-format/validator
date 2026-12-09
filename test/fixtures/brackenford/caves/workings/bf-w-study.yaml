@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-study
+type: location
+name: Hidden study
+parent: bf-caves-2
+description: A small cell with a desk, a cot, a locked coffer and shelves of notebooks.
+contents:
+  - id: bf-orr-coffer
+    type: loot
+    container: a locked iron coffer
+    coins:
+      gp: 310
+      pp: 20
+    items:
+      - name: Spellbook
+        notes: "Orr's: Burning Hands, Detect Magic, Mage Armor, Misty Step, Hold Person, Animate Dead."
+      - name: Wand of Magic Missiles
+        catalog: srd-5.2:wand-of-magic-missiles
+        rarity: uncommon
+  - id: bf-orr-journal
+    type: document
+    name: Orr's journal
+    form: journal
+    text: "The hill is hollow, as the old maps said. Below the silver, the stone sings. Six diggers spent this month; the steward wants more gold, the smith more iron. Patience: three more yards."
+shape: |
+  .C...B
+  ......
+  A.....
+  ......
+  ......
+  ......
+legend:
+  A: bf-p-w-study
+  B: bf-orr-coffer
+  C: bf-orr-journal
+origin:
+  x: 22
+  y: 16

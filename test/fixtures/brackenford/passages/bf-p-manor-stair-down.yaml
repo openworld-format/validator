@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-manor-stair-down
+type: passage
+name: Cellar stair
+a: bf-manor-back
+b: bf-manor-stairfoot
+nature: stairs
+side_a:
+  direction: down
+side_b:
+  direction: up

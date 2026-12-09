@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-t-spiders
+type: mob
+name: Giant spiders
+creatures:
+  - name: Giant Spider
+    count: 2
+    catalog: srd-5.2:giant-spider
+behavior: Wait in the canopy and drop on the last in line.
+template: true

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-t-off-road
+type: encounter-table
+name: Off the road
+die: d8
+when: Once per 4 hours of travel off the road; an encounter on 1–2 on a d6, then roll here.
+entries:
+  - range: 1
+    text: A wolf pack on a fresh trail.
+    mob: bf-t-wolves
+  - range: 2
+    text: A wild boar, rooting; it charges if approached.
+    mob: bf-t-boar
+  - range: 3
+    text: A shepherd's lost ewe, caught in a bramble. Old Wenna pays a silver piece to have it back.
+  - range: 4
+    text: Hunters from the manor, with two hounds. They ask whether the party has seen a white stag.
+  - range: 5
+    text: "A sudden squall: rain for an hour, visibility one hex, the river rises."
+  - range: 6
+    text: A cairn of old stones, with a copper coin left on top. Whoever takes it is followed by crows for a day.
+  - range: 7
+    text: Giant spiders, if in the forest; otherwise tracks of something large dragged toward the hills.
+    mob: bf-t-spiders
+  - range: 8
+    text: "A hare, a hawk, a fox: nothing at all, and the quiet of the vale."
+template: true

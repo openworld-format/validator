@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-w-collapse
+type: passage
+name: Collapsed drift
+a: bf-w-gallery
+b: bf-w-collapse
+nature: opening

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-w-stairhead
+type: passage
+name: Stair room
+a: bf-w-stairhead
+b: bf-w-gallery
+nature: opening

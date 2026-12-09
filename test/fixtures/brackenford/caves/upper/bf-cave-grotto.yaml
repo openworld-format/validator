@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-cave-grotto
+type: location
+name: Fungus grotto
+parent: bf-caves-1
+description: A low grotto where fallen rock is furred with pale fungus that glows faintly.
+contents:
+  - id: bf-grotto-rats
+    type: mob
+    name: Giant rats
+    creatures:
+      - name: Giant Rat
+        count: 5
+        catalog: srd-5.2:giant-rat
+    behavior: Swarm whatever is weakest; flee from fire.
+shape: |
+  > ..
+  A.::.
+  >.::.B
+   C..
+legend:
+  A: bf-p-c1-pool-grotto
+  B: bf-p-c1-grotto-dig
+  C: bf-grotto-rats
+terrain:
+  ":": difficult
+origin:
+  x: 7
+  y: 7

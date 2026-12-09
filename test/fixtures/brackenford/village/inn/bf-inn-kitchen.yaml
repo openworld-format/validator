@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-kitchen
+type: location
+name: Kitchen
+parent: bf-inn-ground
+description: "Hot and steamy: a bread oven, a spit, copper pots, and Ma Petch shouting at a boy."
+contents:
+  - id: bf-ma-petch
+    type: npc
+    name: Ma Petch
+    role: cook
+    catalog: srd-5.2:commoner
+    attitude: neutral
+    personality: Fierce, flour to the elbows, soft on stray children.
+shape: |
+  .....
+  ..C.B
+  .....
+  ..A..
+legend:
+  A: bf-p-inn-kitchen
+  B: bf-p-inn-pantry
+  C: bf-ma-petch
+origin:
+  x: 0
+  y: 0

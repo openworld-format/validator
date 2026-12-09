@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-green
+type: location
+name: The Green
+parent: bf-village
+description: |-
+  > [!read]
+  > A square of cropped grass with a stone well in the middle and an old oak at the north end. Geese wander between the market posts.
+contents:
+  - id: bf-well
+    type: fixture
+    name: The well
+    description: A round stone well with a slate roof and a bucket on a chain.
+    interactions: The water is cold and good. A coin dropped in takes a long time to land.
+  - id: bf-oak
+    type: fixture
+    name: The Moot Oak
+    description: A vast oak where the village meets to settle disputes. Ribbons hang from its lower branches.
+  - id: bf-notice-board
+    type: fixture
+    name: Notice board
+    description: A board under a little roof, by the well, covered in notices.
+    contents:
+      - id: bf-notice-wolves
+        type: document
+        name: "Notice: wolves"
+        form: notice
+        text: BY ORDER OF THE LADY OF BRACKEN HALL. A bounty of 2 gold pieces is paid for every wolf's tail brought to the Steward. Shepherds are to fold their flocks by nightfall.
+      - id: bf-notice-help
+        type: document
+        name: "Notice: help wanted"
+        form: notice
+        text: Strong backs wanted for digging work in the hills. Good pay, paid weekly. Ask at the Ford & Lantern for Master Orr's man.
+shape: |
+  ..............
+  E.............
+  ......C.......
+  ..............
+  ..............
+  ......B.D.....
+  ..............
+  ..............
+  ..............
+  ..AAAAAAAAAA..
+legend:
+  A: bf-p-green-street
+  B: bf-well
+  C: bf-oak
+  D: bf-notice-board
+  E: bf-p-inn-side-door
+origin:
+  x: 14
+  y: 3

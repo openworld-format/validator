@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-c1-bats-pool
+type: passage
+name: Slope down
+a: bf-cave-bats
+b: bf-cave-pool
+nature: opening

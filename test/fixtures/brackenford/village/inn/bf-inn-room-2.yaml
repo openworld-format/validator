@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-room-2
+type: location
+name: Guest room 2
+parent: bf-inn-upper
+description: A good bed with a feather mattress, for those who pay for it.
+shape: |
+  .A..
+  ....
+  ....
+  ....
+  ....
+legend:
+  A: bf-p-inn-room-2
+origin:
+  x: 4
+  y: 6

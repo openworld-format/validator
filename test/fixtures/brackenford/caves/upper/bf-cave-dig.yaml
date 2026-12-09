@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-cave-dig
+type: location
+name: The dig
+parent: bf-caves-1
+description: |-
+  > [!read]
+  > Here the cave changes: the walls are cut square, there are pick marks on the rock, and a stair of dressed stone goes down into a black doorway.
+contents:
+  - id: bf-dig-goblins
+    type: mob
+    name: Hired goblins
+    creatures:
+      - name: Goblin Warrior
+        count: 3
+        catalog: srd-5.2:goblin-warrior
+    behavior: Paid to guard the stair. They demand a password ("Deeper") and fight if they don't hear it.
+    contents:
+      - id: bf-goblin-pay
+        type: loot
+        coins:
+          sp: 18
+        items:
+          - name: Lead wage tokens stamped O
+            quantity: 3
+shape: |
+  >AB
+  .C.
+  >..
+legend:
+  A: bf-p-c1-grotto-dig
+  B: bf-dig-goblins
+  C: bf-p-cave-stair
+origin:
+  x: 12
+  y: 9

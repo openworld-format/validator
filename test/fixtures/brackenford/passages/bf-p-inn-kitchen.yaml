@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-inn-kitchen
+type: passage
+name: Kitchen door
+a: bf-inn-common
+b: bf-inn-kitchen
+nature: door
+closure: open

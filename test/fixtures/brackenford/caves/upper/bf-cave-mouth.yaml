@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-cave-mouth
+type: location
+name: Cave mouth
+parent: bf-caves-1
+description: |-
+  > [!read]
+  > Behind a curtain of bracken the hillside opens into a low cave. Daylight reaches a few yards in; beyond, the floor slopes down into the dark and the air smells of wet stone.
+shape: |2
+   ...
+  >.B.A.
+  ....
+  > ..
+legend:
+  A: bf-p-c1-mouth-bats
+  B: bf-p-cave-mouth
+origin:
+  x: 3
+  y: 0

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-bryn
+type: location
+name: Bryn's room
+parent: bf-inn-upper
+description: "The innkeeper's own room: a big bed, a strongbox, a portrait of a stern woman."
+contents:
+  - id: bf-strongbox
+    type: loot
+    container: an iron strongbox under the bed
+    coins:
+      gp: 62
+      sp: 140
+    items:
+      - name: Silver locket
+        value: 25 gp
+shape: |
+  ........
+  .B......
+  ........
+  ...A....
+legend:
+  A: bf-p-inn-bryn
+  B: bf-strongbox
+origin:
+  x: 0
+  y: 0

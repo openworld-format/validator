@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-forecourt
+type: location
+name: Forecourt
+parent: bf-manor-ground
+description: Raked gravel between the gates and the front steps, with a mounting block and two clipped yews.
+contents:
+  - id: bf-manor-guards
+    type: mob
+    name: Manor guards
+    creatures:
+      - name: Guard
+        count: 2
+        catalog: srd-5.2:guard
+    behavior: Polite, bored, and loyal to the Lady. They turn away anyone without business at the Hall.
+shape: |
+  ........AA........
+  ........C.C.......
+  ........BB........
+legend:
+  A: bf-p-manor-gates
+  B: bf-p-manor-door
+  C: bf-manor-guards
+origin:
+  x: 0
+  y: 0

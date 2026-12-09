@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-library
+type: location
+name: Library
+parent: bf-manor-upper
+description: Three walls of books, a globe, a telescope at the window pointed at the hills.
+contents:
+  - id: bf-telescope
+    type: fixture
+    name: Telescope
+    description: A brass telescope on a tripod, pointed at the north-east hills.
+    interactions: Through it, on a clear night, a light can be seen moving on a hillside where no one lives.
+shape: |
+  .....B
+  ......
+  A.....
+  ......
+  ......
+  ......
+legend:
+  A: bf-p-manor-library
+  B: bf-telescope
+origin:
+  x: 12
+  y: 3

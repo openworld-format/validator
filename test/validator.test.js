@@ -1,0 +1,99 @@
+// The schemas reject known bad files and accept good ones; the rules catch broken worlds.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { validate, validateFile } from "../src/index.js";
+import { validateFolder } from "../src/node.js";
+
+const bad = {
+  "unknown key": { id: "x", type: "location", colour: "red" },
+  "nested parent": { id: "x", type: "location", contents: [{ id: "y", type: "clue", content: "c", parent: "x" }] },
+  "location nested": { id: "x", type: "location", contents: [{ id: "y", type: "location" }] },
+  "bad direction": { id: "p", type: "passage", a: "a", b: "b", side_a: { direction: "north" } },
+  "bad id": { id: "Salle A", type: "location" },
+  "mob without creatures": { id: "m", type: "mob", parent: "x" },
+  "bad check": { id: "c", type: "clue", content: "c", discovery: { skill: "Perception" } },
+  "unknown type": { id: "x", type: "room" },
+  "passage missing b": { id: "p", type: "passage", a: "a" },
+  "side unknown key": { id: "p", type: "passage", a: "a", b: "b", side_b: { dir: "n" } },
+  "legend with built-in glyph": { id: "x", type: "location", shape: "#.#", legend: { ".": "y" } },
+  "legend with long key": { id: "x", type: "location", shape: "#ab#", legend: { ab: "y" } },
+  "tab in shape": { id: "x", type: "location", shape: "#\t#" },
+  "negative origin": { id: "x", type: "location", origin: { x: -1, y: 0 } },
+  "bad orientation": { id: "x", type: "location", orientation: { up: "ne" } },
+  "grid without unit": { id: "x", type: "location", grid: { size: 5 } },
+  "legend with > glyph": { id: "x", type: "location", shape: ".>.", legend: { ">": "y" } },
+  "a quest": { id: "q", type: "quest" },
+  "a node": { id: "n", type: "node", parent: "q" },
+  "clue with leads_to": { id: "c", type: "clue", content: "c", parent: "x", leads_to: ["n"] },
+  "clue with node": { id: "c", type: "clue", content: "c", parent: "x", node: "n" },
+  "roll table without die": { id: "t", type: "encounter-table", parent: "x", entries: [{ range: 1, text: "a" }] },
+  "document with an image": { id: "d", type: "document", parent: "x", image: "map.png" },
+  "unknown terrain kind": { id: "x", type: "location", shape: ".~.", terrain: { "~": "lava" } },
+  "terrain with a built-in glyph": { id: "x", type: "location", shape: "...", terrain: { ".": "difficult" } },
+};
+
+for (const [name, doc] of Object.entries(bad)) test(`schema rejects: ${name}`, () => assert.ok(validateFile(doc).length));
+
+const good = {
+  "sequence table": { id: "t", type: "encounter-table", parent: "x", mode: "sequence", entries: [{ text: "a" }, { text: "b" }] },
+  "shape": { id: "x", type: "location", shape: "#a#\n#.#", legend: { a: "p" }, origin: { x: 0, y: 2 }, grid: { size: 5, unit: "ft" }, orientation: { up: "e" } },
+  "event contents": { id: "e", type: "event", parent: "x", trigger: "t", contents: [{ id: "m", type: "mob", creatures: [{ name: "rat" }] }] },
+  "where and item notes": { id: "l", type: "loot", parent: "x", where: "alcove", items: [{ name: "key", notes: "opens 20" }] },
+  "key and revealed_by": { id: "p", type: "passage", a: "a", b: "b", key: ["l"], side_a: { visibility: "hidden", revealed_by: "other-side" } },
+  "document with clues": { id: "d", type: "document", parent: "x", form: "letter", text: "Meet me at dawn.", contents: [{ id: "c", type: "clue", content: "c", targets: ["n"] }] },
+  "document without text": { id: "d", type: "document", parent: "x", form: "map" },
+  "terrain": { id: "x", type: "location", shape: ".~=\n::a", legend: { a: "p" }, terrain: { "~": "shallow-water", "=": "deep-water", ":": "difficult" } },
+  "opening": { id: "p", type: "passage", a: "a", b: "b", nature: "opening" },
+  "mob carrying loot, a document and a clue": { id: "m", type: "mob", parent: "x", creatures: [{ name: "bandit", count: 3 }], contents: [
+    { id: "l", type: "loot", coins: { gp: 12 } },
+    { id: "d", type: "document", form: "letter", contents: [{ id: "c1", type: "clue", content: "c" }] },
+    { id: "c2", type: "clue", content: "who hired them" },
+  ] },
+};
+
+for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
+
+const world = (objects, version = "0.7") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const room = { id: "r", type: "location" };
+
+test("a correct world", () => {
+  const r = validate(world([room, { id: "hall", type: "location", parent: "r", shape: "...\n.D.", legend: { D: "d" } },
+    { id: "d", type: "passage", nature: "door", a: "r", b: "hall", side_a: { direction: "n" } }]));
+  assert.deepEqual(r, { errors: [], warnings: [] });
+});
+
+test("rules: broken references, two roots, a direction the plan contradicts", () => {
+  const r = validate(world([room, { id: "r2", type: "location" }, { id: "m", type: "mob", parent: "nowhere", creatures: [{ name: "rat" }] },
+    { id: "hall", type: "location", parent: "r", shape: "...\n.D.", legend: { D: "d" } },
+    { id: "d", type: "passage", a: "r", b: "hall", side_a: { direction: "n" }, side_b: { direction: "w" } }]));
+  assert.ok(r.errors.some((e) => e.includes("unknown id nowhere")));
+  assert.ok(r.errors.some((e) => e.includes("one root")));
+  assert.ok(r.errors.some((e) => e.includes("direction w but the shape of hall gives")));
+});
+
+test("stairs against a wall may go down (0.6)", () => {
+  const r = validate(world([room, { id: "c", type: "location", parent: "r" }, { id: "hall", type: "location", parent: "r", shape: "..\n.S", legend: { S: "s" } },
+    { id: "s", type: "passage", nature: "stairs", a: "hall", b: "c", side_a: { direction: "down" }, side_b: { direction: "up" } }]));
+  assert.deepEqual(r.errors, []);
+});
+
+test("an older version is reported", () => {
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.7")));
+});
+
+test("the example world, as an .owf file and as a YAML folder", () => {
+  const owf = JSON.parse(fs.readFileSync(new URL("./fixtures/brackenford.owf", import.meta.url), "utf8"));
+  assert.deepEqual(validate(owf), { errors: [], warnings: [] });
+  const r = validateFolder(new URL("./fixtures/brackenford", import.meta.url).pathname);
+  assert.deepEqual([r.errors, r.warnings], [[], []]);
+  assert.deepEqual(r.world, owf);
+});
+
+test("schema errors name the object and the attribute", () => {
+  const { errors } = validate(world([{ id: "r", type: "location", colour: "red" }, { id: "x", type: "room", parent: "r" },
+    { id: "p", type: "passage", a: "r", b: "r", side_a: { direction: "north" } }]));
+  assert.ok(errors.includes('schema: r: unknown attribute "colour"'));
+  assert.ok(errors.includes('schema: x: unknown type "room"'));
+  assert.ok(errors.some((e) => e.startsWith("schema: p.side_a.direction: must be one of")));
+});

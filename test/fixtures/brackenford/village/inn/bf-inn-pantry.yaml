@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-pantry
+type: location
+name: Pantry
+parent: bf-inn-ground
+description: Shelves of cheeses, a ham, sacks of flour and barrels of small beer.
+shape: |
+  ...
+  A..
+  ...
+  ...
+legend:
+  A: bf-p-inn-pantry
+origin:
+  x: 5
+  y: 0

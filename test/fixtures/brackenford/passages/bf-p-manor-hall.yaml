@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-manor-hall
+type: passage
+name: Hall doors
+a: bf-manor-entrance
+b: bf-manor-great-hall
+nature: door
+closure: open

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-guest
+type: location
+name: Guest chamber
+parent: bf-manor-upper
+description: A guest bed, aired and ready, and a window over the forecourt.
+shape: |
+  ......
+  ......
+  .....A
+  ......
+  ......
+legend:
+  A: bf-p-manor-guest
+origin:
+  x: 0
+  y: 9

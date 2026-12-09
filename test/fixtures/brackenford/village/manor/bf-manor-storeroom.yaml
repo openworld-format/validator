@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-storeroom
+type: location
+name: Cellar storeroom
+parent: bf-manor-cellar
+description: Sacks, salt meat on hooks, broken furniture.
+shape: |
+  ......
+  ......
+  A.....
+  ......
+  ......
+legend:
+  A: bf-p-manor-storeroom
+origin:
+  x: 12
+  y: 9

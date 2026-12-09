@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-servants
+type: location
+name: Servants' hall
+parent: bf-manor-ground
+description: A plain room with a long table, benches and a row of bells on springs.
+shape: |
+  ..B...
+  .....A
+  ......
+  ......
+legend:
+  A: bf-p-manor-servants
+  B: bf-p-manor-hall-servants
+origin:
+  x: 0
+  y: 10

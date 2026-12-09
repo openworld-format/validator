@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-brake
+type: location
+name: The bracken brake
+parent: bf-vale
+description: Bracken taller than a man, tangled with bramble and young birch, where the pasture gives up and the forest has not yet begun.
+conditions:
+  - difficult terrain
+contents:
+  - id: bf-boar
+    type: mob
+    name: Old Tusker
+    from: bf-t-boar
+    description: A huge grey boar with a torn ear, known to every farmer in the vale.
+  - id: bf-dead-traveller
+    type: loot
+    name: A dead traveller's pack
+    container: a torn leather pack, half-hidden in the bracken
+    coins:
+      gp: 3
+      sp: 11
+    items:
+      - name: Waterskin
+      - name: Rations
+        quantity: 3
+      - name: Dagger
+        catalog: srd-5.2:dagger
+    description: Bones picked clean, in rags of a good grey cloak.
+    visibility: hidden
+    discovery:
+      skill: Wisdom (Perception)
+      dc: 12
+  - id: bf-off-road-brake
+    type: encounter-table
+    name: "Off the road: the brake"
+    from: bf-t-off-road
+shape: |
+  ::::::::::::::~:::::
+  >::::::::::::::~:::::
+  ::                C:
+  >::                ::
+  :A                ::
+  >::                ::
+  ::
+  >                  ::
+  ::                ::
+  >::                ::
+  ::::::::::B:~:::::::
+  >::::::::::::~:::::::
+legend:
+  A: bf-boar
+  B: bf-dead-traveller
+  C: bf-p-cave-mouth
+terrain:
+  ":": difficult
+  "~": shallow-water
+origin:
+  x: 2
+  y: 2

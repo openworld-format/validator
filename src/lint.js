@@ -1,0 +1,164 @@
+// The rules of SPEC.md §15.2 (errors) and §15.3 (warnings), on a whole world.
+import { readWorld, older, DMShape } from "openworld-core";
+
+// the versions this validator implements, and what each one added (§16.1)
+export const VERSIONS = ["0.7"];
+const SINCE = { document: "0.2" };
+const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
+const ATTR_SINCE = { terrain: "0.4" }; // attributes added later
+
+export function lint(world, error, warn) {
+  if (!VERSIONS.includes(world.version)) warn(`version ${world.version}: this checker implements ${VERSIONS.join(" and ")}`);
+  for (const o of world.objects) if (SINCE[o.type] && older(world.version, SINCE[o.type])) error(`${o.id}: a ${o.type} needs version ${SINCE[o.type]}, the world says ${world.version}`);
+  for (const o of world.objects) for (const [k, v] of Object.entries(ATTR_SINCE)) if (o[k] !== undefined && older(world.version, v)) error(`${o.id}: ${k} needs version ${v}, the world says ${world.version}`);
+  const raw = new Map();
+  for (const o of world.objects) { if (raw.has(o.id)) error(`duplicate id ${o.id}`); raw.set(o.id, o); }
+  // template instances take their template's attributes (§11)
+  const W = readWorld(world);
+  const byId = W.byId;
+  const get = W.get;
+  const ref = (o, field, id) => { if (!byId.has(id)) error(`${o.id}.${field} -> unknown id ${id}`); return byId.get(id); };
+  const { within, inherit } = W;
+  const same = (x, y) => JSON.stringify(x ?? null) === JSON.stringify(y ?? null);
+
+  const PARENTS = {
+    location: ["location"], npc: ["location", "passage"],
+    other: ["location", "passage", "npc", "fixture", "loot", "event"],
+  };
+  PARENTS.loot = PARENTS.document = [...PARENTS.other, "mob"];
+  PARENTS.clue = [...PARENTS.other, "mob", "document"];
+  const roots = [];
+  for (const o of byId.values()) {
+    if (o.parent) ref(o, "parent", o.parent);
+    if (o.from) { const t = ref(o, "from", o.from); if (t && (!t.template || t.type !== o.type)) error(`${o.id}.from is not a ${o.type} template`); }
+    (o.targets || []).forEach((t) => ref(o, "targets", t));
+    (o.entries || []).forEach((e) => e.mob && ref(o, "entries.mob", e.mob));
+    if (o.template) { if (o.parent || raw.get(o.id).from) error(`template ${o.id} has a parent or from`); continue; }
+    const p = get(o.parent);
+    if (o.type === "passage") {
+      if (o.parent) error(`passage ${o.id} has a parent`);
+      [o.a, o.b].forEach((x) => { if (ref(o, "a/b", x) && get(x).type !== "location") error(`${o.id}: end ${x} is not a location`); });
+      if (o.a === o.b) error(`${o.id}: a and b are the same`);
+      (o.key || []).forEach((k) => ref(o, "key", k));
+      if (o.nature === "opening" && ((o.closure && o.closure !== "open") || o.lock || o.key)) warn(`${o.id}: an opening has nothing to close or lock (§9.4)`);
+      for (const s of ["side_a", "side_b"]) {
+        const rb = o[s]?.revealed_by;
+        if (rb && rb !== "other-side" && ref(o, `${s}.revealed_by`, rb) && get(rb).type !== "event") error(`${o.id}.${s}.revealed_by is not an event`);
+      }
+    } else if (!o.parent) {
+      if (o.type === "location") roots.push(o.id);
+      else error(`${o.id} has no parent`);
+    } else if (p) {
+      const ok = PARENTS[o.type] || PARENTS.other;
+      if (!ok.includes(p.type)) error(`${o.id}: a ${o.type} cannot sit in a ${p.type}`);
+      else if (PARENT_SINCE[p.type] && older(world.version, PARENT_SINCE[p.type])) error(`${o.id}: a ${o.type} in a ${p.type} needs version ${PARENT_SINCE[p.type]}, the world says ${world.version}`);
+    }
+    if (o.type === "encounter-table" && (o.mode || "roll") === "roll") {
+      if (!o.die) error(`${o.id}: a roll table needs a die`);
+      (o.entries || []).forEach((e, i) => { if (e.range === undefined) error(`${o.id}: entry ${i + 1} has no range`); });
+    }
+  }
+  if (roots.length !== 1) error(`expected one root location, found ${roots.length}: ${roots.join(", ")}`);
+  for (const o of byId.values()) {
+    if (o.parent && !o.template) {
+      const seen = new Set();
+      for (let x = o; x; x = x.parent ? get(x.parent) : null) { if (seen.has(x.id)) { error(`${o.id}: parent chain loops`); break; } seen.add(x.id); }
+    }
+  }
+
+  // shapes (§8)
+  const passages = [...byId.values()].filter((o) => o.type === "passage" && !o.template);
+  const shapes = new Map();
+  for (const loc of byId.values()) {
+    if (loc.type !== "location" || loc.template) continue;
+    if (loc.legend && !loc.shape) error(`${loc.id}: legend without shape`);
+    if (loc.terrain && !loc.shape) error(`${loc.id}: terrain without shape`);
+    if (loc.origin && !loc.shape) error(`${loc.id}: origin without shape`);
+    if (!loc.shape) continue;
+    const sh = DMShape.parse(loc.shape);
+    shapes.set(loc.id, sh);
+    const legend = loc.legend || {};
+    const terrain = loc.terrain || {};
+    // from 0.5, "_" is a road cell (§8.2)
+    const road = !older(world.version, "0.5");
+    const builtIn = (g) => DMShape.BUILT_IN.has(g) || (road && g === DMShape.ROAD);
+    const used = new Set(sh.rows.join(""));
+    for (const g of used) {
+      if (g === DMShape.SHIFT) error(`${loc.id}: "${g}" may only start a row (a shifted hex row)`);
+      else if (!builtIn(g) && !(g in legend) && !(g in terrain)) error(`${loc.id}: glyph "${g}" is not in the legend or the terrain`);
+    }
+    // hex rows alternate: shifted, plain, shifted…
+    if (sh.hex) sh.rows.forEach((r, y) => {
+      if (/\S/.test(r) && sh.marked[y] !== sh.shifted(y)) error(`${loc.id}: hex row ${y + 1} should ${sh.shifted(y) ? "" : "not "}start with ">" (shifted and plain rows alternate)`);
+    });
+    const ids = new Set();
+    for (const [g, id] of Object.entries(legend)) {
+      if ([...g].length !== 1 || builtIn(g)) error(`${loc.id}: legend key "${g}" must be one character other than . # ${road ? "_ " : ""}and space`);
+      if (!used.has(g)) error(`${loc.id}: legend glyph "${g}" is not drawn`);
+      if (ids.has(id)) error(`${loc.id}: two glyphs stand for ${id}`);
+      ids.add(id);
+      const t = ref(loc, `legend.${g}`, id);
+      if (!t) continue;
+      const ok = t.type === "passage" ? t.a === loc.id || t.b === loc.id : t.type !== "location" && within(id, loc.id);
+      if (!ok) error(`${loc.id}: legend "${g}" -> ${id}, which is neither one of its passages nor inside it`);
+    }
+    for (const g of Object.keys(terrain)) {
+      if ([...g].length !== 1 || builtIn(g) || g === DMShape.SHIFT) error(`${loc.id}: terrain key "${g}" must be one character other than . # > ${road ? "_ " : ""}and space`);
+      if (!used.has(g)) error(`${loc.id}: terrain glyph "${g}" is not drawn`);
+      if (g in legend) error(`${loc.id}: "${g}" is in both the legend and the terrain`);
+    }
+    for (const p of passages) if ((p.a === loc.id || p.b === loc.id) && !ids.has(p.id)) warn(`${loc.id}: passage ${p.id} is not in the legend`);
+    if (loc.origin) {
+      const par = get(loc.parent);
+      if (!par) error(`${loc.id}: origin on a location without parent`);
+      else {
+        if (!same(inherit(loc.id, "grid"), inherit(par.id, "grid"))) error(`${loc.id}: origin needs the same grid as ${par.id}`);
+        if (!same(inherit(loc.id, "orientation"), inherit(par.id, "orientation"))) error(`${loc.id}: origin needs the same orientation as ${par.id}`);
+        // on a parent's hex grid the odd rows are the shifted ones
+        if (sh.hex && sh.shifted(0) !== (loc.origin.y % 2 === 1)) error(`${loc.id}: origin.y ${loc.origin.y} puts its shifted rows on even rows of ${par.id} (odd rows are shifted)`);
+      }
+    }
+  }
+
+  // directions (§8.7): a corner door is settled by the other end's cell when both are placed
+  const across = W.across;
+  for (const p of passages) {
+    for (const end of ["a", "b"]) {
+      const side = p[`side_${end}`] || {};
+      const loc = get(p[end]);
+      const sh = shapes.get(p[end]);
+      const d = sh ? DMShape.derive(sh, loc.legend, p.id, inherit(loc.id, "orientation")?.up, across(p, end)) : { direction: null, reason: "absent" };
+      if (!side.direction && !d.direction) error(`${p.id}.side_${end}: no direction, and none can be derived (${sh ? d.reason : "no shape"})`);
+      else if (side.direction && d.direction && side.direction !== d.direction && !["up", "down"].includes(side.direction))
+        error(`${p.id}.side_${end}: direction ${side.direction} but the shape of ${loc.id} gives ${d.direction}`);
+    }
+  }
+
+  // siblings placed on one grid do not overlap (§8.6)
+  const byParent = new Map();
+  for (const [id, sh] of shapes) {
+    const loc = get(id);
+    if (!loc.origin) continue;
+    if (!byParent.has(loc.parent)) byParent.set(loc.parent, []);
+    byParent.get(loc.parent).push({ loc, sh });
+  }
+  for (const [parent, list] of byParent) {
+    // one kind of grid per level
+    const kinds = new Set(list.map(({ sh }) => sh.hex));
+    if (shapes.get(parent)) kinds.add(shapes.get(parent).hex);
+    if (kinds.size > 1) error(`${parent}: its placed rooms mix square and hex grids`);
+    const owner = new Map();
+    for (const { loc, sh } of list) sh.rows.forEach((r, y) => [...r].forEach((g, x) => {
+      if (!sh.inside(x, y)) return;
+      const k = `${loc.origin.x + x},${loc.origin.y + y}`;
+      if (owner.has(k)) error(`${loc.id} and ${owner.get(k)} overlap at ${k}`); else owner.set(k, loc.id);
+    }));
+  }
+
+  // warnings: the map
+  for (const loc of byId.values()) {
+    if (loc.type !== "location" || loc.template || !loc.parent) continue;
+    if (get(loc.parent)?.access === "passages" && !passages.some((p) => p.a === loc.id || p.b === loc.id || within(p.a, loc.id) || within(p.b, loc.id)))
+      warn(`${loc.id}: no passage reaches it, and ${loc.parent} is entered only through passages`);
+  }
+}

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-hall
+type: location
+name: The master's hall
+parent: bf-caves-2
+description: |-
+  > [!read]
+  > A long hall cut smooth as glass, lit by cold blue lamps. At the far end, beneath a ring of carved symbols, someone is waiting for you.
+contents:
+  - id: bf-orr
+    type: npc
+    name: Master Maelis Orr
+    role: the master of the workings
+    catalog: srd-5.2:mage
+    attitude: hostile
+    description: A tall, hollow-cheeked figure in a miner's leather coat over silk, with rings on every finger and blue fire in their eyes.
+    personality: Courteous to the point of insult; never raises their voice.
+    goals: Finish the dig and open what lies beneath the hill.
+  - id: bf-orr-acolytes
+    type: mob
+    name: Orr's acolytes
+    creatures:
+      - name: Cultist
+        count: 2
+        catalog: srd-5.2:cultist
+      - name: Cultist Fanatic
+        catalog: srd-5.2:cultist-fanatic
+    behavior: Stand between the party and their master; the fanatic casts from the back.
+  - id: bf-sigil-ring
+    type: fixture
+    name: Ring of carved symbols
+    description: A ring of symbols cut into the far wall, around a smooth patch of rock that is warm to the touch.
+shape: |
+  .......A..........
+  ........D........E
+  .............C...B
+  .................E
+  ........D.........
+  ..................
+legend:
+  A: bf-p-w-iron-door
+  B: bf-p-w-study
+  C: bf-orr
+  D: bf-orr-acolytes
+  E: bf-sigil-ring
+origin:
+  x: 4
+  y: 16

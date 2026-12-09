@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-t-wolves
+type: mob
+name: Wolf pack
+creatures:
+  - name: Wolf
+    count: 4
+    catalog: srd-5.2:wolf
+behavior: Circle at the edge of torchlight, then go for the weakest-looking. Flee once two are down.
+template: true

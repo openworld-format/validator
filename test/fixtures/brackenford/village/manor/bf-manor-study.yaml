@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-study
+type: location
+name: Steward's study
+parent: bf-manor-ground
+description: Ledgers, maps, a desk under a window, and a smell of sealing wax.
+contents:
+  - id: bf-steward
+    type: npc
+    name: Aldous Venn
+    role: steward
+    catalog: srd-5.2:noble
+    attitude: neutral
+    description: A neat man in black with silver buttons and a careful smile.
+    personality: Courteous, exact, afraid of something.
+    goals: Keep the Lady from looking too closely at the accounts.
+    contents:
+      - id: bf-steward-keys
+        type: loot
+        items:
+          - name: Steward's keys
+            notes: Open the study and the steward's chamber.
+  - id: bf-mining-lease
+    type: document
+    name: A mining lease
+    form: contract
+    text: "Lease of the mineral rights under the north-east hills of the Bracken Vale to Master M. Orr, for ten years, at a rent of one tenth of the yield. Signed: Corva Bracken. Witnessed: A. Venn."
+shape: |
+  ....C.
+  ......
+  A.B...
+  ......
+  ......
+legend:
+  A: bf-p-manor-study
+  B: bf-steward
+  C: bf-mining-lease
+origin:
+  x: 12
+  y: 3

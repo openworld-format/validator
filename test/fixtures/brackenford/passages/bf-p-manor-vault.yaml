@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-manor-vault
+type: passage
+name: Hidden door
+a: bf-manor-stairfoot
+b: bf-manor-vault
+nature: door
+side_a:
+  visibility: hidden
+  discovery:
+    skill: Wisdom (Perception)
+    dc: 15
+  label: behind a rack of empty bottles
+description: A plain oak door behind a wine rack that swings out on hidden hinges.

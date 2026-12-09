@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-church-yard-door
+type: passage
+name: Side door
+a: bf-church-nave
+b: bf-churchyard
+nature: door

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-room-3
+type: location
+name: Guest room 3
+parent: bf-inn-upper
+description: A small room over the stable, smelling of hay. Cheap.
+shape: |
+  .A..
+  ....
+  ....
+  ....
+  ....
+legend:
+  A: bf-p-inn-room-3
+origin:
+  x: 8
+  y: 6

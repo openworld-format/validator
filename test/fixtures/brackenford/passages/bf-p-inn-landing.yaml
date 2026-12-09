@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-inn-landing
+type: passage
+name: Landing
+a: bf-inn-landing
+b: bf-inn-corridor
+nature: opening

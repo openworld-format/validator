@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-church-tower
+type: location
+name: Bell tower
+parent: bf-church
+description: A ladder climbs into darkness and the slow creak of the bell rope.
+contents:
+  - id: bf-bell
+    type: fixture
+    name: The bell
+    description: An old bronze bell named Morning.
+    interactions: Rung in alarm, it brings the manor's guards in 1d4 minutes.
+shape: |
+  A.
+  .B
+  ..
+legend:
+  A: bf-p-church-tower
+  B: bf-bell
+origin:
+  x: 8
+  y: 8

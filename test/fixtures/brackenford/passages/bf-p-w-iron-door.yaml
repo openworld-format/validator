@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-w-iron-door
+type: passage
+name: Iron door
+a: bf-w-cross
+b: bf-w-hall
+nature: door
+closure: barred
+description: "An iron door barred from the far side. It opens to the right knock: three, then one."

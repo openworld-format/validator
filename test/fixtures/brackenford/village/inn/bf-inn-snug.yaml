@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-snug
+type: location
+name: The snug
+parent: bf-inn-ground
+description: A small panelled room with one table and a curtain for a door, for those who want to talk quietly.
+contents:
+  - id: bf-orrs-man
+    type: npc
+    name: Silas Crane
+    role: labour broker
+    catalog: srd-5.2:bandit
+    attitude: neutral
+    description: A thin man in a good coat, a ledger under his hand and a knife in his boot.
+    personality: Smooth, evasive about where exactly the work is.
+    goals: Hire diggers for Master Orr, and keep them from talking.
+    presence: evenings
+    contents:
+      - id: bf-crane-ledger
+        type: document
+        name: Crane's ledger
+        form: ledger
+        text: "Names, dates and sums: eleven men hired in two months, at 3 sp a day. Against six of the names, a small cross."
+shape: |
+  .B..
+  AC..
+  ....
+legend:
+  A: bf-p-inn-snug
+  B: bf-p-inn-snug-hall
+  C: bf-orrs-man
+origin:
+  x: 8
+  y: 4

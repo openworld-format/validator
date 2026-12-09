@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-guardroom
+type: location
+name: Guard room
+parent: bf-caves-2
+description: A table, stools, dice, a brazier and a rack of spears.
+contents:
+  - id: bf-w-guards
+    type: mob
+    name: Orr's guards
+    creatures:
+      - name: Bandit
+        count: 3
+        catalog: srd-5.2:bandit
+      - name: Bandit Captain
+        catalog: srd-5.2:bandit-captain
+    behavior: Dicing. One runs to warn the master at the first sign of trouble.
+    contents:
+      - id: bf-guards-purse
+        type: loot
+        coins:
+          gp: 24
+          sp: 66
+        items:
+          - name: Key to Silas Crane's room at the inn
+shape: |
+  ....A...
+  ........
+  ...B....
+  ........
+  ........
+  ........
+legend:
+  A: bf-p-w-guardroom
+  B: bf-w-guards
+origin:
+  x: 0
+  y: 7

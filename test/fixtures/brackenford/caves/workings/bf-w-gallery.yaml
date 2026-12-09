@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-gallery
+type: location
+name: Long gallery
+parent: bf-caves-2
+description: |-
+  > [!read]
+  > A straight gallery cut square through the rock, propped with new timber. Rails for ore carts run along the floor.
+shape: |
+  ..AAAA....B...........CCC...
+  ............................
+  ....D.....EEE.......F.......
+legend:
+  A: bf-p-w-stairhead
+  B: bf-p-w-ore
+  C: bf-p-w-collapse
+  D: bf-p-w-guardroom
+  E: bf-p-w-cross
+  F: bf-p-w-barracks
+origin:
+  x: 0
+  y: 4

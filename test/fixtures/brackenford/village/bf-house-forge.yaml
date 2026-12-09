@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-house-forge
+type: location
+name: The forge
+parent: bf-lane
+description: An open-fronted smithy, hot and loud, with horseshoes nailed in rows along the beam.
+contents:
+  - id: bf-garrick
+    type: npc
+    name: Garrick the smith
+    role: blacksmith
+    catalog: srd-5.2:commoner
+    attitude: neutral
+    personality: Huge, slow-spoken, proud of his work.
+    goals: Get paid by the manor for the iron he sent up to the hills last month.
+  - id: bf-forge-work
+    type: service
+    name: Smithing
+    offers:
+      - name: Shoe a horse
+        price: 1 gp
+      - name: Repair armour
+        price: a tenth of its price
+      - name: Iron spikes (10)
+        price: 1 gp
+        catalog: srd-5.2:iron-spike

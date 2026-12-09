@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-caves-2
+type: location
+name: The workings
+parent: bf-caves
+access: passages
+description: "Galleries and rooms cut square into the rock by miners: someone has been digging here for months."
+grid:
+  size: 5
+  unit: ft
+conditions:
+  - darkness

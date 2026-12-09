@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-cave-mouth
+type: passage
+name: Cave mouth
+a: bf-brake
+b: bf-cave-mouth
+nature: path
+side_a:
+  direction: down
+  visibility: hidden
+  discovery:
+    skill: Wisdom (Survival)
+    dc: 13
+    note: or following the cart tracks from the road
+  label: a cleft hidden by bracken
+side_b:
+  direction: up
+  label: out into the daylight

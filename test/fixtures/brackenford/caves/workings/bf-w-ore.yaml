@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-ore
+type: location
+name: Ore store
+parent: bf-caves-2
+description: Heaps of broken grey rock flecked with silver, and empty sacks.
+contents:
+  - id: bf-ore-ooze
+    type: mob
+    name: Ochre jelly in the ore
+    creatures:
+      - name: Gray Ooze
+        count: 2
+        catalog: srd-5.2:gray-ooze
+    behavior: Seeps out of the heaps of rock when disturbed.
+  - id: bf-silver-ore
+    type: loot
+    name: Silver ore
+    container: sacks by the door
+    items:
+      - name: Sack of silver ore
+        quantity: 6
+        value: 20 gp each
+shape: |
+  ......
+  ...B..
+  ......
+  C.A...
+legend:
+  A: bf-p-w-ore
+  B: bf-ore-ooze
+  C: bf-silver-ore
+origin:
+  x: 8
+  y: 0

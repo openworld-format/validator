@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-great-hall
+type: location
+name: Great hall
+parent: bf-manor-ground
+description: A long hall with a hammer-beam roof, a high table and faded banners of a green boar.
+contents:
+  - id: bf-lady-corva
+    type: npc
+    name: Lady Corva Bracken
+    role: lady of the manor
+    catalog: srd-5.2:noble
+    attitude: neutral
+    description: A grey-haired woman in a riding coat, with a soldier's back and a cane she does not lean on.
+    personality: Proud, direct, impatient with flattery.
+    goals: Keep her lands safe and her family's name clean; she has signed papers she did not read.
+shape: |
+  ......
+  ..C...
+  .....A
+  .....A
+  ......
+  ......
+  ..B...
+legend:
+  A: bf-p-manor-hall
+  B: bf-p-manor-hall-servants
+  C: bf-lady-corva
+origin:
+  x: 0
+  y: 3

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-stairhead
+type: location
+name: Stair foot
+parent: bf-caves-2
+description: The stair from the caves above ends in a square room with a rack of lanterns.
+contents:
+  - id: bf-lantern-rack
+    type: fixture
+    name: Lantern rack
+    description: Six hooded lanterns, two of them filled.
+shape: |
+  C...
+  .A..
+  ....
+  BBBB
+legend:
+  A: bf-p-cave-stair
+  B: bf-p-w-stairhead
+  C: bf-lantern-rack
+origin:
+  x: 2
+  y: 0

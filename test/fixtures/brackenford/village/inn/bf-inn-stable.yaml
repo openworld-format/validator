@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-inn-stable
+type: location
+name: Stable
+parent: bf-inn-ground
+description: Four stalls, a hayloft, and the inn's old grey mare. Double doors open onto the street.
+contents:
+  - id: bf-mare
+    type: fixture
+    name: Old Meg
+    description: The inn's grey mare. Bryn rents her out for 5 sp a day.
+shape: |
+  ....
+  B...
+  ..C.
+  .AA.
+legend:
+  A: bf-p-inn-stable-doors
+  B: bf-p-inn-stable-door
+  C: bf-mare
+origin:
+  x: 8
+  y: 7

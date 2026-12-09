@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-village
+type: location
+name: Brackenford
+parent: bf-fields
+description: |-
+  > [!read]
+  > Thirty houses of grey stone and thatch along a single street, a green with a well, the squat tower of a chapel, and behind its walls the slate roofs of Bracken Hall.
+notes: "About 150 people: farmers, shepherds, a smith, the miller up the river. The manor's guards keep the peace."
+grid:
+  size: 5
+  unit: ft
+contents:
+  - id: bf-market-day
+    type: event
+    name: Market day
+    trigger: Every seventh day, from dawn to noon
+    repeat: each
+    effect: "Stalls on the green: farmers, the tinker, a pie seller. Prices at Hobb's drop by a tenth, and every rumour in the vale is for sale."

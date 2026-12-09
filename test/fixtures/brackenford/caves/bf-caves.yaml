@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-caves
+type: location
+name: The Bracken Caves
+parent: bf-fields
+access: passages
+description: A cave in the north-east hills, hidden by bracken, that goes further down than anyone in the village knows.

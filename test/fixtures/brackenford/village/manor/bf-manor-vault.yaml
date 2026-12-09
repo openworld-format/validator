@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-vault
+type: location
+name: Old vault
+parent: bf-manor-cellar
+description: "A vaulted room forgotten behind the stair: the old family's strongroom, its iron-bound chests furred with dust."
+contents:
+  - id: bf-vault-chests
+    type: loot
+    container: three iron-bound chests
+    coins:
+      gp: 240
+      pp: 12
+    items:
+      - name: Silver candelabra
+        quantity: 2
+        value: 50 gp
+      - name: Family signet ring
+        value: 100 gp
+shape: |
+  BBB...
+  ......
+  ......
+  ......
+  ......
+  ..A...
+legend:
+  A: bf-p-manor-vault
+  B: bf-vault-chests
+origin:
+  x: 6
+  y: 3

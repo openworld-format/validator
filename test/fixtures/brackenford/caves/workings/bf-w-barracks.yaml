@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-barracks
+type: location
+name: Barracks
+parent: bf-caves-2
+description: Twenty bunks in rows, most of them empty. Those that are not hold men who do not wake.
+contents:
+  - id: bf-w-sleepers
+    type: mob
+    name: The diggers who do not wake
+    creatures:
+      - name: Zombie
+        count: 4
+        catalog: srd-5.2:zombie
+    behavior: Lie in their bunks until the master calls, then rise all at once.
+  - id: bf-jory
+    type: npc
+    name: Jory Pollard
+    role: digger
+    catalog: srd-5.2:commoner
+    attitude: friendly
+    description: A young man chained to the last bunk, grey with dust, still alive.
+    goals: Go home.
+shape: |
+  ....A.....
+  ..B...B...
+  ..........
+  ..........
+  ..........
+  .........C
+legend:
+  A: bf-p-w-barracks
+  B: bf-w-sleepers
+  C: bf-jory
+origin:
+  x: 16
+  y: 7

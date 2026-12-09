@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-lane
+type: location
+name: Mill Lane
+parent: bf-village
+description: A narrow lane going north between cottages toward the river path and the mill.
+shape: |
+  ___
+  ___
+  ___
+  ___
+  ___
+  ___
+  ___
+  ___
+  ___
+  ___
+  ___
+  ___
+  AAA
+legend:
+  A: bf-p-lane-street
+origin:
+  x: 39
+  y: 0
