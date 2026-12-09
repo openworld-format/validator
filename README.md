@@ -2,7 +2,7 @@
 
 Checks [OpenWorld Format](https://openworld.observer) (`.owf`) worlds against the spec: the JSON Schemas, then every validation rule and warning of SPEC §15, for an `.owf` file or a YAML folder.
 
-Use it whatever made the world: a home-grown builder, a script, a text editor. It reads worlds with [openworld-core](https://github.com/gavrilo-bozovic/openworld-core), as the reference viewer and editor do.
+Use it whatever made the world: a home-grown builder, a script, a text editor. It reads worlds with [openworld-core](https://github.com/openworld-format/core), as the reference viewer and editor do.
 
 ## Command line
 
