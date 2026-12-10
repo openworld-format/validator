@@ -1,6 +1,0 @@
-# yaml-language-server: $schema=../../../../schema/file.schema.json
-id: bf-manor-cellar
-type: location
-name: Cellars
-parent: bf-manor
-access: passages

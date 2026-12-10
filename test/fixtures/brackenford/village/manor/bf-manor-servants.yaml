@@ -2,7 +2,8 @@
 id: bf-manor-servants
 type: location
 name: Servants' hall
-parent: bf-manor-ground
+parent: bf-manor
+level: ground
 description: A plain room with a long table, benches and a row of bells on springs.
 shape: |
   ..B...

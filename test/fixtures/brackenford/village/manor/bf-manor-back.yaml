@@ -2,7 +2,8 @@
 id: bf-manor-back
 type: location
 name: Back passage
-parent: bf-manor-ground
+parent: bf-manor
+level: ground
 description: A stone passage with a stair going up and another going down to the cellars.
 shape: |
   .AAAA.

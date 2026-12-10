@@ -2,7 +2,8 @@
 id: bf-manor-chamber
 type: location
 name: Lady's chamber
-parent: bf-manor-upper
+parent: bf-manor
+level: upper
 description: A great curtained bed, a writing desk, a sword on the wall above the fireplace.
 contents:
   - id: bf-corva-sword

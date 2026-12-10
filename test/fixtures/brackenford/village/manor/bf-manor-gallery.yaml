@@ -2,7 +2,8 @@
 id: bf-manor-gallery
 type: location
 name: Gallery
-parent: bf-manor-upper
+parent: bf-manor
+level: upper
 description: A long gallery lined with portraits, the floorboards creaking.
 shape: |
   ......

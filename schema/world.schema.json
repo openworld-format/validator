@@ -181,6 +181,21 @@
           },
           "additionalProperties": false
         },
+        "levels": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Since 0.8. The levels its placed children are on, from the bottom up. See SPEC.md §8.6.",
+          "items": {
+            "type": "object",
+            "required": ["key", "name"],
+            "properties": {
+              "key": { "$ref": "#/$defs/id" },
+              "name": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "level": { "$ref": "#/$defs/id", "description": "Since 0.8. The key of the parent's level this location is on. See SPEC.md §8.6." },
         "grid": { "$ref": "#/$defs/grid" },
         "orientation": { "$ref": "#/$defs/orientation" }
       }

@@ -23,6 +23,9 @@ const bad = {
   "bad orientation": { id: "x", type: "location", orientation: { up: "ne" } },
   "grid without unit": { id: "x", type: "location", grid: { size: 5 } },
   "legend with > glyph": { id: "x", type: "location", shape: ".>.", legend: { ">": "y" } },
+  "level key not an id": { id: "x", type: "location", levels: [{ key: "Ground floor", name: "Ground floor" }] },
+  "level without name": { id: "x", type: "location", levels: [{ key: "ground" }] },
+  "empty levels": { id: "x", type: "location", levels: [] },
   "a quest": { id: "q", type: "quest" },
   "a node": { id: "n", type: "node", parent: "q" },
   "clue with leads_to": { id: "c", type: "clue", content: "c", parent: "x", leads_to: ["n"] },
@@ -54,7 +57,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.7") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.8") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -79,7 +82,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.7")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.8")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -96,4 +99,58 @@ test("schema errors name the object and the attribute", () => {
   assert.ok(errors.includes('schema: r: unknown attribute "colour"'));
   assert.ok(errors.includes('schema: x: unknown type "room"'));
   assert.ok(errors.some((e) => e.startsWith("schema: p.side_a.direction: must be one of")));
+});
+
+// the inn of SPEC §8.6: the common room below, the hallway above, on one grid
+const inn = (innExtra = {}, more = []) => world([
+  { id: "village", type: "location" },
+  { id: "inn", type: "location", parent: "village", access: "passages", ...innExtra },
+  { id: "common", type: "location", parent: "inn", origin: { x: 0, y: 0 }, shape: ".F.\n.S.", legend: { F: "front", S: "st" }, level: "ground" },
+  { id: "hallway", type: "location", parent: "inn", origin: { x: 0, y: 0 }, shape: "...\n.S.", legend: { S: "st" }, level: "upper" },
+  { id: "front", type: "passage", nature: "door", a: "village", b: "common", side_a: { direction: "s" } },
+  { id: "st", type: "passage", nature: "stairs", a: "common", b: "hallway", side_a: { direction: "up" }, side_b: { direction: "down" } },
+  ...more,
+]);
+const LEVELS = { levels: [{ key: "ground", name: "Ground floor" }, { key: "upper", name: "Upstairs" }] };
+
+test("levels (0.8): rooms may overlap across levels, not within one", () => {
+  assert.deepEqual(validate(inn(LEVELS)).errors, []);
+  const same = inn(LEVELS);
+  same.objects[3].level = "ground";
+  const e = validate(same).errors;
+  assert.ok(e.some((x) => x.includes("common and hallway overlap") || x.includes("hallway and common overlap")), e.join("\n"));
+});
+
+test("levels (0.8): needed, named and in the right order", () => {
+  const without = inn();
+  for (const o of without.objects) delete o.level;
+  assert.ok(validate(without).errors.some((x) => x.includes("st goes up from common to hallway") && x.includes("has no levels")));
+  const unknown = inn(LEVELS);
+  unknown.objects[3].level = "attic";
+  assert.ok(validate(unknown).errors.some((x) => x.includes("level attic is not one of inn's")));
+  const missing = inn(LEVELS);
+  delete missing.objects[2].level;
+  assert.ok(validate(missing).errors.some((x) => x.includes("common: no level")));
+  const twice = inn({ levels: [{ key: "ground", name: "A" }, { key: "ground", name: "B" }, { key: "upper", name: "C" }] });
+  assert.ok(validate(twice).errors.some((x) => x.includes("the key ground is there twice")));
+  const upside = inn({ levels: [{ key: "upper", name: "Upstairs" }, { key: "ground", name: "Ground floor" }] });
+  assert.ok(validate(upside).errors.some((x) => x.includes("st: goes up from common (level ground) to hallway, on a lower level")));
+  const stray = inn(LEVELS);
+  stray.objects[0].level = "ground";
+  stray.objects[1].level = "ground";
+  assert.ok(validate(stray).errors.some((x) => x.includes("inn: level without origin")));
+});
+
+test("levels (0.8): a portal joins any two levels", () => {
+  const portal = { id: "pt", type: "passage", nature: "portal", a: "hallway", b: "common", side_a: { direction: "in" }, side_b: { direction: "in" } };
+  assert.deepEqual(validate(inn(LEVELS, [portal])).errors, []);
+});
+
+test("an unreachable room is an error from 0.8, a warning before", () => {
+  const lost = { id: "lost", type: "location", parent: "inn", origin: { x: 5, y: 0 }, shape: "..", level: "ground" };
+  assert.ok(validate(inn(LEVELS, [lost])).errors.some((x) => x.includes("lost: no passage reaches it")));
+  const old = world([{ id: "v", type: "location" }, { id: "inn", type: "location", parent: "v", access: "passages" }, { id: "lost", type: "location", parent: "inn" }], "0.7");
+  const r = validate(old);
+  assert.ok(r.warnings.some((x) => x.includes("lost: no passage reaches it")));
+  assert.ok(!r.errors.some((x) => x.includes("lost: no passage reaches it")));
 });

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../schema/file.schema.json
 format: openworld
-version: "0.7"
+version: "0.8"
 world:
   title: Brackenford
   system: dnd5e-2024

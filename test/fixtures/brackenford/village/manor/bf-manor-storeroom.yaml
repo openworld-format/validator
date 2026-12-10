@@ -2,7 +2,8 @@
 id: bf-manor-storeroom
 type: location
 name: Cellar storeroom
-parent: bf-manor-cellar
+parent: bf-manor
+level: cellar
 description: Sacks, salt meat on hooks, broken furniture.
 shape: |
   ......

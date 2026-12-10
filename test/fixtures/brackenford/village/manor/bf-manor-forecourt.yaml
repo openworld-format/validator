@@ -2,7 +2,8 @@
 id: bf-manor-forecourt
 type: location
 name: Forecourt
-parent: bf-manor-ground
+parent: bf-manor
+level: ground
 description: Raked gravel between the gates and the front steps, with a mounting block and two clipped yews.
 contents:
   - id: bf-manor-guards

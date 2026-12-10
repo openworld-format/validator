@@ -4,6 +4,13 @@ type: location
 name: Bracken Hall
 parent: bf-village
 access: passages
+levels:
+  - key: cellar
+    name: Cellars
+  - key: ground
+    name: Ground floor
+  - key: upper
+    name: Upper floor
 description: |-
   > [!read]
   > A grey manor house behind a wall and a pair of iron gates: two storeys of mullioned windows, tall chimneys, and a forecourt of raked gravel.

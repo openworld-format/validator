@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-10
+
+- **OpenWorld Format 0.8: levels.** Checks `levels` and `level` (§8.6): keys used once, a level on every placed room of a place that has levels and on no other room, `levels` present when two placed rooms are joined by stairs or anything else going up or down, and stairs going up to a level that is not lower. Placed rooms may overlap when they are on different levels.
+- **An unreachable room is an error** in a world of version 0.8 (§15.2, rule 15); it stays a warning in earlier versions.
+- Uses openworld-core 0.2.
+
 ## 0.1.1 — 2026-12-09
 
 - **The repository moved** to the [openworld-format](https://github.com/openworld-format) organisation on GitHub. The old address redirects. Nothing else changes.

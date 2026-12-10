@@ -2,7 +2,8 @@
 id: bf-manor-entrance
 type: location
 name: Entrance hall
-parent: bf-manor-ground
+parent: bf-manor
+level: ground
 description: |-
   > [!read]
   > A cold hall of chequered stone with antlers on the walls and a portrait of a woman in armour over the cold fireplace.

@@ -2,7 +2,8 @@
 id: bf-manor-steward-room
 type: location
 name: Steward's chamber
-parent: bf-manor-upper
+parent: bf-manor
+level: upper
 description: "A narrow room kept very neat: one chair, one bed, a locked chest."
 contents:
   - id: bf-venn-chest

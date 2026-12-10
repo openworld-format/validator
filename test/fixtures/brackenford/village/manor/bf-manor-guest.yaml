@@ -2,7 +2,8 @@
 id: bf-manor-guest
 type: location
 name: Guest chamber
-parent: bf-manor-upper
+parent: bf-manor
+level: upper
 description: A guest bed, aired and ready, and a window over the forecourt.
 shape: |
   ......

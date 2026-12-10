@@ -2,7 +2,8 @@
 id: bf-manor-kitchen
 type: location
 name: Manor kitchen
-parent: bf-manor-ground
+parent: bf-manor
+level: ground
 description: A big kitchen with two hearths, copper pans, and a scullery maid scrubbing.
 contents:
   - id: bf-manor-cook

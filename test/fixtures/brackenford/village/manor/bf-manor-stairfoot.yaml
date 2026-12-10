@@ -2,7 +2,8 @@
 id: bf-manor-stairfoot
 type: location
 name: Cellar stair
-parent: bf-manor-cellar
+parent: bf-manor
+level: cellar
 description: The foot of the stair, damp and cold, a lamp on a hook.
 shape: |
   ..D...

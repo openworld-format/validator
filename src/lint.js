@@ -2,10 +2,10 @@
 import { readWorld, older, DMShape } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.7"];
+export const VERSIONS = ["0.8"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
-const ATTR_SINCE = { terrain: "0.4" }; // attributes added later
+const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8" }; // attributes added later
 
 export function lint(world, error, warn) {
   if (!VERSIONS.includes(world.version)) warn(`version ${world.version}: this checker implements ${VERSIONS.join(" and ")}`);
@@ -134,7 +134,7 @@ export function lint(world, error, warn) {
     }
   }
 
-  // siblings placed on one grid do not overlap (§8.6)
+  // siblings placed on one grid do not overlap (§8.6); from 0.8, only those on one level
   const byParent = new Map();
   for (const [id, sh] of shapes) {
     const loc = get(id);
@@ -143,22 +143,58 @@ export function lint(world, error, warn) {
     byParent.get(loc.parent).push({ loc, sh });
   }
   for (const [parent, list] of byParent) {
-    // one kind of grid per level
+    // one kind of grid under one parent, all levels together
     const kinds = new Set(list.map(({ sh }) => sh.hex));
     if (shapes.get(parent)) kinds.add(shapes.get(parent).hex);
     if (kinds.size > 1) error(`${parent}: its placed rooms mix square and hex grids`);
     const owner = new Map();
     for (const { loc, sh } of list) sh.rows.forEach((r, y) => [...r].forEach((g, x) => {
       if (!sh.inside(x, y)) return;
-      const k = `${loc.origin.x + x},${loc.origin.y + y}`;
-      if (owner.has(k)) error(`${loc.id} and ${owner.get(k)} overlap at ${k}`); else owner.set(k, loc.id);
+      const k = `${loc.level ?? ""}|${loc.origin.x + x},${loc.origin.y + y}`;
+      const at = k.split("|")[1];
+      if (owner.has(k)) error(`${loc.id} and ${owner.get(k)} overlap at ${at}${loc.level ? ` (level ${loc.level})` : ""}`); else owner.set(k, loc.id);
     }));
   }
 
-  // warnings: the map
+  // levels stacked on one grid (§8.6, from 0.8)
+  if (!older(world.version, "0.8")) {
+    for (const P of byId.values()) {
+      if (P.type !== "location" || P.template) continue;
+      const placed = W.level(P.id);
+      const keys = Array.isArray(P.levels) ? P.levels.map((l) => l.key) : null;
+      if (keys) {
+        const seen = new Set();
+        for (const k of keys) { if (seen.has(k)) error(`${P.id}.levels: the key ${k} is there twice`); seen.add(k); }
+        for (const o of placed) {
+          if (o.level === undefined) error(`${o.id}: no level, and ${P.id} has levels (${keys.join(", ")})`);
+          else if (!keys.includes(o.level)) error(`${o.id}: level ${o.level} is not one of ${P.id}'s (${keys.join(", ")})`);
+        }
+      }
+      for (const o of W.children(P.id)) {
+        if (o.type !== "location" || o.level === undefined) continue;
+        if (!o.origin) error(`${o.id}: level without origin`);
+        else if (!keys) error(`${o.id}: level ${o.level}, but ${P.id} has no levels`);
+      }
+      // stairs between two of its placed rooms: levels are needed, and must agree
+      const ids = new Set(placed.map((o) => o.id));
+      for (const p of passages) {
+        if (!ids.has(p.a) || !ids.has(p.b)) continue;
+        const v = W.vertical(p, "a");
+        if (!v) continue;
+        if (!keys) { error(`${P.id}: ${p.id} goes ${v} from ${p.a} to ${p.b}, both placed in ${P.id}, which has no levels`); continue; }
+        const [ia, ib] = [W.levelIndex(p.a), W.levelIndex(p.b)];
+        if (ia === null || ib === null) continue;
+        if ((v === "up" && ib < ia) || (v === "down" && ib > ia))
+          error(`${p.id}: goes ${v} from ${p.a} (level ${get(p.a).level}) to ${p.b}, on a ${v === "up" ? "lower" : "higher"} level (${get(p.b).level})`);
+      }
+    }
+  }
+
+  // reachability (an error from 0.8) and the other warnings
   for (const loc of byId.values()) {
     if (loc.type !== "location" || loc.template || !loc.parent) continue;
     if (get(loc.parent)?.access === "passages" && !passages.some((p) => p.a === loc.id || p.b === loc.id || within(p.a, loc.id) || within(p.b, loc.id)))
-      warn(`${loc.id}: no passage reaches it, and ${loc.parent} is entered only through passages`);
+      // an error from 0.8 (§15.2, rule 15), a warning before
+      (older(world.version, "0.8") ? warn : error)(`${loc.id}: no passage reaches it, and ${loc.parent} is entered only through passages`);
   }
 }

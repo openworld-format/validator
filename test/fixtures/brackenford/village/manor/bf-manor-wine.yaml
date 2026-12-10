@@ -2,7 +2,8 @@
 id: bf-manor-wine
 type: location
 name: Wine cellar
-parent: bf-manor-cellar
+parent: bf-manor
+level: cellar
 description: Racks of dusty bottles and three great casks.
 contents:
   - id: bf-casks

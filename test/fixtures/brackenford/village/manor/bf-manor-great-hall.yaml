@@ -2,7 +2,8 @@
 id: bf-manor-great-hall
 type: location
 name: Great hall
-parent: bf-manor-ground
+parent: bf-manor
+level: ground
 description: A long hall with a hammer-beam roof, a high table and faded banners of a green boar.
 contents:
   - id: bf-lady-corva
