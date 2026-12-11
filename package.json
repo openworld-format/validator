@@ -42,7 +42,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "schemas": "cp ../dungeon-maker/schema/world.schema.json ../dungeon-maker/schema/file.schema.json schema/"
+    "schemas": "cp ../openworld-spec/schema/world.schema.json ../openworld-spec/schema/file.schema.json schema/"
   },
   "dependencies": {
     "ajv": "^8.20.0",
