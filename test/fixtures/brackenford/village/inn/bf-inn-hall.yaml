@@ -2,7 +2,8 @@
 id: bf-inn-hall
 type: location
 name: Back hall
-parent: bf-inn-ground
+parent: bf-inn
+level: ground
 description: A narrow hall with a wooden stair to the upper floor and a side door onto the green.
 shape: |
   ....

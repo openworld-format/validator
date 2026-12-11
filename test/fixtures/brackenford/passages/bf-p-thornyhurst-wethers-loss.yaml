@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-thornyhurst-wethers-loss
+type: passage
+name: Sheep track
+a: bf-brake-thornyhurst
+b: bf-brake-wethers-loss
+nature: path

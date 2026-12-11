@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-ivy-wood
+type: location
+name: Ivy Wood
+parent: bf-vale
+description: Every trunk wrapped in ivy, the wood dark even at noon.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-ivy-wood-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |2
+   A~
+  >B.~
+legend:
+  A: bf-p-deep-holly-ivy-wood
+  B: bf-p-fernhollow-ivy-wood
+terrain:
+  "~": shallow-water
+origin:
+  x: 14
+  y: 0

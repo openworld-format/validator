@@ -4,6 +4,12 @@ type: location
 name: The Ford & Lantern
 parent: bf-village
 access: passages
+entry: bf-inn-common
+levels:
+  - key: ground
+    name: Ground floor
+  - key: upper
+    name: Upper floor
 description: |-
   > [!read]
   > A long two-storey inn of stone and black timber, its sign a lantern hanging over painted water. Warm light and loud voices spill from the door.

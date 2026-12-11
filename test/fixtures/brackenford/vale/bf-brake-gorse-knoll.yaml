@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-brake-gorse-knoll
+type: location
+name: Gorse Knoll
+parent: bf-vale
+description: A knoll of gorse, yellow and coconut-scented, impassable in places.
+conditions:
+  - difficult terrain
+contents:
+  - id: bf-brake-gorse-knoll-encounters
+    type: encounter-table
+    name: "Off the road: the brake"
+    from: bf-t-off-road
+shape: |
+  CB
+  >A:
+legend:
+  A: bf-p-adders-slope-gorse-knoll
+  B: bf-p-gorse-knoll-the-tangle
+  C: bf-p-gorse-knoll-hangmans-oak
+terrain:
+  ":": difficult
+origin:
+  x: 9
+  y: 2

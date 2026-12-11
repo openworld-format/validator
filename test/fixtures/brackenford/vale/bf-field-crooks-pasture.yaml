@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-crooks-pasture
+type: location
+name: Crook's Pasture
+parent: bf-vale
+description: Sheep pasture with a lean-to shelter of hurdles.
+contents:
+  - id: bf-field-crooks-pasture-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  >  D
+  ABCE
+legend:
+  A: bf-p-cross-road-2
+  B: bf-p-cross-road-3
+  C: bf-p-cross-road-4
+  D: bf-p-crooks-pasture-ewe-close
+  E: bf-p-crooks-pasture-rush-moor
+origin:
+  x: 4
+  y: 7

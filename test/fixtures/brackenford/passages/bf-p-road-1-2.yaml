@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-road-1-2
+type: passage
+name: The Vale Road
+a: bf-road-1
+b: bf-road-2
+nature: road

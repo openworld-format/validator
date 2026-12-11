@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-t-on-road
+type: encounter-table
+name: On the road
+die: d8
+when: Once per 4 hours of travel on the road; an encounter on 1 on a d6, then roll here.
+entries:
+  - range: 1-2
+    text: A tinker's cart going to Brackenford, pots clanking. The tinker trades gossip for news.
+  - range: 3
+    text: Pilgrims bound for the Chapel of the Dawn, singing badly.
+  - range: 4
+    text: Two of the manor's guards on patrol. They ask the party's business, politely the first time.
+  - range: 5
+    text: Bandits with a felled tree across the road.
+    mob: bf-t-bandits
+  - range: 6
+    text: "A broken wagon wheel and no wagon: the tracks leave the road toward the hills."
+  - range: 7
+    text: A wolf pack crossing the road at dusk.
+    mob: bf-t-wolves
+  - range: 8
+    text: A messenger on a lathered horse, riding for the manor, who will not stop.
+template: true

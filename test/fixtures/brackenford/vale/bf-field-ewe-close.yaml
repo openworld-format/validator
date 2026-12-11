@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-ewe-close
+type: location
+name: Ewe Close
+parent: bf-vale
+description: A walled close where the ewes are brought to lamb; the gate hangs on one hinge.
+contents:
+  - id: bf-field-ewe-close-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  DB
+  >CA
+legend:
+  A: bf-p-crooks-pasture-ewe-close
+  B: bf-p-ewe-close-long-acre
+  C: bf-p-foxglove-bank-ewe-close
+  D: bf-p-tuskers-wallow-ewe-close
+origin:
+  x: 4
+  y: 6

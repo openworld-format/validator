@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-snake-ditch-foxearth
+type: passage
+name: Edge of the bracken
+a: bf-brake-snake-ditch
+b: bf-field-foxearth
+nature: path

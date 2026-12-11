@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-long-acre
+type: location
+name: Long Acre
+parent: bf-vale
+description: A long strip of old ploughland gone back to grass, its ridges still showing.
+contents:
+  - id: bf-field-long-acre-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  ...
+  >.A
+legend:
+  A: bf-p-ewe-close-long-acre
+origin:
+  x: 4
+  y: 4

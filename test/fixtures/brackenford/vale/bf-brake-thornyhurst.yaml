@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-brake-thornyhurst
+type: location
+name: Thornyhurst
+parent: bf-vale
+description: A thicket of hawthorn and sloe, hung with tufts of sheep's wool.
+conditions:
+  - difficult terrain
+contents:
+  - id: bf-brake-thornyhurst-encounters
+    type: encounter-table
+    name: "Off the road: the brake"
+    from: bf-t-off-road
+shape: |
+  ::
+  >CB
+   A
+legend:
+  A: bf-p-thornyhurst-wethers-loss
+  B: bf-p-thornyhurst-haywards-strip
+  C: bf-p-thornyhurst-blackwater
+terrain:
+  ":": difficult
+origin:
+  x: 2
+  y: 10

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-road-2
+type: location
+name: The Vale Road, west brake
+parent: bf-vale
+description: The road cuts through bracken taller than a rider; the verges are trampled where something crossed.
+contents:
+  - id: bf-road-2-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road
+shape: |
+  >AB
+legend:
+  A: bf-p-road-1-2
+  B: bf-p-road-2-3
+origin:
+  x: 2
+  y: 9

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-old-coppice
+type: location
+name: Old Coppice
+parent: bf-vale
+description: Hazel and ash coppice, long uncut, grown into crooked thickets.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-old-coppice-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  .A
+  >.B
+legend:
+  A: bf-p-harts-spring-old-coppice
+  B: bf-p-old-coppice-road-12
+origin:
+  x: 22
+  y: 6

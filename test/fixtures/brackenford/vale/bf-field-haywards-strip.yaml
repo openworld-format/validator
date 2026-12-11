@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-haywards-strip
+type: location
+name: Hayward's Strip
+parent: bf-vale
+description: Hay meadow, mown at midsummer, the ricks standing like loaves.
+contents:
+  - id: bf-field-haywards-strip-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  A.
+  >CB
+legend:
+  A: bf-p-cross-road-2
+  B: bf-p-foxearth-haywards-strip
+  C: bf-p-thornyhurst-haywards-strip
+origin:
+  x: 4
+  y: 10

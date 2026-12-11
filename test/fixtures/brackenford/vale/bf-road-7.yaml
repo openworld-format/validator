@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-road-7
+type: location
+name: The Vale Road, the causeway
+parent: bf-vale
+description: The road runs on a raised causeway of turf and stone over wet meadows.
+contents:
+  - id: bf-road-7-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road
+shape: |
+  AB
+  >
+legend:
+  A: bf-p-road-6-7
+  B: bf-p-road-7-8
+origin:
+  x: 12
+  y: 8

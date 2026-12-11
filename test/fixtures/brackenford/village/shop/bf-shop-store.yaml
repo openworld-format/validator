@@ -17,12 +17,13 @@ contents:
         quantity: 2
         catalog: srd-5.2:lantern-hooded
 shape: |
-  ....
+  ..C.
   .B..
   .A..
 legend:
   A: bf-p-shop-store
   B: bf-orr-crate
+  C: bf-p-shop-back
 origin:
   x: 0
   y: 0

@@ -2,11 +2,11 @@
 id: bf-p-village-road
 type: passage
 name: West end of Main Street
-a: bf-road
+a: bf-road-4
 b: bf-street
 nature: road
 side_a:
-  direction: in
+  direction: e
   label: Brackenford, at the ford
 side_b:
   direction: w

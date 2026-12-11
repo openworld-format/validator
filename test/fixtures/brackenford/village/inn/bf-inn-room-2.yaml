@@ -2,7 +2,8 @@
 id: bf-inn-room-2
 type: location
 name: Guest room 2
-parent: bf-inn-upper
+parent: bf-inn
+level: upper
 description: A good bed with a feather mattress, for those who pay for it.
 shape: |
   .A..

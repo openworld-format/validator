@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-bracken-sea-stonechat-bank
+type: passage
+name: Sheep track
+a: bf-brake-bracken-sea
+b: bf-brake-stonechat-bank
+nature: path

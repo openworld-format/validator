@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-road-8
+type: location
+name: The Vale Road, the old bridge
+parent: bf-vale
+description: The road crosses the river on three worn stone arches.
+contents:
+  - id: bf-road-8-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road
+  - id: bf-bridge
+    type: fixture
+    name: The old bridge
+    description: Three stone arches over the river, worn smooth. A carved head on the keystone has lost its face to the weather.
+    interactions: Fishing from the bridge for an hour catches supper on a DC 10 Wisdom (Survival) check.
+shape: |
+  AB
+  >
+legend:
+  A: bf-p-road-7-8
+  B: bf-p-road-8-9
+origin:
+  x: 14
+  y: 8

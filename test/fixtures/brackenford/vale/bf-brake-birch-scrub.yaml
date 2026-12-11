@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-brake-birch-scrub
+type: location
+name: Birch Scrub
+parent: bf-vale
+description: Young birches crowding up through the bracken, white as bone.
+conditions:
+  - difficult terrain
+contents:
+  - id: bf-brake-birch-scrub-encounters
+    type: encounter-table
+    name: "Off the road: the brake"
+    from: bf-t-off-road
+shape: |2
+   C:
+  >BA
+legend:
+  A: bf-p-adders-slope-birch-scrub
+  B: bf-p-birch-scrub-bramble-bank
+  C: bf-p-birch-scrub-owl-wood
+terrain:
+  ":": difficult
+origin:
+  x: 4
+  y: 2

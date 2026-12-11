@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-cross-road-10
+type: passage
+name: Across the road
+a: bf-field-barrow-field
+b: bf-field-maidens-rise
+nature: path
+description: The party crosses the Vale Road here rather than following it.
+side_a:
+  direction: se
+  label: across the road
+side_b:
+  direction: nw
+  label: across the road

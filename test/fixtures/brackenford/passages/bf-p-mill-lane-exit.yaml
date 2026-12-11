@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-mill-lane-exit
+type: passage
+name: Top of Mill Lane
+a: bf-field-lane-end
+b: bf-lane
+nature: path
+description: Mill Lane runs out of the village between hedges and becomes a sheep track over the pasture, toward the river and the mill.
+side_a:
+  direction: w
+  label: Mill Lane, into Brackenford
+side_b:
+  direction: n
+  label: the sheep track toward the mill

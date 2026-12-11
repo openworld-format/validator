@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-inn-yard-pond
+type: passage
+name: Yard wall
+a: bf-inn-yard
+b: bf-duck-pond
+nature: path
+side_a:
+  label: a gap in the wall

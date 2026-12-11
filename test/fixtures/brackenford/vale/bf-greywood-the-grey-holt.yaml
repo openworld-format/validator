@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-the-grey-holt
+type: location
+name: The Grey Holt
+parent: bf-vale
+description: Lichen-grey oaks in close ranks, the oldest part of the wood.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-the-grey-holt-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  A.B
+  >.C
+legend:
+  A: bf-p-mossy-bottom-the-grey-holt
+  B: bf-p-owl-wood-the-grey-holt
+  C: bf-p-bramble-bank-the-grey-holt
+origin:
+  x: 2
+  y: 0

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-fernhollow-the-tangle
+type: passage
+name: Sheep track
+a: bf-brake-fernhollow
+b: bf-brake-the-tangle
+nature: path

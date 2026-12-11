@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-hermits-rock
+type: location
+name: Hermit's Rock
+parent: bf-vale
+description: A grey crag with a cell cut into its foot, empty for a hundred years.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-hermits-rock-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  .CD
+  >BA
+legend:
+  A: bf-p-hermits-rock-thornwood
+  B: bf-p-hermits-rock-toadstool-ring
+  C: bf-p-elder-bottom-hermits-rock
+  D: bf-p-snake-ditch-hermits-rock
+origin:
+  x: 5
+  y: 14

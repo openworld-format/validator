@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-the-green-chapel
+type: location
+name: The Green Chapel
+parent: bf-vale
+description: A ring of yews around a mossy stone, like a chapel without a roof.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-the-green-chapel-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  B.
+  >A.
+   C
+legend:
+  A: bf-p-burners-clearing-the-green-chapel
+  B: bf-p-mossy-bottom-the-green-chapel
+  C: bf-p-tuskers-wallow-the-green-chapel
+origin:
+  x: 0
+  y: 2

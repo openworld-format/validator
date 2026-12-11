@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-gorse-knoll-hangmans-oak
+type: passage
+name: Under the trees
+a: bf-brake-gorse-knoll
+b: bf-greywood-hangmans-oak
+nature: path

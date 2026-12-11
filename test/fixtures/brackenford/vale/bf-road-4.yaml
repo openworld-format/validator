@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-road-4
+type: location
+name: The Vale Road, at the ford
+parent: bf-vale
+description: A rutted cart road of packed earth, wide enough for one wagon, with grass down the middle. Every mile or so a moss-grown stone marks the distance to the ford. Ahead, the grey roofs of Brackenford.
+contents:
+  - id: bf-road-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road
+shape: |
+  >AB
+legend:
+  A: bf-p-road-3-4
+  B: bf-p-village-road
+origin:
+  x: 6
+  y: 9

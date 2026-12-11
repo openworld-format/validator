@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-fallen-oaks
+type: location
+name: Fallen Oaks
+parent: bf-vale
+description: A storm-felled stand of oaks, trunks across trunks, a maze to climb through.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-fallen-oaks-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  B..
+  >CA
+legend:
+  A: bf-p-bluebell-wood-fallen-oaks
+  B: bf-p-fallen-oaks-wych-hollow
+  C: bf-p-hollow-lane-fallen-oaks
+origin:
+  x: 21
+  y: 0

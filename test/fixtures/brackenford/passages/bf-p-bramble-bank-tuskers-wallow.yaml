@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-bramble-bank-tuskers-wallow
+type: passage
+name: Sheep track
+a: bf-brake-bramble-bank
+b: bf-brake-tuskers-wallow
+nature: path

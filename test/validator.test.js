@@ -34,6 +34,8 @@ const bad = {
   "document with an image": { id: "d", type: "document", parent: "x", image: "map.png" },
   "unknown terrain kind": { id: "x", type: "location", shape: ".~.", terrain: { "~": "lava" } },
   "terrain with a built-in glyph": { id: "x", type: "location", shape: "...", terrain: { ".": "difficult" } },
+  "unknown site": { id: "x", type: "location", site: "hamlet" },
+  "entry not an id": { id: "x", type: "location", entry: "Common room" },
 };
 
 for (const [name, doc] of Object.entries(bad)) test(`schema rejects: ${name}`, () => assert.ok(validateFile(doc).length));
@@ -48,6 +50,7 @@ const good = {
   "document without text": { id: "d", type: "document", parent: "x", form: "map" },
   "terrain": { id: "x", type: "location", shape: ".~=\n::a", legend: { a: "p" }, terrain: { "~": "shallow-water", "=": "deep-water", ":": "difficult" } },
   "opening": { id: "p", type: "passage", a: "a", b: "b", nature: "opening" },
+  "site and entry": { id: "x", type: "location", site: "village", entry: "x-square" },
   "mob carrying loot, a document and a clue": { id: "m", type: "mob", parent: "x", creatures: [{ name: "bandit", count: 3 }], contents: [
     { id: "l", type: "loot", coins: { gp: 12 } },
     { id: "d", type: "document", form: "letter", contents: [{ id: "c1", type: "clue", content: "c" }] },
@@ -57,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.8") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.9") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -82,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.8")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.9")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -153,4 +156,30 @@ test("an unreachable room is an error from 0.8, a warning before", () => {
   const r = validate(old);
   assert.ok(r.warnings.some((x) => x.includes("lost: no passage reaches it")));
   assert.ok(!r.errors.some((x) => x.includes("lost: no passage reaches it")));
+});
+
+test("entry and site (0.9)", () => {
+  assert.deepEqual(validate(inn({ ...LEVELS, entry: "common", site: "castle" })).errors, []);
+  const e = validate(inn({ ...LEVELS, entry: "village" })).errors;
+  assert.ok(e.some((x) => x.includes("inn.entry: village is not a location within inn")), e.join("\n"));
+  assert.ok(validate(inn({ ...LEVELS, entry: "nowhere" })).errors.some((x) => x.includes("inn.entry -> unknown id nowhere")));
+  const old = inn({ ...LEVELS, site: "village" });
+  old.version = "0.8";
+  assert.ok(validate(old).errors.some((x) => x.includes("site needs version 0.9")));
+});
+
+test("a site on one cell (0.9): an origin without shape, its own grid, one cell for overlap", () => {
+  const vale = (town) => world([
+    { id: "vale", type: "location", grid: { size: 1, unit: "mi" } },
+    { id: "road", type: "location", parent: "vale", origin: { x: 0, y: 0 }, shape: "..A\n>...", legend: { A: "gate" } },
+    { id: "town", type: "location", parent: "vale", site: "village", grid: { size: 5, unit: "ft" }, entry: "street", ...town },
+    { id: "street", type: "location", parent: "town", origin: { x: 0, y: 0 }, shape: "...." },
+    { id: "gate", type: "passage", nature: "road", a: "road", b: "street", side_b: { direction: "w" } },
+  ]);
+  assert.deepEqual(validate(vale({ origin: { x: 3, y: 0 } })).errors, []);
+  const e = validate(vale({ origin: { x: 1, y: 1 } })).errors;
+  assert.ok(e.some((x) => x.includes("overlap at 1,1")), e.join("\n"));
+  const old = vale({ origin: { x: 3, y: 0 } });
+  old.version = "0.8";
+  assert.ok(validate(old).errors.some((x) => x.includes("town: origin without shape")));
 });

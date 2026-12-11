@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-woodpecker-dell
+type: location
+name: Woodpecker Dell
+parent: bf-vale
+description: A dell of dead standing trees, drummed on all day.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-woodpecker-dell-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  >..
+  CA
+  >B
+legend:
+  A: bf-p-wolf-hollow-woodpecker-dell
+  B: bf-p-broom-hill-woodpecker-dell
+  C: bf-p-burnt-brake-woodpecker-dell
+origin:
+  x: 22
+  y: 9

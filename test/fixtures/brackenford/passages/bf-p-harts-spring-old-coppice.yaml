@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-harts-spring-old-coppice
+type: passage
+name: Deer path
+a: bf-greywood-harts-spring
+b: bf-greywood-old-coppice
+nature: path

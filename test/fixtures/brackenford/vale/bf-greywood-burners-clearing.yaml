@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-burners-clearing
+type: location
+name: Burners' Clearing
+parent: bf-vale
+description: A clearing of stumps and turf mounds under the oaks, the air blue with charcoal smoke.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-off-road-forest
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+  - id: bf-charcoal
+    type: npc
+    name: The charcoal burners
+    role: woodcutters
+    catalog: srd-5.2:commoner
+    attitude: neutral
+    description: A family of four around a smoking turf mound, black to the elbows.
+    goals: Sell charcoal at the shop and be left alone. They have heard digging under the hills at night.
+shape: |
+  C
+  >BA
+   .
+legend:
+  A: bf-charcoal
+  B: bf-p-burners-clearing-lichen-hill
+  C: bf-p-burners-clearing-the-green-chapel
+origin:
+  x: 0
+  y: 4

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-wethers-loss-toadstool-ring
+type: passage
+name: Under the trees
+a: bf-brake-wethers-loss
+b: bf-greywood-toadstool-ring
+nature: path

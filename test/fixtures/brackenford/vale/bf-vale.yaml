@@ -2,8 +2,15 @@
 id: bf-vale
 type: location
 name: The Bracken Vale
-description: "A long green vale between wooded hills: pasture and bracken around a single road, a quick shallow river running north to south, and the Greywood closing in on every side."
-notes: Hexes are half a mile across. On foot, the party crosses 2 hexes an hour on the road or in the open vale, 1 hex an hour through the bracken brake or the Greywood.
+description: |-
+  A long green vale between wooded hills: pasture and bracken around a single road, a quick shallow river running north to south, and the Greywood closing in on every side.
+
+  **The open vale.** Rolling pasture cropped short by sheep, stone walls half-swallowed by turf, and the river glinting between alders.
+
+  **The bracken brake.** Bracken taller than a man, tangled with bramble and young birch, where the pasture gives up and the forest has not yet begun.
+
+  **The Greywood.** Old oak and holly, grey with lichen, crowding the hills. The light comes down green and the ground is soft with a hundred years of leaves.
+notes: "Hexes are half a mile across. On foot, the party crosses 2 hexes an hour on the road or in the open vale, 1 hex an hour through the bracken brake or the Greywood. Travel on the road is quick and fairly safe by day: roll on *On the road* once per 4 hours of travel; off the road, on the table of the part the party is in."
 grid:
   size: 0.5
   unit: mi

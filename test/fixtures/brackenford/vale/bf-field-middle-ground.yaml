@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-middle-ground
+type: location
+name: Middle Ground
+parent: bf-vale
+description: Open pasture in the middle of the vale, so flat a rider can be seen a mile off.
+contents:
+  - id: bf-field-middle-ground-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  BC
+  >A.
+legend:
+  A: bf-p-alder-carr-middle-ground
+  B: bf-p-gallow-knap-middle-ground
+  C: bf-p-rowan-scrub-middle-ground
+origin:
+  x: 18
+  y: 4

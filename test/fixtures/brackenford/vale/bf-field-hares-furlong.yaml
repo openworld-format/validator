@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-hares-furlong
+type: location
+name: Hare's Furlong
+parent: bf-vale
+description: Short turf and hare runs; a buzzard hangs overhead.
+contents:
+  - id: bf-field-hares-furlong-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |2
+   D
+  >A
+  CB
+legend:
+  A: bf-p-five-walls-hares-furlong
+  B: bf-p-hares-furlong-lark-rise
+  C: bf-p-hares-furlong-lane-end
+  D: bf-p-hares-furlong-thistle-leys
+origin:
+  x: 10
+  y: 4

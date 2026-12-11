@@ -2,7 +2,8 @@
 id: bf-inn-snug
 type: location
 name: The snug
-parent: bf-inn-ground
+parent: bf-inn
+level: ground
 description: A small panelled room with one table and a curtain for a door, for those who want to talk quietly.
 contents:
   - id: bf-orrs-man

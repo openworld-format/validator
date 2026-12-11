@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-fox-covert
+type: location
+name: Fox Covert
+parent: bf-vale
+description: Low scrub under the trees, full of fox runs.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-fox-covert-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |2
+   C.
+  >BA
+legend:
+  A: bf-p-fox-covert-jays-thicket
+  B: bf-p-fox-covert-the-weeping-oak
+  C: bf-p-broom-hill-fox-covert
+origin:
+  x: 20
+  y: 14

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-road-5
+type: location
+name: The Vale Road, below the village
+parent: bf-vale
+description: The road leaves Brackenford at the east end of the street and swings round the foot of the village, past its last hedges.
+contents:
+  - id: bf-road-5-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road
+shape: |
+  BA
+  >
+legend:
+  A: bf-p-road-5-6
+  B: bf-p-village-road-east
+origin:
+  x: 9
+  y: 10

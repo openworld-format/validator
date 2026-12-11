@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-washing-green
+type: passage
+name: Hedge gap
+a: bf-washing-green
+b: bf-green
+nature: path
+side_a:
+  label: a gap in the hedge

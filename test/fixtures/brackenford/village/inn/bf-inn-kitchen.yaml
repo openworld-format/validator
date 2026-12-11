@@ -2,7 +2,8 @@
 id: bf-inn-kitchen
 type: location
 name: Kitchen
-parent: bf-inn-ground
+parent: bf-inn
+level: ground
 description: "Hot and steamy: a bread oven, a spit, copper pots, and Ma Petch shouting at a boy."
 contents:
   - id: bf-ma-petch
@@ -13,7 +14,7 @@ contents:
     attitude: neutral
     personality: Fierce, flour to the elbows, soft on stray children.
 shape: |
-  .....
+  ..D..
   ..C.B
   .....
   ..A..
@@ -21,6 +22,7 @@ legend:
   A: bf-p-inn-kitchen
   B: bf-p-inn-pantry
   C: bf-ma-petch
+  D: bf-p-inn-back-door
 origin:
   x: 0
   y: 0

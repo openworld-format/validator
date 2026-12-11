@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-badger-bank
+type: location
+name: Badger Bank
+parent: bf-vale
+description: A steep bank of badger setts, the spoil heaps fresh.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-badger-bank-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  .A
+  >.B
+legend:
+  A: bf-p-badger-bank-wych-hollow
+  B: bf-p-rowan-scrub-badger-bank
+origin:
+  x: 17
+  y: 0

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-harts-spring
+type: location
+name: Hart's Spring
+parent: bf-vale
+description: A spring under a rock, trampled by deer, the water very cold.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-harts-spring-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  .A
+  >CB
+legend:
+  A: bf-p-bluebell-wood-harts-spring
+  B: bf-p-harts-spring-old-coppice
+  C: bf-p-stonechat-bank-harts-spring
+origin:
+  x: 22
+  y: 4

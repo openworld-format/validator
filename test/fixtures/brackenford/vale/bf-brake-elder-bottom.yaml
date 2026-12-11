@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-brake-elder-bottom
+type: location
+name: Elder Bottom
+parent: bf-vale
+description: A damp bottom of elder bushes, smelling of cat.
+conditions:
+  - difficult terrain
+contents:
+  - id: bf-brake-elder-bottom-encounters
+    type: encounter-table
+    name: "Off the road: the brake"
+    from: bf-t-off-road
+shape: |
+  B:
+  >CA
+legend:
+  A: bf-p-elder-bottom-snake-ditch
+  B: bf-p-elder-bottom-wethers-loss
+  C: bf-p-elder-bottom-hermits-rock
+terrain:
+  ":": difficult
+origin:
+  x: 5
+  y: 12

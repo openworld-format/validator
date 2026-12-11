@@ -2,10 +2,10 @@
 import { readWorld, older, DMShape } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.8"];
+export const VERSIONS = ["0.9"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
-const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8" }; // attributes added later
+const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9" }; // attributes added later
 
 export function lint(world, error, warn) {
   if (!VERSIONS.includes(world.version)) warn(`version ${world.version}: this checker implements ${VERSIONS.join(" and ")}`);
@@ -73,7 +73,10 @@ export function lint(world, error, warn) {
     if (loc.type !== "location" || loc.template) continue;
     if (loc.legend && !loc.shape) error(`${loc.id}: legend without shape`);
     if (loc.terrain && !loc.shape) error(`${loc.id}: terrain without shape`);
-    if (loc.origin && !loc.shape) error(`${loc.id}: origin without shape`);
+    // a site may stand on one cell of its parent's grid, with an origin and no shape (§7.4, from 0.9)
+    const siteMark = !loc.shape && loc.origin && loc.site && !older(world.version, "0.9");
+    if (loc.origin && !loc.shape && !siteMark) error(`${loc.id}: origin without shape`);
+    if (siteMark) { shapes.set(loc.id, W.shapeOf(loc.id)); if (!get(loc.parent)) error(`${loc.id}: origin on a location without parent`); continue; }
     if (!loc.shape) continue;
     const sh = DMShape.parse(loc.shape);
     shapes.set(loc.id, sh);
@@ -145,7 +148,7 @@ export function lint(world, error, warn) {
   for (const [parent, list] of byParent) {
     // one kind of grid under one parent, all levels together
     const kinds = new Set(list.map(({ sh }) => sh.hex));
-    if (shapes.get(parent)) kinds.add(shapes.get(parent).hex);
+    if (shapes.get(parent) && !W.isSiteMark(get(parent))) kinds.add(shapes.get(parent).hex); // a site's one cell is on its parent's grid
     if (kinds.size > 1) error(`${parent}: its placed rooms mix square and hex grids`);
     const owner = new Map();
     for (const { loc, sh } of list) sh.rows.forEach((r, y) => [...r].forEach((g, x) => {
@@ -188,6 +191,15 @@ export function lint(world, error, warn) {
           error(`${p.id}: goes ${v} from ${p.a} (level ${get(p.a).level}) to ${p.b}, on a ${v === "up" ? "lower" : "higher"} level (${get(p.b).level})`);
       }
     }
+  }
+
+  // entry (from 0.9, §15.2 rule 16): a location within this one, not a template
+  for (const loc of byId.values()) {
+    if (loc.type !== "location" || loc.entry === undefined) continue;
+    const e = ref(loc, "entry", loc.entry);
+    if (!e) continue;
+    if (e.type !== "location" || e.template || e.id === loc.id || !within(e.id, loc.id))
+      error(`${loc.id}.entry: ${loc.entry} is not a location within ${loc.id}`);
   }
 
   // reachability (an error from 0.8) and the other warnings

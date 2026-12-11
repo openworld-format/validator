@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-kiln-field
+type: location
+name: Kiln Field
+parent: bf-vale
+description: The ruin of a lime kiln, a stone throat full of nettles.
+contents:
+  - id: bf-field-kiln-field-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  >.~
+  A~
+legend:
+  A: bf-p-blackthorn-hedge-kiln-field
+terrain:
+  "~": shallow-water
+origin:
+  x: 14
+  y: 9

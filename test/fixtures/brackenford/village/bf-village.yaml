@@ -2,7 +2,12 @@
 id: bf-village
 type: location
 name: Brackenford
-parent: bf-fields
+parent: bf-vale
+site: village
+origin:
+  x: 8
+  y: 9
+entry: bf-street
 description: |-
   > [!read]
   > Thirty houses of grey stone and thatch along a single street, a green with a well, the squat tower of a chapel, and behind its walls the slate roofs of Bracken Hall.

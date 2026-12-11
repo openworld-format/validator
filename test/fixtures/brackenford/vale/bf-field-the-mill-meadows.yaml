@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-the-mill-meadows
+type: location
+name: The Mill Meadows
+parent: bf-vale
+description: Water-meadows along the river, cut by the mill race; the slow knock of the wheel carries a long way.
+contents:
+  - id: bf-field-the-mill-meadows-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+  - id: bf-mill
+    type: fixture
+    name: Fenwick's mill
+    description: A timber watermill on the river, its wheel turning slowly. Flour dust hangs in the doorway.
+    interactions: The miller sells flour and lets travellers sleep in the loft for a copper.
+  - id: bf-fenwick
+    type: npc
+    name: Tobias Fenwick
+    role: miller
+    catalog: srd-5.2:commoner
+    attitude: neutral
+    where: at the mill
+    personality: Floury, suspicious, fair in his dealings.
+    goals: Have the river cleared of the drowned tree jamming his race.
+shape: |2
+   A~
+  >B.
+legend:
+  A: bf-mill
+  B: bf-p-cross-road-8
+terrain:
+  "~": shallow-water
+origin:
+  x: 13
+  y: 6

@@ -2,7 +2,8 @@
 id: bf-inn-pantry
 type: location
 name: Pantry
-parent: bf-inn-ground
+parent: bf-inn
+level: ground
 description: Shelves of cheeses, a ham, sacks of flour and barrels of small beer.
 shape: |
   ...

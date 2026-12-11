@@ -2,7 +2,8 @@
 id: bf-inn-common
 type: location
 name: Common room
-parent: bf-inn-ground
+parent: bf-inn
+level: ground
 description: |-
   > [!read]
   > A low smoky hall with a great hearth, long tables scarred by knives, and a bar of dark oak along one wall. A dozen locals look up as you come in, then back to their ale.

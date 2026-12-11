@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-foxearth
+type: location
+name: Foxearth
+parent: bf-vale
+description: A sandy bank riddled with fox earths.
+contents:
+  - id: bf-field-foxearth-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  A.
+  >BC
+legend:
+  A: bf-p-cross-road-3
+  B: bf-p-foxearth-haywards-strip
+  C: bf-p-snake-ditch-foxearth
+origin:
+  x: 6
+  y: 10

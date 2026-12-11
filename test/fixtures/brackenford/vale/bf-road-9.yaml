@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-road-9
+type: location
+name: The Vale Road, beyond the river
+parent: bf-vale
+description: On the far bank the road runs between alders and a broken wall.
+contents:
+  - id: bf-road-9-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road
+shape: |
+  AB
+  >
+legend:
+  A: bf-p-road-8-9
+  B: bf-p-road-9-10
+origin:
+  x: 16
+  y: 8

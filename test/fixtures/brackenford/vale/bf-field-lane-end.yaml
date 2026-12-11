@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-lane-end
+type: location
+name: Lane End
+parent: bf-vale
+description: Pasture just outside Brackenford where Mill Lane runs out into a sheep track.
+contents:
+  - id: bf-field-lane-end-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  >DC
+  .B.
+  >A
+legend:
+  A: bf-p-mill-lane-exit
+  B: bf-p-cross-road-6
+  C: bf-p-hares-furlong-lane-end
+  D: bf-p-lane-end-rush-moor
+origin:
+  x: 9
+  y: 7

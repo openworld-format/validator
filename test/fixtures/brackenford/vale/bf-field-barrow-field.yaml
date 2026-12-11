@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-barrow-field
+type: location
+name: Barrow Field
+parent: bf-vale
+description: A long low mound in the middle of a field, never ploughed.
+contents:
+  - id: bf-field-barrow-field-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |2
+   C.
+  >~AB
+legend:
+  A: bf-p-cross-road-9
+  B: bf-p-cross-road-10
+  C: bf-p-barrow-field-gallow-knap
+terrain:
+  "~": shallow-water
+origin:
+  x: 15
+  y: 6

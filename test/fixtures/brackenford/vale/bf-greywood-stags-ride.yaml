@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-stags-ride
+type: location
+name: Stag's Ride
+parent: bf-vale
+description: A long green ride kept open by deer, straight as a road.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-stags-ride-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  B.A
+  >C.
+legend:
+  A: bf-p-hangmans-oak-stags-ride
+  B: bf-p-owl-wood-stags-ride
+  C: bf-p-adders-slope-stags-ride
+origin:
+  x: 7
+  y: 0

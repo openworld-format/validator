@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-washing-green
+type: location
+name: The washing green
+parent: bf-village
+description: A strip of grass criss-crossed with washing lines, where the village's sheets flap like sails on a good day.
+shape: |
+  .......
+  A.....C
+  ...B...
+legend:
+  A: bf-p-pond-washing
+  B: bf-p-washing-green
+  C: bf-p-washing-gardens
+origin:
+  x: 21
+  y: 0

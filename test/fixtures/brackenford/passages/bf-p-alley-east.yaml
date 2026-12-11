@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-alley-east
+type: passage
+name: East end of Tallow Alley
+a: bf-tallow-alley
+b: bf-street
+nature: opening

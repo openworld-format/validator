@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-inn-yard
+type: location
+name: The inn yard
+parent: bf-village
+description: "A cobbled yard wrapped round the back and side of the Ford & Lantern: a woodpile, a pump, a dung heap steaming in the cold, and barrels waiting to be rolled in."
+shape: |
+  .............C
+  ....B.........
+  ..
+  ..
+  ..
+  ..
+  ..
+  ..
+  ..
+  ..
+  ..
+  ..
+  A.
+legend:
+  A: bf-p-inn-yard-gate
+  B: bf-p-inn-back-door
+  C: bf-p-inn-yard-pond
+origin:
+  x: 0
+  y: 0

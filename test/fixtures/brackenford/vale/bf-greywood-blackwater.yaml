@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-blackwater
+type: location
+name: Blackwater
+parent: bf-vale
+description: Peaty pools under alders; the water is the colour of tea.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-blackwater-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  AE
+  >CD
+   B
+legend:
+  A: bf-p-cross-road-1
+  B: bf-p-ashgrove-blackwater
+  C: bf-p-beech-hanger-blackwater
+  D: bf-p-thornyhurst-blackwater
+  E: bf-p-blackwater-road-1
+origin:
+  x: 0
+  y: 10

@@ -2,6 +2,11 @@
 id: bf-caves
 type: location
 name: The Bracken Caves
-parent: bf-fields
+parent: bf-vale
 access: passages
+site: cave
+origin:
+  x: 20
+  y: 3
+entry: bf-cave-mouth
 description: A cave in the north-east hills, hidden by bracken, that goes further down than anyone in the village knows.

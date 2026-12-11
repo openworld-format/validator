@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-mossy-bottom
+type: location
+name: Mossy Bottom
+parent: bf-vale
+description: A valley floor of moss over boulders, every sound soft.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-mossy-bottom-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  .B
+  >AC
+legend:
+  A: bf-p-mossy-bottom-the-green-chapel
+  B: bf-p-mossy-bottom-the-grey-holt
+  C: bf-p-bramble-bank-mossy-bottom
+origin:
+  x: 0
+  y: 0

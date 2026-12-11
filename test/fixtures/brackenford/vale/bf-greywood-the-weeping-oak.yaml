@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-the-weeping-oak
+type: location
+name: The Weeping Oak
+parent: bf-vale
+description: An oak whose bark oozes red sap. Woodcutters will not touch it.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-the-weeping-oak-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  DC.
+  >BA
+legend:
+  A: bf-p-fox-covert-the-weeping-oak
+  B: bf-p-mistle-wood-the-weeping-oak
+  C: bf-p-rabbit-bank-the-weeping-oak
+  D: bf-p-whin-moor-the-weeping-oak
+origin:
+  x: 18
+  y: 14

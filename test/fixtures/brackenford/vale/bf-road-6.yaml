@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-road-6
+type: location
+name: The Vale Road, the rise
+parent: bf-vale
+description: The road climbs a little rise; from the top you see the river and the bridge ahead.
+contents:
+  - id: bf-road-6-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road
+shape: |
+  >AB
+legend:
+  A: bf-p-road-5-6
+  B: bf-p-road-6-7
+origin:
+  x: 10
+  y: 9

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-tower-hill
+type: location
+name: Tower Hill
+parent: bf-vale
+description: A long green hill above the road, crowned by the stump of a ruined tower.
+contents:
+  - id: bf-field-tower-hill-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+  - id: bf-watchtower
+    type: fixture
+    name: Ruined watchtower
+    description: The stump of a round tower, two storeys left of four, ivy to the top. It overlooks the road for miles in both directions.
+    interactions: A DC 12 Wisdom (Survival) check finds a recent campfire and boot prints on the upper floor.
+    contents:
+      - id: bf-lookouts
+        type: mob
+        name: Bandit lookouts
+        creatures:
+          - name: Bandit
+            count: 2
+            catalog: srd-5.2:bandit
+        behavior: Watch the road and signal the band with a mirror. They run rather than fight.
+        presence: by day
+        contents:
+          - id: bf-lookout-purse
+            type: loot
+            coins:
+              sp: 14
+              cp: 30
+            items:
+              - name: Signal mirror
+                value: 5 gp
+shape: |
+  B  C
+  >A.ED
+legend:
+  A: bf-watchtower
+  B: bf-p-cross-road-4
+  C: bf-p-cross-road-6
+  D: bf-p-old-orchard-tower-hill
+  E: bf-p-hazel-brake-tower-hill
+origin:
+  x: 8
+  y: 10

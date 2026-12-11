@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-thornyhurst-blackwater
+type: passage
+name: Under the trees
+a: bf-brake-thornyhurst
+b: bf-greywood-blackwater
+nature: path

@@ -4,6 +4,7 @@ type: location
 name: Bracken Hall
 parent: bf-village
 access: passages
+entry: bf-manor-entrance
 levels:
   - key: cellar
     name: Cellars

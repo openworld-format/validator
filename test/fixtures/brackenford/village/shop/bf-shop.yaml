@@ -4,6 +4,7 @@ type: location
 name: Hobb's Sundries
 parent: bf-village
 access: passages
+entry: bf-shop-floor
 description: |-
   > [!read]
   > A narrow shop with a bow window crammed with lanterns, rope and boots. A bell rings over the door.

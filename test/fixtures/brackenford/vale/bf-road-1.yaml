@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-road-1
+type: location
+name: The Vale Road, west eaves
+parent: bf-vale
+description: The road comes out from under the oaks, rutted and puddled, with grass down the middle.
+contents:
+  - id: bf-road-1-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road
+shape: |
+  >BA
+legend:
+  A: bf-p-road-1-2
+  B: bf-p-blackwater-road-1
+origin:
+  x: 0
+  y: 9

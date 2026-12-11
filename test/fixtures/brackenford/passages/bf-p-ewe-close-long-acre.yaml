@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-ewe-close-long-acre
+type: passage
+name: Open pasture
+a: bf-field-ewe-close
+b: bf-field-long-acre
+nature: opening

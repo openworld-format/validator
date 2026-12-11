@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-bluebell-wood
+type: location
+name: Bluebell Wood
+parent: bf-vale
+description: Beech and bluebells; in spring the ground is a blue haze.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-bluebell-wood-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  > A
+  C.
+  >.B
+legend:
+  A: bf-p-bluebell-wood-fallen-oaks
+  B: bf-p-bluebell-wood-harts-spring
+  C: bf-p-hollow-lane-bluebell-wood
+origin:
+  x: 22
+  y: 1

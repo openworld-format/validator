@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-shop-back
+type: passage
+name: Back door
+a: bf-shop-store
+b: bf-tallow-alley
+nature: door
+closure: locked
+lock:
+  skill: Dexterity (Thieves' Tools)
+  dc: 12

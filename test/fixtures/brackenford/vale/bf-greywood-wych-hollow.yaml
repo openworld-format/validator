@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-wych-hollow
+type: location
+name: Wych Hollow
+parent: bf-vale
+description: A damp hollow of wych elms, their roots in black water.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-wych-hollow-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  AB
+  >..
+legend:
+  A: bf-p-badger-bank-wych-hollow
+  B: bf-p-fallen-oaks-wych-hollow
+origin:
+  x: 19
+  y: 0

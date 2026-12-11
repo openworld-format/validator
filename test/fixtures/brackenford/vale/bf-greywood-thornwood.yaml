@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-thornwood
+type: location
+name: Thornwood
+parent: bf-vale
+description: Old hawthorns grown into trees, twisted and grey.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-thornwood-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |2
+   C.
+  >A.B
+legend:
+  A: bf-p-hermits-rock-thornwood
+  B: bf-p-rook-wood-thornwood
+  C: bf-p-snake-ditch-thornwood
+origin:
+  x: 7
+  y: 14

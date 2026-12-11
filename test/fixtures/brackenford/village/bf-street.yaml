@@ -5,9 +5,9 @@ name: Main Street
 parent: bf-village
 description: A cobbled street, muddy at the edges, running east to west through the village. Houses lean over it on both sides.
 shape: |
-  ______C____DD___AAAAAAAAAA_______E_____BBB__
-  I___________________________________________
-  _______FF_______G_______________HH__________
+  I_____C____DD___AAAAAAAAAA__JJ___E___KKBBB___L____
+  P________________________________________________Q
+  MMM____FF_______G___NNNN________HH___________O____
 legend:
   A: bf-p-green-street
   B: bf-p-lane-street
@@ -17,7 +17,15 @@ legend:
   F: bf-p-church-doors
   G: bf-p-lychgate
   H: bf-p-manor-gates
-  I: bf-p-village-road
+  I: bf-p-inn-yard-gate
+  J: bf-p-alley-west
+  K: bf-p-alley-east
+  L: bf-p-paddock-street
+  M: bf-p-sawpit-street
+  N: bf-p-midden-street
+  O: bf-p-orchard-street
+  P: bf-p-village-road
+  Q: bf-p-village-road-east
 origin:
   x: 0
   y: 13

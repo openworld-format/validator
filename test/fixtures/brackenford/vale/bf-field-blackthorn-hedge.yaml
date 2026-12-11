@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-blackthorn-hedge
+type: location
+name: Blackthorn Hedge
+parent: bf-vale
+description: A thick old hedge of blackthorn between two pastures, heavy with sloes in autumn.
+contents:
+  - id: bf-field-blackthorn-hedge-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  >B~.AC
+legend:
+  A: bf-p-blackthorn-hedge-dewpond
+  B: bf-p-blackthorn-hedge-kiln-field
+  C: bf-p-blackthorn-hedge-maidens-rise
+terrain:
+  "~": shallow-water
+origin:
+  x: 13
+  y: 11

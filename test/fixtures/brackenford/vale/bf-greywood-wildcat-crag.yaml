@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-wildcat-crag
+type: location
+name: Wildcat Crag
+parent: bf-vale
+description: Broken rocks among the oaks, and the musky smell of a wildcat's lair.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-wildcat-crag-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  ~.
+  >~A
+legend:
+  A: bf-p-mistle-wood-wildcat-crag
+terrain:
+  "~": shallow-water
+origin:
+  x: 14
+  y: 14

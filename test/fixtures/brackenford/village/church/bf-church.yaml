@@ -4,6 +4,7 @@ type: location
 name: Chapel of the Dawn
 parent: bf-village
 access: passages
+entry: bf-church-nave
 description: |-
   > [!read]
   > A squat chapel of pale stone with a square bell tower. Over the door, a carved sun rises from a carved sea.

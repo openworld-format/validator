@@ -2,7 +2,8 @@
 id: bf-inn-stable
 type: location
 name: Stable
-parent: bf-inn-ground
+parent: bf-inn
+level: ground
 description: Four stalls, a hayloft, and the inn's old grey mare. Double doors open onto the street.
 contents:
   - id: bf-mare

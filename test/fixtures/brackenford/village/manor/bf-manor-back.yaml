@@ -10,13 +10,14 @@ shape: |
   ......
   C.D..B
   ....E.
-  ......
+  ..F...
 legend:
   A: bf-p-manor-back
   B: bf-p-manor-kitchen
   C: bf-p-manor-servants
   D: bf-p-manor-stair-up
   E: bf-p-manor-stair-down
+  F: bf-p-hall-ivy-door
 origin:
   x: 6
   y: 9

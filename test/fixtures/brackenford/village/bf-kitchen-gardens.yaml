@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-kitchen-gardens
+type: location
+name: The kitchen gardens
+parent: bf-village
+description: Rows of cabbages, beans and leeks behind wattle fences, each family's plot marked with a painted stake. A scarecrow wears an old hat of the steward's.
+shape: |
+  ...........
+  A..........
+  ..........B
+  .....C.....
+legend:
+  A: bf-p-washing-gardens
+  B: bf-p-gardens-lane
+  C: bf-p-gardens-alley
+origin:
+  x: 28
+  y: 0

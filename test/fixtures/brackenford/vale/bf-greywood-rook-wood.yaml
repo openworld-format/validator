@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-rook-wood
+type: location
+name: Rook Wood
+parent: bf-vale
+description: Tall elms full of rooks' nests, the ground white beneath.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-rook-wood-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  C.
+  >BA
+legend:
+  A: bf-p-hollytangle-rook-wood
+  B: bf-p-rook-wood-thornwood
+  C: bf-p-hazel-brake-rook-wood
+origin:
+  x: 10
+  y: 14

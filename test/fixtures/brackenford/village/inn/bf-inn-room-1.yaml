@@ -2,7 +2,8 @@
 id: bf-inn-room-1
 type: location
 name: Guest room 1
-parent: bf-inn-upper
+parent: bf-inn
+level: upper
 description: Two narrow beds, a washstand, a window on the street.
 shape: |
   .A..

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-lark-rise
+type: location
+name: Lark Rise
+parent: bf-vale
+description: A gentle rise of short grass, with larks going up from it all day.
+contents:
+  - id: bf-field-lark-rise-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |2
+   CB
+  >A.
+legend:
+  A: bf-p-cross-road-7
+  B: bf-p-cowslip-bank-lark-rise
+  C: bf-p-hares-furlong-lark-rise
+origin:
+  x: 11
+  y: 6

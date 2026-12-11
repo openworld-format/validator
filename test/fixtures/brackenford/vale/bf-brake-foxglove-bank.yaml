@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-brake-foxglove-bank
+type: location
+name: Foxglove Bank
+parent: bf-vale
+description: Foxgloves taller than a child on a bank of loose stone.
+conditions:
+  - difficult terrain
+contents:
+  - id: bf-brake-foxglove-bank-encounters
+    type: encounter-table
+    name: "Off the road: the brake"
+    from: bf-t-off-road
+shape: |
+  A
+  >CB
+  ::
+legend:
+  A: bf-p-foxglove-bank-tuskers-wallow
+  B: bf-p-foxglove-bank-ewe-close
+  C: bf-p-foxglove-bank-lichen-hill
+terrain:
+  ":": difficult
+origin:
+  x: 2
+  y: 6

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-alder-carr
+type: location
+name: Alder Carr
+parent: bf-vale
+description: Alders and wet ground along a ditch, full of midges.
+contents:
+  - id: bf-field-alder-carr-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  BC
+  >.A
+legend:
+  A: bf-p-cross-road-11
+  B: bf-p-alder-carr-gallow-knap
+  C: bf-p-alder-carr-middle-ground
+origin:
+  x: 18
+  y: 6

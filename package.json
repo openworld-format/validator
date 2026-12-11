@@ -1,6 +1,6 @@
 {
   "name": "openworld-validator",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Checks OpenWorld Format (.owf) worlds against the spec: JSON Schemas plus every validation rule and warning, for an .owf file or a YAML folder. CLI and library.",
   "license": "MIT",
   "author": "Gavrilo Bozovic",
@@ -46,7 +46,7 @@
   },
   "dependencies": {
     "ajv": "^8.20.0",
-    "openworld-core": "^0.2.0",
+    "openworld-core": "^0.3.0",
     "yaml": "^2.9.1"
   },
   "engines": {

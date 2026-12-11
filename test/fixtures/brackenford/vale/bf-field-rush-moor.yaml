@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-rush-moor
+type: location
+name: Rush Moor
+parent: bf-vale
+description: Wet ground, tussocks of rush and a smell of peat. Boots sink to the ankle.
+contents:
+  - id: bf-field-rush-moor-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |2
+   B.
+  >AC
+   .
+legend:
+  A: bf-p-crooks-pasture-rush-moor
+  B: bf-p-five-walls-rush-moor
+  C: bf-p-lane-end-rush-moor
+origin:
+  x: 7
+  y: 6

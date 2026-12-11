@@ -2,7 +2,7 @@
 id: bf-p-cave-mouth
 type: passage
 name: Cave mouth
-a: bf-brake
+a: bf-brake-stonechat-bank
 b: bf-cave-mouth
 nature: path
 side_a:

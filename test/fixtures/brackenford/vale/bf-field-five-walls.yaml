@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-five-walls
+type: location
+name: Five Walls
+parent: bf-vale
+description: Five drystone walls meet here at odd angles, and nobody remembers why.
+contents:
+  - id: bf-field-five-walls-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  C.A
+  >B.
+legend:
+  A: bf-p-five-walls-hares-furlong
+  B: bf-p-five-walls-rush-moor
+  C: bf-p-five-walls-wennas-fold
+origin:
+  x: 8
+  y: 4

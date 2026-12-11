@@ -32,7 +32,7 @@ contents:
         form: notice
         text: Strong backs wanted for digging work in the hills. Good pay, paid weekly. Ask at the Ford & Lantern for Master Orr's man.
 shape: |
-  ..............
+  ..FFF.....G...
   E.............
   ......C.......
   ..............
@@ -48,6 +48,8 @@ legend:
   C: bf-oak
   D: bf-notice-board
   E: bf-p-inn-side-door
+  F: bf-p-pond-green
+  G: bf-p-washing-green
 origin:
   x: 14
   y: 3

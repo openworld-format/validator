@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-tallow-alley
+type: location
+name: Tallow Alley
+parent: bf-village
+description: |-
+  > [!read]
+  > A narrow alley round the back of Hobb's shop, smelling of tallow and cats, choked with empty crates and a rain barrel.
+shape: |
+  .....A.....
+  ....D......
+  ..       ..
+  ..       ..
+  ..       ..
+  ..       ..
+  ..       ..
+  ..       ..
+  BB       CC
+legend:
+  A: bf-p-gardens-alley
+  B: bf-p-alley-west
+  C: bf-p-alley-east
+  D: bf-p-shop-back
+origin:
+  x: 28
+  y: 4

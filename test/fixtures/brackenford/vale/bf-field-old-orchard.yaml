@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-field-old-orchard
+type: location
+name: Old Orchard
+parent: bf-vale
+description: A dozen ancient apple trees, unpruned, where a farm stood once.
+contents:
+  - id: bf-field-old-orchard-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road
+shape: |
+  >AB
+  C.
+  >D
+legend:
+  A: bf-p-cross-road-7
+  B: bf-p-cross-road-8
+  C: bf-p-old-orchard-tower-hill
+  D: bf-p-bone-brake-old-orchard
+origin:
+  x: 12
+  y: 9

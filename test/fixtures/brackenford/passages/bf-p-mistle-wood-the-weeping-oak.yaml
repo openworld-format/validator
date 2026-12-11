@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-mistle-wood-the-weeping-oak
+type: passage
+name: Deer path
+a: bf-greywood-mistle-wood
+b: bf-greywood-the-weeping-oak
+nature: path

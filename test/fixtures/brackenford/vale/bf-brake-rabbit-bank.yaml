@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-brake-rabbit-bank
+type: location
+name: Rabbit Bank
+parent: bf-vale
+description: A sandy bank where the bracken thins, pocked with burrows.
+conditions:
+  - difficult terrain
+contents:
+  - id: bf-brake-rabbit-bank-encounters
+    type: encounter-table
+    name: "Off the road: the brake"
+    from: bf-t-off-road
+shape: |
+  BC
+  >DA
+legend:
+  A: bf-p-broom-hill-rabbit-bank
+  B: bf-p-rabbit-bank-whin-moor
+  C: bf-p-rabbit-bank-maidens-rise
+  D: bf-p-rabbit-bank-the-weeping-oak
+origin:
+  x: 18
+  y: 12

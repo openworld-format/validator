@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-old-orchard-tower-hill
+type: passage
+name: Open pasture
+a: bf-field-old-orchard
+b: bf-field-tower-hill
+nature: opening

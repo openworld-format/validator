@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-brake-nightjar-heath
+type: location
+name: Nightjar Heath
+parent: bf-vale
+description: Open heath among the bracken; at dusk, the churr of nightjars.
+conditions:
+  - difficult terrain
+contents:
+  - id: bf-brake-nightjar-heath-encounters
+    type: encounter-table
+    name: "Off the road: the brake"
+    from: bf-t-off-road
+shape: |2
+   ~B
+  >A~:
+legend:
+  A: bf-p-fernhollow-nightjar-heath
+  B: bf-p-nightjar-heath-rowan-scrub
+terrain:
+  ":": difficult
+  "~": shallow-water
+origin:
+  x: 15
+  y: 2

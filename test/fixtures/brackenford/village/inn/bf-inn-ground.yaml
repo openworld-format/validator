@@ -1,6 +1,0 @@
-# yaml-language-server: $schema=../../../../schema/file.schema.json
-id: bf-inn-ground
-type: location
-name: Ground floor
-parent: bf-inn
-access: passages

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-deep-holly
+type: location
+name: Deep Holly
+parent: bf-vale
+description: Holly understorey so thick the party goes in single file.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-deep-holly-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  A.B
+  >DC
+legend:
+  A: bf-p-deep-holly-hangmans-oak
+  B: bf-p-deep-holly-ivy-wood
+  C: bf-p-fernhollow-deep-holly
+  D: bf-p-the-tangle-deep-holly
+origin:
+  x: 12
+  y: 0

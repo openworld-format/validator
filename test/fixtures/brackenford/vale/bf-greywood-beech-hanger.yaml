@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-beech-hanger
+type: location
+name: Beech Hanger
+parent: bf-vale
+description: Beeches clinging to a steep slope, their roots like knuckles.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-beech-hanger-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  B
+  >.
+  ..
+  >A
+legend:
+  A: bf-p-ashgrove-beech-hanger
+  B: bf-p-beech-hanger-blackwater
+origin:
+  x: 0
+  y: 12

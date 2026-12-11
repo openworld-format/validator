@@ -5,13 +5,13 @@ name: Mill Lane
 parent: bf-village
 description: A narrow lane going north between cottages toward the river path and the mill.
 shape: |
+  _D_
+  ___
+  B__
   ___
   ___
   ___
-  ___
-  ___
-  ___
-  ___
+  __C
   ___
   ___
   ___
@@ -20,6 +20,9 @@ shape: |
   AAA
 legend:
   A: bf-p-lane-street
+  B: bf-p-gardens-lane
+  C: bf-p-paddock-lane
+  D: bf-p-mill-lane-exit
 origin:
   x: 39
   y: 0

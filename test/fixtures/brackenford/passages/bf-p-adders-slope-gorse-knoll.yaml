@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-adders-slope-gorse-knoll
+type: passage
+name: Sheep track
+a: bf-brake-adders-slope
+b: bf-brake-gorse-knoll
+nature: path

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-11
+
+Implements OWF 0.9.
+
+- `entry` must name a location within the place, not a template (rule 16).
+- `site` takes one of the site kinds of SPEC §7.4.
+- A site may have an `origin` without a `shape` from 0.9: it stands on one cell of its parent's grid, counts as that cell for overlaps, and keeps a grid of its own.
+- Needs openworld-core 0.3.
+
 ## 0.2.0 — 2026-12-10
 
 - **OpenWorld Format 0.8: levels.** Checks `levels` and `level` (§8.6): keys used once, a level on every placed room of a place that has levels and on no other room, `levels` present when two placed rooms are joined by stairs or anything else going up or down, and stairs going up to a level that is not lower. Placed rooms may overlap when they are on different levels.

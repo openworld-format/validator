@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-hangmans-oak
+type: location
+name: Hangman's Oak
+parent: bf-vale
+description: A huge lone oak in a glade, one branch worn smooth by a rope long gone.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-hangmans-oak-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |2
+   BA
+  >C.D
+legend:
+  A: bf-p-deep-holly-hangmans-oak
+  B: bf-p-hangmans-oak-stags-ride
+  C: bf-p-gorse-knoll-hangmans-oak
+  D: bf-p-the-tangle-hangmans-oak
+origin:
+  x: 9
+  y: 0

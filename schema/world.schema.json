@@ -196,6 +196,8 @@
           }
         },
         "level": { "$ref": "#/$defs/id", "description": "Since 0.8. The key of the parent's level this location is on. See SPEC.md §8.6." },
+        "entry": { "$ref": "#/$defs/id", "description": "Since 0.9. The location within this one where a party arriving without a passage is put. See SPEC.md §7.2." },
+        "site": { "enum": ["village", "town", "city", "castle", "tower", "temple", "ruin", "cave", "mine", "camp", "farm", "port"], "description": "Since 0.9. What kind of place it is, for an icon on maps. See SPEC.md §7.4." },
         "grid": { "$ref": "#/$defs/grid" },
         "orientation": { "$ref": "#/$defs/orientation" }
       }

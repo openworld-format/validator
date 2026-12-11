@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-hall-garden
+type: location
+name: The Hall's back garden
+parent: bf-village
+description: |-
+  > [!read]
+  > Gravel walks, box hedges and a sundial behind Bracken Hall, gone wild at the edges. Ivy covers the back wall of the house like a pelt.
+shape: |
+  ........C.....
+  ..............
+  A............B
+  ..............
+  ..............
+  ..............
+legend:
+  A: bf-p-midden-hall-garden
+  B: bf-p-hall-garden-kennels
+  C: bf-p-hall-ivy-door
+origin:
+  x: 24
+  y: 30

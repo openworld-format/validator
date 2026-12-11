@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-jays-thicket
+type: location
+name: Jay's Thicket
+parent: bf-vale
+description: Hazel and holly, and jays screaming at anyone who comes.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-jays-thicket-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+shape: |
+  > B
+   .
+  >A.
+legend:
+  A: bf-p-fox-covert-jays-thicket
+  B: bf-p-jays-thicket-wolf-hollow
+origin:
+  x: 22
+  y: 13

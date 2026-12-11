@@ -2,7 +2,8 @@
 id: bf-inn-bryn
 type: location
 name: Bryn's room
-parent: bf-inn-upper
+parent: bf-inn
+level: upper
 description: "The innkeeper's own room: a big bed, a strongbox, a portrait of a stern woman."
 contents:
   - id: bf-strongbox

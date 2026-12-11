@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-elder-bottom-hermits-rock
+type: passage
+name: Under the trees
+a: bf-brake-elder-bottom
+b: bf-greywood-hermits-rock
+nature: path

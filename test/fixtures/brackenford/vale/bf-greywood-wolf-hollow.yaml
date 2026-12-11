@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-greywood-wolf-hollow
+type: location
+name: Wolf Hollow
+parent: bf-vale
+description: A hollow under the roots of a fallen oak, the ground trodden bare and littered with bones.
+conditions:
+  - dense forest
+  - lightly obscured
+contents:
+  - id: bf-greywood-wolf-hollow-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road
+  - id: bf-wolf-den
+    type: mob
+    name: The Greywood pack
+    from: bf-t-wolves
+    description: A den under the roots of a fallen oak, littered with bones.
+shape: |
+  > C
+  DB
+  >A
+legend:
+  A: bf-wolf-den
+  B: bf-p-jays-thicket-wolf-hollow
+  C: bf-p-wolf-hollow-woodpecker-dell
+  D: bf-p-broom-hill-wolf-hollow
+origin:
+  x: 22
+  y: 11

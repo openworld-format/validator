@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-road-12
+type: location
+name: The Vale Road, east eaves
+parent: bf-vale
+description: The road runs into the shade of the Greywood, toward the world beyond the vale.
+contents:
+  - id: bf-road-12-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road
+shape: |
+  AB
+  >
+legend:
+  A: bf-p-road-11-12
+  B: bf-p-old-coppice-road-12
+origin:
+  x: 22
+  y: 8
