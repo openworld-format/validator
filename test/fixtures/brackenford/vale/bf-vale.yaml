@@ -14,3 +14,4 @@ notes: "Hexes are half a mile across. On foot, the party crosses 2 hexes an hour
 grid:
   size: 0.5
   unit: mi
+bounded: false

@@ -4,6 +4,7 @@ type: location
 name: Rook Wood
 parent: bf-vale
 description: Tall elms full of rooks' nests, the ground white beneath.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,12 +14,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  C.
-  >BA
-legend:
-  A: bf-p-hollytangle-rook-wood
-  B: bf-p-rook-wood-thornwood
-  C: bf-p-hazel-brake-rook-wood
+  ..
+  >..
 origin:
   x: 10
   y: 14

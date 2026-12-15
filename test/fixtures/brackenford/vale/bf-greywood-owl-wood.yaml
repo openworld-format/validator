@@ -4,6 +4,7 @@ type: location
 name: Owl Wood
 parent: bf-vale
 description: Ivy-choked oaks where owls call by day as well as night.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,14 +14,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |2
-   BA
-  >EDC
-legend:
-  A: bf-p-owl-wood-stags-ride
-  B: bf-p-owl-wood-the-grey-holt
-  C: bf-p-adders-slope-owl-wood
-  D: bf-p-birch-scrub-owl-wood
-  E: bf-p-bramble-bank-owl-wood
+   ..
+  >...
 origin:
   x: 4
   y: 0

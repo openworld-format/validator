@@ -4,6 +4,7 @@ type: location
 name: Maidens' Rise
 parent: bf-vale
 description: A low rise beyond the river where nine grey stones stand in a ring and nothing grazes.
+ground: grassland
 contents:
   - id: bf-field-maidens-rise-encounters
     type: encounter-table
@@ -15,16 +16,11 @@ contents:
     description: A ring of nine standing stones on a low rise, each leaning a little toward the centre.
     interactions: At dawn, the shadow of the tallest stone points toward the hills to the north-east.
 shape: |
-  >BC
-  ED
-  >AF
+  >..
+  ..
+  >A.
 legend:
   A: bf-stones
-  B: bf-p-cross-road-10
-  C: bf-p-cross-road-11
-  D: bf-p-burnt-brake-maidens-rise
-  E: bf-p-blackthorn-hedge-maidens-rise
-  F: bf-p-rabbit-bank-maidens-rise
 origin:
   x: 18
   y: 9

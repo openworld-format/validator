@@ -4,6 +4,7 @@ type: location
 name: Burnt Brake
 parent: bf-vale
 description: "A patch burnt last summer: black stalks and new green shoots."
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,14 +13,9 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |
-  >:A
-  CD
-  >B
-legend:
-  A: bf-p-cross-road-12
-  B: bf-p-broom-hill-burnt-brake
-  C: bf-p-burnt-brake-maidens-rise
-  D: bf-p-burnt-brake-woodpecker-dell
+  >::
+  ::
+  >:
 terrain:
   ":": difficult
 origin:

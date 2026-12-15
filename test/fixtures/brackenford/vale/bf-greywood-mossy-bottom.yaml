@@ -4,6 +4,7 @@ type: location
 name: Mossy Bottom
 parent: bf-vale
 description: A valley floor of moss over boulders, every sound soft.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,12 +14,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  .B
-  >AC
-legend:
-  A: bf-p-mossy-bottom-the-green-chapel
-  B: bf-p-mossy-bottom-the-grey-holt
-  C: bf-p-bramble-bank-mossy-bottom
+  ..
+  >..
 origin:
   x: 0
   y: 0

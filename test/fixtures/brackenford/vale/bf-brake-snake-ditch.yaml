@@ -4,6 +4,7 @@ type: location
 name: Snake Ditch
 parent: bf-vale
 description: An old boundary ditch, deep and choked with bracken.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,14 +13,10 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |
-  ACB
-  >DE
-legend:
-  A: bf-p-elder-bottom-snake-ditch
-  B: bf-p-hazel-brake-snake-ditch
-  C: bf-p-snake-ditch-foxearth
-  D: bf-p-snake-ditch-hermits-rock
-  E: bf-p-snake-ditch-thornwood
+  :::
+  >::
+terrain:
+  ":": difficult
 origin:
   x: 7
   y: 12

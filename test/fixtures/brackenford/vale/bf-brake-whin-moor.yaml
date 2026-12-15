@@ -4,6 +4,7 @@ type: location
 name: Whin Moor
 parent: bf-vale
 description: Whin and heather on poor ground, crossed by sheep tracks.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,13 +13,10 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |
-  AB
-  >CD
-legend:
-  A: bf-p-fern-ridge-whin-moor
-  B: bf-p-rabbit-bank-whin-moor
-  C: bf-p-whin-moor-mistle-wood
-  D: bf-p-whin-moor-the-weeping-oak
+  ::
+  >::
+terrain:
+  ":": difficult
 origin:
   x: 16
   y: 12

@@ -4,6 +4,7 @@ type: location
 name: Blackwater
 parent: bf-vale
 description: Peaty pools under alders; the water is the colour of tea.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,15 +14,9 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  AE
-  >CD
-   B
-legend:
-  A: bf-p-cross-road-1
-  B: bf-p-ashgrove-blackwater
-  C: bf-p-beech-hanger-blackwater
-  D: bf-p-thornyhurst-blackwater
-  E: bf-p-blackwater-road-1
+  ..
+  >..
+   .
 origin:
   x: 0
   y: 10

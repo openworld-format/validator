@@ -4,6 +4,7 @@ type: location
 name: Wether's Loss
 parent: bf-vale
 description: Where sheep stray and do not come back. The shepherds go round it.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,13 +13,8 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |
-  : B
-  >CDA
-legend:
-  A: bf-p-elder-bottom-wethers-loss
-  B: bf-p-thornyhurst-wethers-loss
-  C: bf-p-wethers-loss-ashgrove
-  D: bf-p-wethers-loss-toadstool-ring
+  : :
+  >:::
 terrain:
   ":": difficult
 origin:

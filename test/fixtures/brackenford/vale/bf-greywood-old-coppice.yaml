@@ -4,6 +4,7 @@ type: location
 name: Old Coppice
 parent: bf-vale
 description: Hazel and ash coppice, long uncut, grown into crooked thickets.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,11 +14,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  .A
-  >.B
-legend:
-  A: bf-p-harts-spring-old-coppice
-  B: bf-p-old-coppice-road-12
+  ..
+  >..
 origin:
   x: 22
   y: 6

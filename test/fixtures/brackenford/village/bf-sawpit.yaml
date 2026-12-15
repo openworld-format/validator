@@ -3,9 +3,10 @@ id: bf-sawpit
 type: location
 name: The sawpit
 parent: bf-village
+bounded: false
 description: A long pit under a lean-to roof beside the chapel, where two men saw planks, one on top and one below in the sawdust.
 shape: |
-  AAA
+  ...
   ...
   ...
   ...
@@ -17,7 +18,6 @@ shape: |
   ...
   BBB
 legend:
-  A: bf-p-sawpit-street
   B: bf-p-sawpit-glebe
 origin:
   x: 0

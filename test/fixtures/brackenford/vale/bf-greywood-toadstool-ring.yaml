@@ -4,6 +4,7 @@ type: location
 name: Toadstool Ring
 parent: bf-vale
 description: A wide ring of red toadstools in a beech glade. The locals walk round it.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,12 +14,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  .C
-  >AB
-legend:
-  A: bf-p-ashgrove-toadstool-ring
-  B: bf-p-hermits-rock-toadstool-ring
-  C: bf-p-wethers-loss-toadstool-ring
+  ..
+  >..
 origin:
   x: 3
   y: 14

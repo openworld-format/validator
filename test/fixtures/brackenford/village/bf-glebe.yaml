@@ -3,6 +3,7 @@ id: bf-glebe
 type: location
 name: The glebe
 parent: bf-village
+ground: grassland
 description: "The chapel's field: rough grass, three goats on tethers, and a hayrick behind a hurdle fence."
 shape: |
   AAA..........

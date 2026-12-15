@@ -4,6 +4,7 @@ type: location
 name: Adder's Slope
 parent: bf-vale
 description: A sunny slope of dead bracken where adders bask.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,14 +13,10 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |2
-   DE
-  >ACB
-legend:
-  A: bf-p-adders-slope-birch-scrub
-  B: bf-p-adders-slope-gorse-knoll
-  C: bf-p-adders-slope-wennas-fold
-  D: bf-p-adders-slope-owl-wood
-  E: bf-p-adders-slope-stags-ride
+   ::
+  >:::
+terrain:
+  ":": difficult
 origin:
   x: 6
   y: 2

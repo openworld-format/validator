@@ -4,6 +4,7 @@ type: location
 name: Wych Hollow
 parent: bf-vale
 description: A damp hollow of wych elms, their roots in black water.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,11 +14,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  AB
+  ..
   >..
-legend:
-  A: bf-p-badger-bank-wych-hollow
-  B: bf-p-fallen-oaks-wych-hollow
 origin:
   x: 19
   y: 0

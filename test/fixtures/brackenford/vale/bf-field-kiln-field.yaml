@@ -4,6 +4,7 @@ type: location
 name: Kiln Field
 parent: bf-vale
 description: The ruin of a lime kiln, a stone throat full of nettles.
+ground: grassland
 contents:
   - id: bf-field-kiln-field-encounters
     type: encounter-table
@@ -11,9 +12,7 @@ contents:
     from: bf-t-off-road
 shape: |
   >.~
-  A~
-legend:
-  A: bf-p-blackthorn-hedge-kiln-field
+  .~
 terrain:
   "~": shallow-water
 origin:

@@ -4,6 +4,7 @@ type: location
 name: The Weeping Oak
 parent: bf-vale
 description: An oak whose bark oozes red sap. Woodcutters will not touch it.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,13 +14,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  DC.
-  >BA
-legend:
-  A: bf-p-fox-covert-the-weeping-oak
-  B: bf-p-mistle-wood-the-weeping-oak
-  C: bf-p-rabbit-bank-the-weeping-oak
-  D: bf-p-whin-moor-the-weeping-oak
+  ...
+  >..
 origin:
   x: 18
   y: 14

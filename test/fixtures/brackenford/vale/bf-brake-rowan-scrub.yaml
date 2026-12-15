@@ -4,6 +4,7 @@ type: location
 name: Rowan Scrub
 parent: bf-vale
 description: Rowans with red berries among the ferns, a charm against witches.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,13 +13,10 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |
-  BD
-  >CA
-legend:
-  A: bf-p-hollow-lane-rowan-scrub
-  B: bf-p-nightjar-heath-rowan-scrub
-  C: bf-p-rowan-scrub-middle-ground
-  D: bf-p-rowan-scrub-badger-bank
+  ::
+  >::
+terrain:
+  ":": difficult
 origin:
   x: 18
   y: 2

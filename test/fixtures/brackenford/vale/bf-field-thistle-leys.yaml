@@ -4,17 +4,15 @@ type: location
 name: Thistle Leys
 parent: bf-vale
 description: Pasture gone to thistle, purple in summer and loud with goldfinches.
+ground: grassland
 contents:
   - id: bf-field-thistle-leys-encounters
     type: encounter-table
     name: "Off the road: the open vale"
     from: bf-t-off-road
 shape: |2
-   BA
+   ..
   >..
-legend:
-  A: bf-p-cowslip-bank-thistle-leys
-  B: bf-p-hares-furlong-thistle-leys
 origin:
   x: 11
   y: 4

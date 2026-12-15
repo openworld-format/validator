@@ -4,18 +4,15 @@ type: location
 name: Gallow Knap
 parent: bf-vale
 description: A bare knoll where an old gibbet post still stands, crusted with lichen.
+ground: grassland
 contents:
   - id: bf-field-gallow-knap-encounters
     type: encounter-table
     name: "Off the road: the open vale"
     from: bf-t-off-road
 shape: |2
-   ~C
-  >~BA
-legend:
-  A: bf-p-alder-carr-gallow-knap
-  B: bf-p-barrow-field-gallow-knap
-  C: bf-p-gallow-knap-middle-ground
+   ~.
+  >~..
 terrain:
   "~": shallow-water
 origin:

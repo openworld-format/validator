@@ -4,6 +4,7 @@ type: location
 name: Fernhollow
 parent: bf-vale
 description: A dip where the bracken grows taller than a rider.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,13 +13,10 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |2
-   CD
-  >BA
-legend:
-  A: bf-p-fernhollow-nightjar-heath
-  B: bf-p-fernhollow-the-tangle
-  C: bf-p-fernhollow-deep-holly
-  D: bf-p-fernhollow-ivy-wood
+   ::
+  >::
+terrain:
+  ":": difficult
 origin:
   x: 13
   y: 2

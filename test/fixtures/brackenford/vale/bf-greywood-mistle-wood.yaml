@@ -4,6 +4,7 @@ type: location
 name: Mistle Wood
 parent: bf-vale
 description: Old apple and lime trees hung with mistletoe.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,13 +14,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  CD
-  >BA
-legend:
-  A: bf-p-mistle-wood-the-weeping-oak
-  B: bf-p-mistle-wood-wildcat-crag
-  C: bf-p-fern-ridge-mistle-wood
-  D: bf-p-whin-moor-mistle-wood
+  ..
+  >..
 origin:
   x: 16
   y: 14

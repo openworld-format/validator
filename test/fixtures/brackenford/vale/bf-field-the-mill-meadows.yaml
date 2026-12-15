@@ -4,6 +4,7 @@ type: location
 name: The Mill Meadows
 parent: bf-vale
 description: Water-meadows along the river, cut by the mill race; the slow knock of the wheel carries a long way.
+ground: grassland
 contents:
   - id: bf-field-the-mill-meadows-encounters
     type: encounter-table
@@ -25,10 +26,9 @@ contents:
     goals: Have the river cleared of the drowned tree jamming his race.
 shape: |2
    A~
-  >B.
+  >..
 legend:
   A: bf-mill
-  B: bf-p-cross-road-8
 terrain:
   "~": shallow-water
 origin:

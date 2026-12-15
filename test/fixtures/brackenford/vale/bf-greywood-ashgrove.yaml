@@ -4,6 +4,7 @@ type: location
 name: Ashgrove
 parent: bf-vale
 description: Tall ash trees and open ground beneath, the easiest going in the wood.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,14 +14,9 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  >B
-   D
-  >AC
-legend:
-  A: bf-p-ashgrove-beech-hanger
-  B: bf-p-ashgrove-blackwater
-  C: bf-p-ashgrove-toadstool-ring
-  D: bf-p-wethers-loss-ashgrove
+  >.
+   .
+  >..
 origin:
   x: 1
   y: 13

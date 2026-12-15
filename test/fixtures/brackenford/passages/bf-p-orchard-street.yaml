@@ -1,7 +1,0 @@
-# yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-p-orchard-street
-type: passage
-name: Orchard wicket
-a: bf-hall-orchard
-b: bf-street
-nature: gate

@@ -4,17 +4,15 @@ type: location
 name: Dewpond
 parent: bf-vale
 description: A round clay-lined pond that never quite dries, ringed with hoofprints.
+ground: grassland
 contents:
   - id: bf-field-dewpond-encounters
     type: encounter-table
     name: "Off the road: the open vale"
     from: bf-t-off-road
 shape: |
-  >A.
-  .B
-legend:
-  A: bf-p-cross-road-9
-  B: bf-p-blackthorn-hedge-dewpond
+  >..
+  ..
 origin:
   x: 16
   y: 9

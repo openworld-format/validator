@@ -4,6 +4,7 @@ type: location
 name: Fern Ridge
 parent: bf-vale
 description: A long ridge of bracken with a view over the whole vale.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,13 +13,10 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |2
-   ~B
-  >A~C
-legend:
-  A: bf-p-bone-brake-fern-ridge
-  B: bf-p-fern-ridge-whin-moor
-  C: bf-p-fern-ridge-mistle-wood
+   ~:
+  >:~:
 terrain:
+  ":": difficult
   "~": shallow-water
 origin:
   x: 13

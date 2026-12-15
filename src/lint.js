@@ -2,10 +2,10 @@
 import { readWorld, older, DMShape } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.9"];
+export const VERSIONS = ["0.10"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
-const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9" }; // attributes added later
+const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10" }; // attributes added later
 
 export function lint(world, error, warn) {
   if (!VERSIONS.includes(world.version)) warn(`version ${world.version}: this checker implements ${VERSIONS.join(" and ")}`);
@@ -109,6 +109,7 @@ export function lint(world, error, warn) {
       if ([...g].length !== 1 || builtIn(g) || g === DMShape.SHIFT) error(`${loc.id}: terrain key "${g}" must be one character other than . # > ${road ? "_ " : ""}and space`);
       if (!used.has(g)) error(`${loc.id}: terrain glyph "${g}" is not drawn`);
       if (g in legend) error(`${loc.id}: "${g}" is in both the legend and the terrain`);
+      if (terrain[g] === "impassable" && older(world.version, "0.10")) error(`${loc.id}: impassable terrain needs version 0.10, the world says ${world.version}`);
     }
     for (const p of passages) if ((p.a === loc.id || p.b === loc.id) && !ids.has(p.id)) warn(`${loc.id}: passage ${p.id} is not in the legend`);
     if (loc.origin) {
@@ -202,10 +203,24 @@ export function lint(world, error, warn) {
       error(`${loc.id}.entry: ${loc.entry} is not a location within ${loc.id}`);
   }
 
-  // reachability (an error from 0.8) and the other warnings
+  // reachability (an error from 0.8) and the other warnings. From 0.10 a place is also reached
+  // when it is the neighbour of one that is, from neighbour to neighbour (§15.2, rule 15)
+  const reached = new Set();
+  const reach = (id) => {
+    const queue = [id];
+    while (queue.length) {
+      const x = queue.pop();
+      if (reached.has(x)) continue;
+      reached.add(x);
+      for (const n of W.neighbours(x)) queue.push(n.id);
+    }
+  };
+  for (const loc of byId.values()) {
+    if (loc.type === "location" && !loc.template && passages.some((p) => p.a === loc.id || p.b === loc.id || within(p.a, loc.id) || within(p.b, loc.id))) reach(loc.id);
+  }
   for (const loc of byId.values()) {
     if (loc.type !== "location" || loc.template || !loc.parent) continue;
-    if (get(loc.parent)?.access === "passages" && !passages.some((p) => p.a === loc.id || p.b === loc.id || within(p.a, loc.id) || within(p.b, loc.id)))
+    if (get(loc.parent)?.access === "passages" && !reached.has(loc.id))
       // an error from 0.8 (§15.2, rule 15), a warning before
       (older(world.version, "0.8") ? warn : error)(`${loc.id}: no passage reaches it, and ${loc.parent} is entered only through passages`);
   }

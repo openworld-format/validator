@@ -3,6 +3,7 @@ id: bf-inn-yard
 type: location
 name: The inn yard
 parent: bf-village
+ground: paved
 description: "A cobbled yard wrapped round the back and side of the Ford & Lantern: a woodpile, a pump, a dung heap steaming in the cold, and barrels waiting to be rolled in."
 shape: |
   .............C

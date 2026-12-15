@@ -4,6 +4,7 @@ type: location
 name: Bramble Bank
 parent: bf-vale
 description: Bramble over everything, hooking at cloaks; blackberries in season.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,14 +13,10 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |
-  CED
-  >BA
-legend:
-  A: bf-p-birch-scrub-bramble-bank
-  B: bf-p-bramble-bank-tuskers-wallow
-  C: bf-p-bramble-bank-mossy-bottom
-  D: bf-p-bramble-bank-owl-wood
-  E: bf-p-bramble-bank-the-grey-holt
+  :::
+  >::
+terrain:
+  ":": difficult
 origin:
   x: 2
   y: 2

@@ -1,7 +1,0 @@
-# yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-p-midden-street
-type: passage
-name: Midden Lane
-a: bf-midden-lane
-b: bf-street
-nature: opening

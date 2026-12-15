@@ -4,6 +4,7 @@ type: location
 name: Bracken Sea
 parent: bf-vale
 description: Unbroken bracken in every direction, rustling like surf.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,11 +13,8 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |
-  B
-  >:A
-legend:
-  A: bf-p-cross-road-12
-  B: bf-p-bracken-sea-stonechat-bank
+  :
+  >::
 terrain:
   ":": difficult
 origin:

@@ -4,6 +4,7 @@ type: location
 name: Hazel Brake
 parent: bf-vale
 description: Hazel coppice gone wild among the ferns.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,13 +13,10 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |2
-   BC
-  >DA
-legend:
-  A: bf-p-bone-brake-hazel-brake
-  B: bf-p-hazel-brake-snake-ditch
-  C: bf-p-hazel-brake-tower-hill
-  D: bf-p-hazel-brake-rook-wood
+   ::
+  >::
+terrain:
+  ":": difficult
 origin:
   x: 9
   y: 12

@@ -4,6 +4,7 @@ type: location
 name: The Vale Road, the milestone
 parent: bf-vale
 description: A grassy stretch of road with a stone post at the verge.
+ground: heath
 contents:
   - id: bf-road-11-table
     type: encounter-table
@@ -14,11 +15,8 @@ contents:
     name: Milestone
     description: "A stone post: BRACKENFORD III on one face, a weathered sun on the other."
 shape: |
-  AB
+  __
   >
-legend:
-  A: bf-p-road-10-11
-  B: bf-p-road-11-12
 origin:
   x: 20
   y: 8

@@ -3,6 +3,7 @@ id: bf-bee-garden
 type: location
 name: The bee garden
 parent: bf-village
+ground: farmland
 description: |-
   > [!read]
   > Behind the churchyard wall, a garden of lavender and thyme humming with bees. A row of straw hives stands on a stone bench.

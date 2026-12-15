@@ -4,6 +4,7 @@ type: location
 name: Woodpecker Dell
 parent: bf-vale
 description: A dell of dead standing trees, drummed on all day.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -14,12 +15,8 @@ contents:
     from: bf-t-off-road
 shape: |
   >..
-  CA
-  >B
-legend:
-  A: bf-p-wolf-hollow-woodpecker-dell
-  B: bf-p-broom-hill-woodpecker-dell
-  C: bf-p-burnt-brake-woodpecker-dell
+  ..
+  >.
 origin:
   x: 22
   y: 9

@@ -3,6 +3,7 @@ id: bf-churchyard
 type: location
 name: Churchyard
 parent: bf-village
+ground: grassland
 description: Leaning headstones in long grass, a yew tree, and a lych-gate onto the street.
 contents:
   - id: bf-gravedigger

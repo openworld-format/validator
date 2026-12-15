@@ -3,11 +3,13 @@ id: bf-midden-lane
 type: location
 name: Midden Lane
 parent: bf-village
+bounded: false
+ground: paved
 description: |-
   > [!read]
   > A muddy back lane between the churchyard and the wall of the Hall, where the village throws what it does not want. Rats scatter at your step.
 shape: |
-  BBBB
+  ....
   ....
   ....
   ....
@@ -29,7 +31,6 @@ shape: |
   ....
 legend:
   A: bf-p-bees-midden
-  B: bf-p-midden-street
   C: bf-p-midden-hall-garden
 origin:
   x: 20

@@ -3,14 +3,14 @@ id: bf-washing-green
 type: location
 name: The washing green
 parent: bf-village
+bounded: false
+ground: grassland
 description: A strip of grass criss-crossed with washing lines, where the village's sheets flap like sails on a good day.
 shape: |
   .......
-  A.....C
-  ...B...
+  ......C
+  .......
 legend:
-  A: bf-p-pond-washing
-  B: bf-p-washing-green
   C: bf-p-washing-gardens
 origin:
   x: 21

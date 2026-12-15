@@ -1,7 +1,0 @@
-# yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-p-hares-furlong-lane-end
-type: passage
-name: Open pasture
-a: bf-field-hares-furlong
-b: bf-field-lane-end
-nature: opening

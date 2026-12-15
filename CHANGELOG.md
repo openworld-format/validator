@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-15
+
+Implements OWF 0.10.
+
+- `bounded` and `ground` on a location, and `impassable` terrain, are checked against the schema and need version 0.10.
+- Rule 15: a place is also reached when it is the neighbour of a reached place on open ground (`bounded: false`), from neighbour to neighbour.
+- Needs openworld-core 0.4.
+
 ## 0.3.0 — 2026-12-11
 
 Implements OWF 0.9.

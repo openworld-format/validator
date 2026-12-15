@@ -3,6 +3,7 @@ id: bf-hall-garden
 type: location
 name: The Hall's back garden
 parent: bf-village
+ground: grassland
 description: |-
   > [!read]
   > Gravel walks, box hedges and a sundial behind Bracken Hall, gone wild at the edges. Ivy covers the back wall of the house like a pelt.

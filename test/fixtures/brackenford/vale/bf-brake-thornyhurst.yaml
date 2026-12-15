@@ -4,6 +4,7 @@ type: location
 name: Thornyhurst
 parent: bf-vale
 description: A thicket of hawthorn and sloe, hung with tufts of sheep's wool.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -13,12 +14,8 @@ contents:
     from: bf-t-off-road
 shape: |
   ::
-  >CB
-   A
-legend:
-  A: bf-p-thornyhurst-wethers-loss
-  B: bf-p-thornyhurst-haywards-strip
-  C: bf-p-thornyhurst-blackwater
+  >::
+   :
 terrain:
   ":": difficult
 origin:

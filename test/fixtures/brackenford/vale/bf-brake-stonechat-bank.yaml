@@ -4,6 +4,7 @@ type: location
 name: Stonechat Bank
 parent: bf-vale
 description: Rocky ground under the north-east hills, bracken to the shoulder; stonechats clack from the gorse tops.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -13,13 +14,12 @@ contents:
     from: bf-t-off-road
 shape: |
   A
-  >CD
-   B
+  >::
+   :
 legend:
   A: bf-p-cave-mouth
-  B: bf-p-bracken-sea-stonechat-bank
-  C: bf-p-hollow-lane-stonechat-bank
-  D: bf-p-stonechat-bank-harts-spring
+terrain:
+  ":": difficult
 origin:
   x: 20
   y: 4

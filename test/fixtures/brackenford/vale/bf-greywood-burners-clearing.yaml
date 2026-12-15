@@ -4,6 +4,7 @@ type: location
 name: Burners' Clearing
 parent: bf-vale
 description: A clearing of stumps and turf mounds under the oaks, the air blue with charcoal smoke.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -21,13 +22,11 @@ contents:
     description: A family of four around a smoking turf mound, black to the elbows.
     goals: Sell charcoal at the shop and be left alone. They have heard digging under the hills at night.
 shape: |
-  C
-  >BA
+  .
+  >.A
    .
 legend:
   A: bf-charcoal
-  B: bf-p-burners-clearing-lichen-hill
-  C: bf-p-burners-clearing-the-green-chapel
 origin:
   x: 0
   y: 4

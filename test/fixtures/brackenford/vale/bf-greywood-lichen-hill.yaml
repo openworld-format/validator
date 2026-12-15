@@ -4,6 +4,7 @@ type: location
 name: Lichen Hill
 parent: bf-vale
 description: A stony hilltop of stunted oaks bearded with lichen.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -13,13 +14,9 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  B
-  >.C
-  A.
-legend:
-  A: bf-p-cross-road-1
-  B: bf-p-burners-clearing-lichen-hill
-  C: bf-p-foxglove-bank-lichen-hill
+  .
+  >..
+  ..
 origin:
   x: 0
   y: 6

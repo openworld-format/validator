@@ -4,6 +4,7 @@ type: location
 name: Tower Hill
 parent: bf-vale
 description: A long green hill above the road, crowned by the stump of a ruined tower.
+ground: grassland
 contents:
   - id: bf-field-tower-hill-encounters
     type: encounter-table
@@ -34,14 +35,10 @@ contents:
               - name: Signal mirror
                 value: 5 gp
 shape: |
-  B  C
-  >A.ED
+  .  .
+  >A...
 legend:
   A: bf-watchtower
-  B: bf-p-cross-road-4
-  C: bf-p-cross-road-6
-  D: bf-p-old-orchard-tower-hill
-  E: bf-p-hazel-brake-tower-hill
 origin:
   x: 8
   y: 10

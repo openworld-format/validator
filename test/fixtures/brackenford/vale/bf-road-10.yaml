@@ -4,17 +4,15 @@ type: location
 name: The Vale Road, the long straight
 parent: bf-vale
 description: A long straight stretch of road between hedges, dusty in summer.
+ground: grassland
 contents:
   - id: bf-road-10-table
     type: encounter-table
     name: On the road
     from: bf-t-on-road
 shape: |
-  AB
+  __
   >
-legend:
-  A: bf-p-road-9-10
-  B: bf-p-road-10-11
 origin:
   x: 18
   y: 8

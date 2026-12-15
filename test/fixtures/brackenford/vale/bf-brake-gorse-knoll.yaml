@@ -4,6 +4,7 @@ type: location
 name: Gorse Knoll
 parent: bf-vale
 description: A knoll of gorse, yellow and coconut-scented, impassable in places.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,12 +13,8 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |
-  CB
-  >A:
-legend:
-  A: bf-p-adders-slope-gorse-knoll
-  B: bf-p-gorse-knoll-the-tangle
-  C: bf-p-gorse-knoll-hangmans-oak
+  ::
+  >::
 terrain:
   ":": difficult
 origin:

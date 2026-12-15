@@ -4,6 +4,7 @@ type: location
 name: Hollytangle
 parent: bf-vale
 description: Holly trees so close their crowns touch, grey sheets of web strung between them.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -28,11 +29,10 @@ contents:
           - name: Potion of Healing
             catalog: srd-5.2:potion-of-healing
 shape: |
-  B.
+  ..
   >A.
 legend:
   A: bf-webbed-hollow
-  B: bf-p-hollytangle-rook-wood
 origin:
   x: 12
   y: 14

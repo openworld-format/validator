@@ -1,7 +1,0 @@
-# yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-p-blackwater-road-1
-type: passage
-name: Into the Greywood
-a: bf-greywood-blackwater
-b: bf-road-1
-nature: path

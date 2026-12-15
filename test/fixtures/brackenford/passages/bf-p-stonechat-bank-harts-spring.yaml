@@ -1,7 +1,0 @@
-# yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-p-stonechat-bank-harts-spring
-type: passage
-name: Under the trees
-a: bf-brake-stonechat-bank
-b: bf-greywood-harts-spring
-nature: path

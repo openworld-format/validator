@@ -3,9 +3,10 @@ id: bf-kennel-yard
 type: location
 name: The kennel yard
 parent: bf-village
+bounded: false
 description: Kennels for the Hall's hounds round a muddy yard. The hounds bay at anyone they do not know.
 shape: |2
-      ...B....
+      ........
       ........
       ........
       ........
@@ -17,7 +18,6 @@ shape: |2
   ............
 legend:
   A: bf-p-hall-garden-kennels
-  B: bf-p-kennels-orchard
 origin:
   x: 38
   y: 26

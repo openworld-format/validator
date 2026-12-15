@@ -4,16 +4,14 @@ type: location
 name: The Vale Road, west brake
 parent: bf-vale
 description: The road cuts through bracken taller than a rider; the verges are trampled where something crossed.
+ground: heath
 contents:
   - id: bf-road-2-table
     type: encounter-table
     name: On the road
     from: bf-t-on-road
 shape: |
-  >AB
-legend:
-  A: bf-p-road-1-2
-  B: bf-p-road-2-3
+  >__
 origin:
   x: 2
   y: 9

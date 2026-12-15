@@ -4,6 +4,7 @@ type: location
 name: Wildcat Crag
 parent: bf-vale
 description: Broken rocks among the oaks, and the musky smell of a wildcat's lair.
+ground: forest
 conditions:
   - dense forest
   - lightly obscured
@@ -14,9 +15,7 @@ contents:
     from: bf-t-off-road
 shape: |
   ~.
-  >~A
-legend:
-  A: bf-p-mistle-wood-wildcat-crag
+  >~.
 terrain:
   "~": shallow-water
 origin:

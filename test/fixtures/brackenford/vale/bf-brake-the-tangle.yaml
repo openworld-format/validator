@@ -4,6 +4,7 @@ type: location
 name: The Tangle
 parent: bf-vale
 description: Bracken, bramble and honeysuckle knotted chest-high.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,13 +13,8 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |
-  BDC
-  >:A
-legend:
-  A: bf-p-fernhollow-the-tangle
-  B: bf-p-gorse-knoll-the-tangle
-  C: bf-p-the-tangle-deep-holly
-  D: bf-p-the-tangle-hangmans-oak
+  :::
+  >::
 terrain:
   ":": difficult
 origin:

@@ -60,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.9") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.10") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.9")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.10")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -182,4 +182,28 @@ test("a site on one cell (0.9): an origin without shape, its own grid, one cell 
   const old = vale({ origin: { x: 3, y: 0 } });
   old.version = "0.8";
   assert.ok(validate(old).errors.some((x) => x.includes("town: origin without shape")));
+});
+
+test("unbounded places (0.10): reached from neighbour to neighbour", () => {
+  const fields = (vale = {}) => world([
+    { id: "vale", type: "location", access: "passages", bounded: false, ...vale },
+    { id: "gate", type: "location", parent: "vale", origin: { x: 0, y: 4 }, shape: ".\n>" },
+    { id: "a", type: "location", parent: "vale", origin: { x: 0, y: 0 }, shape: "..\n>.." },
+    { id: "b", type: "location", parent: "vale", origin: { x: 2, y: 0 }, shape: "..\n>..", ground: "forest" },
+    { id: "c", type: "location", parent: "vale", origin: { x: 4, y: 0 }, shape: ".:\n>..", terrain: { ":": "impassable" }, ground: "hills" },
+    { id: "road", type: "passage", nature: "road", a: "gate", b: "a", side_a: { direction: "n" }, side_b: { direction: "s" } },
+  ], "0.10");
+  assert.deepEqual(validate(fields()).errors, []);
+  // bounded, b and c are no longer reached
+  const e = validate(fields({ bounded: true })).errors;
+  assert.ok(e.some((x) => x.includes("b: no passage reaches it")), e.join("\n"));
+  assert.ok(e.some((x) => x.includes("c: no passage reaches it")), e.join("\n"));
+  // the attributes and the terrain need 0.10
+  const old = fields();
+  old.version = "0.9";
+  const oe = validate(old).errors;
+  assert.ok(oe.some((x) => x.includes("bounded needs version 0.10")), oe.join("\n"));
+  assert.ok(oe.some((x) => x.includes("ground needs version 0.10")), oe.join("\n"));
+  assert.ok(oe.some((x) => x.includes("impassable terrain needs version 0.10")), oe.join("\n"));
+  assert.ok(validate(world([{ id: "x", type: "location", ground: "lava" }], "0.10")).errors.length);
 });

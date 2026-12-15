@@ -3,6 +3,8 @@ id: bf-lane
 type: location
 name: Mill Lane
 parent: bf-village
+bounded: false
+ground: paved
 description: A narrow lane going north between cottages toward the river path and the mill.
 shape: |
   _D_
@@ -11,17 +13,15 @@ shape: |
   ___
   ___
   ___
-  __C
   ___
   ___
   ___
   ___
   ___
-  AAA
+  ___
+  ___
 legend:
-  A: bf-p-lane-street
   B: bf-p-gardens-lane
-  C: bf-p-paddock-lane
   D: bf-p-mill-lane-exit
 origin:
   x: 39

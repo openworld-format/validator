@@ -1,7 +1,0 @@
-# yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-p-pond-green
-type: passage
-name: North end of the green
-a: bf-duck-pond
-b: bf-green
-nature: opening

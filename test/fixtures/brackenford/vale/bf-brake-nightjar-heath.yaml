@@ -4,6 +4,7 @@ type: location
 name: Nightjar Heath
 parent: bf-vale
 description: Open heath among the bracken; at dusk, the churr of nightjars.
+ground: heath
 conditions:
   - difficult terrain
 contents:
@@ -12,11 +13,8 @@ contents:
     name: "Off the road: the brake"
     from: bf-t-off-road
 shape: |2
-   ~B
-  >A~:
-legend:
-  A: bf-p-fernhollow-nightjar-heath
-  B: bf-p-nightjar-heath-rowan-scrub
+   ~:
+  >:~:
 terrain:
   ":": difficult
   "~": shallow-water

@@ -4,6 +4,7 @@ type: location
 name: Wenna's Fold
 parent: bf-vale
 description: Sheep-cropped turf around a shepherd's hut and a fold of drystone walls. Three dogs come out to look at you.
+ground: grassland
 contents:
   - id: bf-off-road-fields
     type: encounter-table
@@ -24,13 +25,11 @@ contents:
         name: Wenna's hut
         description: A turf-roofed hut with a fold of drystone walls. A pot of mutton stew is always on.
 shape: |2
-   C
-  >AB
+   .
+  >A.
   ..
 legend:
   A: bf-wenna
-  B: bf-p-five-walls-wennas-fold
-  C: bf-p-adders-slope-wennas-fold
 origin:
   x: 6
   y: 4

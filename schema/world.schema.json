@@ -170,7 +170,7 @@
           "type": "object",
           "description": "Since 0.4. Characters of shape that stand for a kind of terrain. See SPEC.md §8.8.",
           "propertyNames": { "pattern": "^[^.#> \\t\\r\\n]$" },
-          "additionalProperties": { "enum": ["difficult", "shallow-water", "deep-water"] }
+          "additionalProperties": { "enum": ["difficult", "shallow-water", "deep-water", "impassable"] }
         },
         "origin": {
           "type": "object",
@@ -198,6 +198,8 @@
         "level": { "$ref": "#/$defs/id", "description": "Since 0.8. The key of the parent's level this location is on. See SPEC.md §8.6." },
         "entry": { "$ref": "#/$defs/id", "description": "Since 0.9. The location within this one where a party arriving without a passage is put. See SPEC.md §7.2." },
         "site": { "enum": ["village", "town", "city", "castle", "tower", "temple", "ruin", "cave", "mine", "camp", "farm", "port"], "description": "Since 0.9. What kind of place it is, for an icon on maps. See SPEC.md §7.4." },
+        "bounded": { "type": "boolean", "description": "Since 0.10. Default true, inherited. false: open ground, left freely into any unbounded neighbour on the same grid and level. See SPEC.md §7.5." },
+        "ground": { "enum": ["grassland", "farmland", "heath", "scrub", "forest", "hills", "mountains", "marsh", "desert", "snow", "water", "paved"], "description": "Since 0.10. What its ground is, for colouring maps. See SPEC.md §7.6." },
         "grid": { "$ref": "#/$defs/grid" },
         "orientation": { "$ref": "#/$defs/orientation" }
       }

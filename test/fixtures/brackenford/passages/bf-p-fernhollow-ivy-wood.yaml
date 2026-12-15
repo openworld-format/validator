@@ -1,7 +1,0 @@
-# yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-p-fernhollow-ivy-wood
-type: passage
-name: Under the trees
-a: bf-brake-fernhollow
-b: bf-greywood-ivy-wood
-nature: path
