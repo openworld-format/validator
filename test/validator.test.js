@@ -60,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.12") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.13") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.12")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.13")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -209,7 +209,7 @@ test("unbounded places (0.10): reached from neighbour to neighbour", () => {
 });
 
 test("kinds of ground (0.11)", () => {
-  const w = (kinds, objects, version = "0.12") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
+  const w = (kinds, objects, version = "0.13") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
   const root = (extra) => ({ id: "root", type: "location", name: "Root", ...extra });
   const ok = validate(w({ "ice-shelf": { name: "Ice shelf", moves: "difficult", color: "#dfeef5" }, forest: { moves: "impassable" } },
     [root({ ground: "ice-shelf" }), { id: "wood", type: "location", name: "Wood", parent: "root", ground: "forest" }]));
@@ -232,6 +232,14 @@ test("kinds of ground (0.11)", () => {
   assert.ok(validate(w({ lava: { moves: "open" } }, [root()], "0.10")).errors.some((x) => x.includes("world.kinds needs version 0.11")));
   assert.ok(validate(w(undefined, [root({ ground: "forest" })], "0.10")).errors.length === 0);
   assert.ok(validate(w(undefined, [root({ ground: "deep-water" })], "0.10")).errors.some((x) => x.includes("of version 0.10")));
+});
+
+test("a passage's length (0.13)", () => {
+  const r = { id: "r", type: "location", name: "R" };
+  const a = { id: "a", type: "location", name: "A", parent: "r" }, b = { id: "b", type: "location", name: "B", parent: "r" };
+  const p = { id: "p", type: "passage", a: "a", b: "b", length: "1½ miles", side_a: { direction: "in" }, side_b: { direction: "out" } };
+  assert.deepEqual(validate(world([r, a, b, p])).errors, []);
+  assert.ok(validate(world([r, a, b, p], "0.12")).errors.some((e) => e.includes("length needs version 0.13")));
 });
 
 test("groups, footprints and unnamed places (0.12)", () => {

@@ -34,7 +34,7 @@ const r = validateFolder("my-world");                      // { world, files, er
 
 ## Format versions
 
-Version 0.6 implements OpenWorld Format 0.12. A world declaring another version gets a warning, then the 0.12 rules, except those that depend on the version: a world keeps the meaning of the version it declares.
+Version 0.7 implements OpenWorld Format 0.13. A world declaring another version gets a warning, then the 0.13 rules, except those that depend on the version: a world keeps the meaning of the version it declares.
 
 The schemas come from the [spec](https://openworld.observer/spec); `npm run schemas` copies them from a checkout of it next to this one.
 

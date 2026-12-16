@@ -257,6 +257,7 @@
           "examples": ["door", "gate", "stairs", "ladder", "trapdoor", "tunnel", "corridor", "street", "road", "path", "bridge", "window", "portal"]
         },
         "flow": { "enum": ["both", "a-to-b", "b-to-a"], "default": "both" },
+        "length": { "type": "string", "description": "Since 0.13. How long it is, in the world's words. See SPEC.md §9.1." },
         "closure": { "enum": ["open", "closed", "locked", "barred"], "description": "Default: closed for a door, gate or trapdoor in a world of version 0.4 or later, open otherwise. See SPEC.md §9.1." },
         "lock": { "$ref": "#/$defs/check" },
         "key": { "$ref": "#/$defs/ids" },

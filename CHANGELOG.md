@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-16
+
+Implements OWF 0.13. Needs openworld-core 0.6.
+
+- A passage's `length` (free text) needs 0.13.
+
 ## 0.6.0 — 2026-12-16
 
 Implements OWF 0.12. Needs openworld-core 0.6.
