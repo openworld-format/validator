@@ -6,10 +6,9 @@ parent: bf-vale
 description: A clearing of stumps and turf mounds under the oaks, the air blue with charcoal smoke.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
-  - id: bf-off-road-forest
+  - id: bf-greywood-burners-clearing-encounters
     type: encounter-table
     name: "Off the road: the Greywood"
     from: bf-t-off-road
@@ -21,12 +20,12 @@ contents:
     attitude: neutral
     description: A family of four around a smoking turf mound, black to the elbows.
     goals: Sell charcoal at the shop and be left alone. They have heard digging under the hills at night.
-shape: |
-  .
+shape: |2
+    .
   >.A
    .
 legend:
   A: bf-charcoal
 origin:
-  x: 0
-  y: 4
+  x: 2
+  y: 6

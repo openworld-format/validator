@@ -6,18 +6,16 @@ parent: bf-vale
 description: Beeches clinging to a steep slope, their roots like knuckles.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-beech-hanger-encounters
     type: encounter-table
     name: "Off the road: the Greywood"
     from: bf-t-off-road
-shape: |
-  .
-  >.
-  ..
-  >.
+shape: |2
+   .
+  >..
+   ...
 origin:
-  x: 0
-  y: 12
+  x: 19
+  y: 16

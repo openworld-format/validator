@@ -1,19 +1,19 @@
 # yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-field-rush-moor
+id: bf-field-brookside
 type: location
-name: Rush Moor
+name: Brookside
 parent: bf-vale
-description: Wet ground, tussocks of rush and a smell of peat. Boots sink to the ankle.
+description: Water-meadow beside a quick brook, lush and soft underfoot.
 ground: grassland
 contents:
-  - id: bf-field-rush-moor-encounters
+  - id: bf-field-brookside-encounters
     type: encounter-table
     name: "Off the road: the open vale"
     from: bf-t-off-road
-shape: |2
-   ..
-  >..
-   .
+shape: |
+  .
+  >.
+  ..
 origin:
-  x: 7
-  y: 6
+  x: 0
+  y: 16

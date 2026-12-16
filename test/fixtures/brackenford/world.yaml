@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../schema/file.schema.json
 format: openworld
-version: "0.10"
+version: "0.11"
 world:
   title: Brackenford
   system: dnd5e-2024
@@ -12,3 +12,16 @@ world:
     Written for the OpenWorld Format and released under the Creative Commons Attribution 4.0 International License (CC BY 4.0). Creature and item names refer to the System Reference Document 5.2 by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd, licensed under CC BY 4.0.
   orientation:
     up: n
+  kinds:
+    deep-wood:
+      name: Deep wood
+      moves: impassable
+      color: "#1f3d26"
+      description: "Old forest grown too close for anyone to pass: trunks, thorn and fallen timber knotted together."
+      notes: No one goes in, on foot or mounted. Cutting a way through takes a day per hex and a crew with axes; whatever lives inside does not like it.
+    peaks:
+      name: Peaks
+      moves: impassable
+      color: "#6e655e"
+      description: Sheer rock and knife-edge ridges above the fells.
+      notes: No path goes up. A climber with ropes and pitons might try, at the DM's ruling, but no one in the vale ever has.

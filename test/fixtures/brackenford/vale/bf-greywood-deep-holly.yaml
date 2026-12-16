@@ -6,7 +6,6 @@ parent: bf-vale
 description: Holly understorey so thick the party goes in single file.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-deep-holly-encounters
@@ -14,8 +13,7 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  ...
   >..
 origin:
-  x: 12
-  y: 0
+  x: 5
+  y: 5

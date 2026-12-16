@@ -6,7 +6,6 @@ parent: bf-vale
 description: Hazel and holly, and jays screaming at anyone who comes.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-jays-thicket-encounters
@@ -14,9 +13,7 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  > .
-   .
   >..
 origin:
-  x: 22
-  y: 13
+  x: 2
+  y: 19

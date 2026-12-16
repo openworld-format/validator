@@ -6,7 +6,6 @@ parent: bf-vale
 description: A ring of yews around a mossy stone, like a chapel without a roof.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-the-green-chapel-encounters
@@ -14,9 +13,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  ..
-  >..
+  >.
    .
 origin:
-  x: 0
-  y: 2
+  x: 8
+  y: 9

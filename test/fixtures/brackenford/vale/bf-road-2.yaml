@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../../../schema/file.schema.json
 id: bf-road-2
 type: location
-name: The Vale Road, west brake
+name: The Vale Road, the western pastures
 parent: bf-vale
-description: The road cuts through bracken taller than a rider; the verges are trampled where something crossed.
-ground: heath
+description: Open pasture on both sides, stone walls running off from the road, sheep watching you go.
+ground: grassland
 contents:
   - id: bf-road-2-table
     type: encounter-table
@@ -13,5 +13,5 @@ contents:
 shape: |
   >__
 origin:
-  x: 2
-  y: 9
+  x: 3
+  y: 13

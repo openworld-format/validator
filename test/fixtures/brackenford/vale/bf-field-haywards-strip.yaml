@@ -11,8 +11,8 @@ contents:
     name: "Off the road: the open vale"
     from: bf-t-off-road
 shape: |
-  ..
-  >..
+  .
+  >.
 origin:
-  x: 4
-  y: 10
+  x: 0
+  y: 12

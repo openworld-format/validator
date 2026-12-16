@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../../../schema/file.schema.json
 id: bf-road-6
 type: location
-name: The Vale Road, the rise
+name: The Vale Road, the Greywood
 parent: bf-vale
-description: The road climbs a little rise; from the top you see the river and the bridge ahead.
-ground: grassland
+description: The road runs under oak and holly, rutted and dim; the wood presses in on both sides.
+ground: forest
 contents:
   - id: bf-road-6-table
     type: encounter-table
@@ -12,6 +12,7 @@ contents:
     from: bf-t-on-road
 shape: |
   >__
+  _
 origin:
-  x: 10
-  y: 9
+  x: 7
+  y: 5

@@ -6,7 +6,6 @@ parent: bf-vale
 description: A hollow under the roots of a fallen oak, the ground trodden bare and littered with bones.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-wolf-hollow-encounters
@@ -20,10 +19,12 @@ contents:
     description: A den under the roots of a fallen oak, littered with bones.
 shape: |
   > .
-  ..
-  >A
+   .
+  >...
+  .A..
+  >....
 legend:
   A: bf-wolf-den
 origin:
-  x: 22
-  y: 11
+  x: 21
+  y: 13

@@ -3,14 +3,16 @@ id: bf-vale
 type: location
 name: The Bracken Vale
 description: |-
-  A long green vale between wooded hills: pasture and bracken around a single road, a quick shallow river running north to south, and the Greywood closing in on every side.
+  A green vale ringed by hills and old forest: pasture and bracken along a winding road, a quick river running down from the northern fells, too deep to wade except at the ford of Brackenford, and the Greywood closing in on every side.
 
   **The open vale.** Rolling pasture cropped short by sheep, stone walls half-swallowed by turf, and the river glinting between alders.
 
   **The bracken brake.** Bracken taller than a man, tangled with bramble and young birch, where the pasture gives up and the forest has not yet begun.
 
-  **The Greywood.** Old oak and holly, grey with lichen, crowding the hills. The light comes down green and the ground is soft with a hundred years of leaves.
-notes: "Hexes are half a mile across. On foot, the party crosses 2 hexes an hour on the road or in the open vale, 1 hex an hour through the bracken brake or the Greywood. Travel on the road is quick and fairly safe by day: roll on *On the road* once per 4 hours of travel; off the road, on the table of the part the party is in."
+  **The Greywood.** Old oak and holly, grey with lichen, crowding the hills. The light comes down green and the ground is soft with a hundred years of leaves. In its heart the trees grow too close for anyone to pass.
+
+  **The hills and the fells.** Sheep-walks and cairns on the hills; above them scree, crags and bare tops, and peaks no one climbs.
+notes: "Hexes are half a mile across. On foot, the party crosses 2 hexes an hour on the road, in the open vale and on the hills, 1 hex an hour on difficult ground: the brake, the Greywood, the marsh and the fells. Impassable hexes (the deep wood, the peaks) cannot be entered. The river is deep and quick: it is crossed at the ford, or swum. Travel on the road is quick and fairly safe by day: roll on *On the road* once per 4 hours of travel; off the road, on the table of the part the party is in."
 grid:
   size: 0.5
   unit: mi

@@ -1,17 +1,19 @@
 # yaml-language-server: $schema=../../../schema/file.schema.json
 id: bf-road-3
 type: location
-name: The Vale Road, west pastures
+name: The Vale Road, by Wenna's Fold
 parent: bf-vale
-description: Open pasture on both sides, stone walls running off from the road, sheep watching you go.
+description: The road bends north past a shepherd's fold; dogs bark from behind the walls, and the bracken begins.
 ground: grassland
 contents:
   - id: bf-road-3-table
     type: encounter-table
     name: On the road
     from: bf-t-on-road
-shape: |
-  >__
+shape: |2
+   _
+  >_
+  _
 origin:
-  x: 4
-  y: 9
+  x: 5
+  y: 10

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-hill-cairn-head
+type: location
+name: Cairn Head
+parent: bf-vale
+description: A rounded summit with a great cairn, added to by every shepherd who passes.
+ground: hills
+contents:
+  - id: bf-hill-cairn-head-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road
+shape: |
+  >..
+  ..  ..
+  >....
+  .
+origin:
+  x: 0
+  y: 1

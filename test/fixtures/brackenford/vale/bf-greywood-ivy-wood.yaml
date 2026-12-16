@@ -6,18 +6,17 @@ parent: bf-vale
 description: Every trunk wrapped in ivy, the wood dark even at noon.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-ivy-wood-encounters
     type: encounter-table
     name: "Off the road: the Greywood"
     from: bf-t-off-road
-shape: |2
-   .~
-  >..~
+shape: |
+  =
+  >=
 terrain:
-  "~": shallow-water
+  =: deep-water
 origin:
   x: 14
-  y: 0
+  y: 6

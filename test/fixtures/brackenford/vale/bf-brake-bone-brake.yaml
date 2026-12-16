@@ -5,8 +5,6 @@ name: Bone Brake
 parent: bf-vale
 description: Bracken grown over a hollow where crows gather and something smells of old death.
 ground: heath
-conditions:
-  - difficult terrain
 contents:
   - id: bf-brake-bone-brake-encounters
     type: encounter-table
@@ -30,13 +28,12 @@ contents:
     discovery:
       skill: Wisdom (Perception)
       dc: 12
-shape: |2
-   A:
-  >::
+shape: |
+  >..
+   A.
+  > .
 legend:
   A: bf-dead-traveller
-terrain:
-  ":": difficult
 origin:
-  x: 11
-  y: 12
+  x: 9
+  y: 11

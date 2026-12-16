@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-hill-sheepwalk
+type: location
+name: Sheepwalk
+parent: bf-vale
+description: Rolling hill pasture crossed by a hundred sheep paths, each going somewhere else.
+ground: hills
+contents:
+  - id: bf-hill-sheepwalk-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road
+shape: |2
+   .
+  >..
+   ..
+  > .
+origin:
+  x: 23
+  y: 0

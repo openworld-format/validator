@@ -6,7 +6,6 @@ parent: bf-vale
 description: A steep bank of badger setts, the spoil heaps fresh.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-badger-bank-encounters
@@ -14,8 +13,8 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  ..
   >..
+   ..
 origin:
-  x: 17
-  y: 0
+  x: 6
+  y: 7

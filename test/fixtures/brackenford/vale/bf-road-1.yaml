@@ -1,17 +1,18 @@
 # yaml-language-server: $schema=../../../schema/file.schema.json
 id: bf-road-1
 type: location
-name: The Vale Road, west eaves
+name: The Vale Road, west end
 parent: bf-vale
-description: The road comes out from under the oaks, rutted and puddled, with grass down the middle.
-ground: forest
+description: The road comes into the vale from the west over open pasture, rutted and puddled, with grass down the middle.
+ground: grassland
 contents:
   - id: bf-road-1-table
     type: encounter-table
     name: On the road
     from: bf-t-on-road
 shape: |
-  >__
+  ____
+  >
 origin:
   x: 0
-  y: 9
+  y: 14

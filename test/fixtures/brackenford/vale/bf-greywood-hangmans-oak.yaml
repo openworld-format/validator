@@ -6,16 +6,18 @@ parent: bf-vale
 description: A huge lone oak in a glade, one branch worn smooth by a rope long gone.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-hangmans-oak-encounters
     type: encounter-table
     name: "Off the road: the Greywood"
     from: bf-t-off-road
-shape: |2
-   ..
-  >...
+shape: |
+  > =
+   =
+  >=.
+terrain:
+  =: deep-water
 origin:
-  x: 9
-  y: 0
+  x: 14
+  y: 3

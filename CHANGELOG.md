@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-16
+
+Implements OWF 0.11. Needs openworld-core 0.5.
+
+- Rule 17, kinds of ground: every `ground` and `terrain` value is a built-in kind or one declared in `world.kinds`, and a declared new kind says how it `moves`. A world before 0.11 keeps the closed lists of 0.10, and `world.kinds` needs 0.11.
+- The schemas take any well-formed kind name in `ground` and `terrain`, and check `world.kinds`: `moves` one of `open`, `difficult`, `wade`, `swim`, `impassable`, and `color` as `#rrggbb`.
+
 ## 0.4.0 — 2026-12-15
 
 Implements OWF 0.10.

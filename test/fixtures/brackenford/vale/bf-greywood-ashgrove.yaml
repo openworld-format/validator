@@ -6,7 +6,6 @@ parent: bf-vale
 description: Tall ash trees and open ground beneath, the easiest going in the wood.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-ashgrove-encounters
@@ -14,9 +13,11 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  >.
-   .
-  >..
+  >.=
+  .==
+  > =
+terrain:
+  =: deep-water
 origin:
-  x: 1
-  y: 13
+  x: 14
+  y: 17

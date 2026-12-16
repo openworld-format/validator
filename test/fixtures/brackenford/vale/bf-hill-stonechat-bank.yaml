@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-hill-stonechat-bank
+type: location
+name: Stonechat Bank
+parent: bf-vale
+description: Rocky ground under the north-east fells, bracken to the shoulder; stonechats clack from the gorse tops.
+ground: hills
+contents:
+  - id: bf-hill-stonechat-bank-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road
+shape: |
+  >. .
+  .A..
+legend:
+  A: bf-p-cave-mouth
+origin:
+  x: 20
+  y: 1

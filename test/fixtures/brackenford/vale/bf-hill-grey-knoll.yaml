@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-hill-grey-knoll
+type: location
+name: Grey Knoll
+parent: bf-vale
+description: A hill of grey outcrops and thin turf; ravens sit on the rocks.
+ground: hills
+contents:
+  - id: bf-hill-grey-knoll-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road
+shape: |
+  >..
+   .
+origin:
+  x: 6
+  y: 1

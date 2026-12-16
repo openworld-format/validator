@@ -6,16 +6,18 @@ parent: bf-vale
 description: A valley floor of moss over boulders, every sound soft.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
-  - id: bf-greywood-mossy-bottom-encounters
+  - id: bf-off-road-forest
     type: encounter-table
     name: "Off the road: the Greywood"
     from: bf-t-off-road
-shape: |
-  ..
-  >..
+shape: |2
+     .
+  >   .
+     ..
+  >  ..
+  ....
 origin:
-  x: 0
+  x: 8
   y: 0

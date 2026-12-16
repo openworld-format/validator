@@ -1,18 +1,19 @@
 # yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-field-alder-carr
+id: bf-field-hall-fields
 type: location
-name: Alder Carr
+name: Hall Fields
 parent: bf-vale
-description: Alders and wet ground along a ditch, full of midges.
-ground: grassland
+description: The manor's wheat, behind a ditch and a quickset hedge.
+ground: farmland
 contents:
-  - id: bf-field-alder-carr-encounters
+  - id: bf-field-hall-fields-encounters
     type: encounter-table
     name: "Off the road: the open vale"
     from: bf-t-off-road
 shape: |
-  ..
+  .
   >..
+   .
 origin:
-  x: 18
-  y: 6
+  x: 12
+  y: 8

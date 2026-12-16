@@ -6,7 +6,7 @@ parent: bf-vale
 description: Sheep-cropped turf around a shepherd's hut and a fold of drystone walls. Three dogs come out to look at you.
 ground: grassland
 contents:
-  - id: bf-off-road-fields
+  - id: bf-field-wennas-fold-encounters
     type: encounter-table
     name: "Off the road: the open vale"
     from: bf-t-off-road
@@ -24,12 +24,12 @@ contents:
         type: fixture
         name: Wenna's hut
         description: A turf-roofed hut with a fold of drystone walls. A pot of mutton stew is always on.
-shape: |2
-   .
-  >A.
-  ..
+shape: |
+  > ..
+   .A
+  >...
 legend:
   A: bf-wenna
 origin:
-  x: 6
-  y: 4
+  x: 5
+  y: 11

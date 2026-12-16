@@ -6,7 +6,6 @@ parent: bf-vale
 description: Hazel and ash coppice, long uncut, grown into crooked thickets.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-old-coppice-encounters
@@ -14,8 +13,12 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  ..
-  >..
+  >..=
+   ..=...
+  >  =...
+     ==
+terrain:
+  =: deep-water
 origin:
-  x: 22
-  y: 6
+  x: 12
+  y: 11

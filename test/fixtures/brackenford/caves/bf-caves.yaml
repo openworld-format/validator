@@ -6,8 +6,8 @@ parent: bf-vale
 access: passages
 site: cave
 origin:
-  x: 20
-  y: 3
+  x: 21
+  y: 1
 entry: bf-cave-mouth
 bounded: true
-description: A cave in the north-east hills, hidden by bracken, that goes further down than anyone in the village knows.
+description: A cave under the north-east fells, hidden by bracken, that goes further down than anyone in the village knows.

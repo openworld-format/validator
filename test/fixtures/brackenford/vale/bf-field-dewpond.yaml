@@ -12,7 +12,8 @@ contents:
     from: bf-t-off-road
 shape: |
   >..
-  ..
+   ...
+  >...
 origin:
-  x: 16
-  y: 9
+  x: 23
+  y: 11

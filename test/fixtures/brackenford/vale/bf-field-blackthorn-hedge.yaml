@@ -10,10 +10,10 @@ contents:
     type: encounter-table
     name: "Off the road: the open vale"
     from: bf-t-off-road
-shape: |
-  >.~...
-terrain:
-  "~": shallow-water
+shape: |2
+   .
+  >..
+  ..
 origin:
-  x: 13
-  y: 11
+  x: 26
+  y: 12

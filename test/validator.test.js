@@ -32,7 +32,7 @@ const bad = {
   "clue with node": { id: "c", type: "clue", content: "c", parent: "x", node: "n" },
   "roll table without die": { id: "t", type: "encounter-table", parent: "x", entries: [{ range: 1, text: "a" }] },
   "document with an image": { id: "d", type: "document", parent: "x", image: "map.png" },
-  "unknown terrain kind": { id: "x", type: "location", shape: ".~.", terrain: { "~": "lava" } },
+  "badly named terrain kind": { id: "x", type: "location", shape: ".~.", terrain: { "~": "Lava Field" } },
   "terrain with a built-in glyph": { id: "x", type: "location", shape: "...", terrain: { ".": "difficult" } },
   "unknown site": { id: "x", type: "location", site: "hamlet" },
   "entry not an id": { id: "x", type: "location", entry: "Common room" },
@@ -60,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.10") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.11") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.10")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.11")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -206,4 +206,30 @@ test("unbounded places (0.10): reached from neighbour to neighbour", () => {
   assert.ok(oe.some((x) => x.includes("ground needs version 0.10")), oe.join("\n"));
   assert.ok(oe.some((x) => x.includes("impassable terrain needs version 0.10")), oe.join("\n"));
   assert.ok(validate(world([{ id: "x", type: "location", ground: "lava" }], "0.10")).errors.length);
+});
+
+test("kinds of ground (0.11)", () => {
+  const w = (kinds, objects, version = "0.11") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
+  const root = (extra) => ({ id: "root", type: "location", name: "Root", ...extra });
+  const ok = validate(w({ "ice-shelf": { name: "Ice shelf", moves: "difficult", color: "#dfeef5" }, forest: { moves: "impassable" } },
+    [root({ ground: "ice-shelf" }), { id: "wood", type: "location", parent: "root", ground: "forest" }]));
+  assert.deepEqual(ok.errors, []);
+  // an unknown kind, in ground or terrain
+  const unknown = validate(w(undefined, [root({ ground: "lava" })])).errors;
+  assert.ok(unknown.some((x) => x.includes("lava is not a kind of ground of this world")), unknown.join("\n"));
+  const cell = validate(w({ lava: { moves: "impassable" } }, [root({ shape: "..L\n", terrain: { L: "lava" } }), ])).errors;
+  assert.deepEqual(cell, []);
+  const cell2 = validate(w(undefined, [root({ shape: "..L\n", terrain: { L: "lava" } })])).errors;
+  assert.ok(cell2.some((x) => x.includes("terrain.L: lava")), cell2.join("\n"));
+  // a new kind says how it moves; a built-in one need not
+  const nomoves = validate(w({ lava: { name: "Lava" }, forest: { color: "#113311" } }, [root()])).errors;
+  assert.ok(nomoves.some((x) => x.includes("world.kinds.lava")), nomoves.join("\n"));
+  assert.ok(!nomoves.some((x) => x.includes("world.kinds.forest")), nomoves.join("\n"));
+  // a bad colour or way of moving fails the schema
+  assert.ok(validate(w({ lava: { moves: "fly" } }, [root()])).errors.length);
+  assert.ok(validate(w({ lava: { moves: "open", color: "red" } }, [root()])).errors.length);
+  // kinds need 0.11; a 0.10 world keeps the closed lists
+  assert.ok(validate(w({ lava: { moves: "open" } }, [root()], "0.10")).errors.some((x) => x.includes("world.kinds needs version 0.11")));
+  assert.ok(validate(w(undefined, [root({ ground: "forest" })], "0.10")).errors.length === 0);
+  assert.ok(validate(w(undefined, [root({ ground: "deep-water" })], "0.10")).errors.some((x) => x.includes("of version 0.10")));
 });

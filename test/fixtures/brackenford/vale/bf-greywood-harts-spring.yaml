@@ -6,7 +6,6 @@ parent: bf-vale
 description: A spring under a rock, trampled by deer, the water very cold.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-harts-spring-encounters
@@ -14,8 +13,10 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  ..
-  >..
+  >=
+  =
+terrain:
+  =: deep-water
 origin:
-  x: 22
-  y: 4
+  x: 15
+  y: 9

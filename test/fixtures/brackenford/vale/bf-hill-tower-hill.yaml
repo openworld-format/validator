@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-field-tower-hill
+id: bf-hill-tower-hill
 type: location
 name: Tower Hill
 parent: bf-vale
 description: A long green hill above the road, crowned by the stump of a ruined tower.
-ground: grassland
+ground: hills
 contents:
-  - id: bf-field-tower-hill-encounters
+  - id: bf-hill-tower-hill-encounters
     type: encounter-table
-    name: "Off the road: the open vale"
+    name: "Off the road: the hills"
     from: bf-t-off-road
   - id: bf-watchtower
     type: fixture
@@ -35,10 +35,10 @@ contents:
               - name: Signal mirror
                 value: 5 gp
 shape: |
-  .  .
-  >A...
+  >  .
+  ...A
 legend:
   A: bf-watchtower
 origin:
-  x: 8
-  y: 10
+  x: 0
+  y: 5

@@ -14,13 +14,13 @@ contents:
     type: fixture
     name: The Nine Maidens
     description: A ring of nine standing stones on a low rise, each leaning a little toward the centre.
-    interactions: At dawn, the shadow of the tallest stone points toward the hills to the north-east.
+    interactions: At dawn, the shadow of the tallest stone points north, toward the fells and the caves.
 shape: |
-  >..
-  ..
-  >A.
+  > A
+   ..
+  >...
 legend:
   A: bf-stones
 origin:
-  x: 18
-  y: 9
+  x: 20
+  y: 5

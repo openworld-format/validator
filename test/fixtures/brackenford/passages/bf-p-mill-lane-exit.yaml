@@ -2,13 +2,13 @@
 id: bf-p-mill-lane-exit
 type: passage
 name: Top of Mill Lane
-a: bf-field-lane-end
+a: bf-field-the-mill-meadows
 b: bf-lane
 nature: path
-description: Mill Lane runs out of the village between hedges and becomes a sheep track over the pasture, toward the river and the mill.
+description: Mill Lane runs out of the village between hedges and becomes a track along the river, up to the mill.
 side_a:
-  direction: w
+  direction: se
   label: Mill Lane, into Brackenford
 side_b:
   direction: n
-  label: the sheep track toward the mill
+  label: the track up to the mill

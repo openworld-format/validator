@@ -6,7 +6,6 @@ parent: bf-vale
 description: Holly trees so close their crowns touch, grey sheets of web strung between them.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-hollytangle-encounters
@@ -29,10 +28,13 @@ contents:
           - name: Potion of Healing
             catalog: srd-5.2:potion-of-healing
 shape: |
-  ..
-  >A.
+  > ..
+    ..
+  >...
+   .A.
+  >...
 legend:
   A: bf-webbed-hollow
 origin:
-  x: 12
-  y: 14
+  x: 11
+  y: 13

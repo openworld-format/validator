@@ -6,16 +6,15 @@ parent: bf-vale
 description: Ivy-choked oaks where owls call by day as well as night.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-owl-wood-encounters
     type: encounter-table
     name: "Off the road: the Greywood"
     from: bf-t-off-road
-shape: |2
-   ..
-  >...
+shape: |
+  .
+  >.
 origin:
-  x: 4
+  x: 25
   y: 0

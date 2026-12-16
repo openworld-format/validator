@@ -6,7 +6,6 @@ parent: bf-vale
 description: A dell of dead standing trees, drummed on all day.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-woodpecker-dell-encounters
@@ -14,9 +13,9 @@ contents:
     name: "Off the road: the Greywood"
     from: bf-t-off-road
 shape: |
-  >..
-  ..
-  >.
+  >  .
+   ...
+  >.  .
 origin:
-  x: 22
-  y: 9
+  x: 18
+  y: 11

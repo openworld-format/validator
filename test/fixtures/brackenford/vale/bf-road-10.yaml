@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../schema/file.schema.json
 id: bf-road-10
 type: location
-name: The Vale Road, the long straight
+name: The Vale Road, beyond the river
 parent: bf-vale
-description: A long straight stretch of road between hedges, dusty in summer.
+description: On the far bank the road runs over open pasture, a broken wall beside it.
 ground: grassland
 contents:
   - id: bf-road-10-table
@@ -11,8 +11,8 @@ contents:
     name: On the road
     from: bf-t-on-road
 shape: |
-  __
+  ____
   >
 origin:
-  x: 18
+  x: 17
   y: 8

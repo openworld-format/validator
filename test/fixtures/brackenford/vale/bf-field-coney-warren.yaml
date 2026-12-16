@@ -1,21 +1,21 @@
 # yaml-language-server: $schema=../../../schema/file.schema.json
-id: bf-field-lane-end
+id: bf-field-coney-warren
 type: location
-name: Lane End
+name: Coney Warren
 parent: bf-vale
-description: Pasture just outside Brackenford where Mill Lane runs out into a sheep track.
+description: A rabbit warren, the turf pocked and nibbled short.
 ground: grassland
 contents:
-  - id: bf-field-lane-end-encounters
+  - id: bf-field-coney-warren-encounters
     type: encounter-table
     name: "Off the road: the open vale"
     from: bf-t-off-road
 shape: |
-  >..
   ...
-  >A
-legend:
-  A: bf-p-mill-lane-exit
+  >...
+  ....
+  >....
+   .
 origin:
-  x: 9
-  y: 7
+  x: 6
+  y: 14

@@ -6,17 +6,20 @@ parent: bf-vale
 description: Peaty pools under alders; the water is the colour of tea.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-blackwater-encounters
     type: encounter-table
     name: "Off the road: the Greywood"
     from: bf-t-off-road
-shape: |
-  ..
-  >..
-   .
+shape: |2
+   =..
+  >=...
+   ...
+  >=..
+   =
+terrain:
+  =: deep-water
 origin:
-  x: 0
-  y: 10
+  x: 16
+  y: 14

@@ -6,13 +6,13 @@ parent: bf-vale
 description: A long strip of old ploughland gone back to grass, its ridges still showing.
 ground: grassland
 contents:
-  - id: bf-field-long-acre-encounters
+  - id: bf-off-road-fields
     type: encounter-table
     name: "Off the road: the open vale"
     from: bf-t-off-road
 shape: |
   ...
-  >..
+  >
 origin:
-  x: 4
-  y: 4
+  x: 0
+  y: 0

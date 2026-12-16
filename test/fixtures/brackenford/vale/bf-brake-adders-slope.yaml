@@ -5,18 +5,14 @@ name: Adder's Slope
 parent: bf-vale
 description: A sunny slope of dead bracken where adders bask.
 ground: heath
-conditions:
-  - difficult terrain
 contents:
   - id: bf-brake-adders-slope-encounters
     type: encounter-table
     name: "Off the road: the brake"
     from: bf-t-off-road
-shape: |2
-   ::
-  >:::
-terrain:
-  ":": difficult
+shape: |
+  .
+  >.
 origin:
-  x: 6
-  y: 2
+  x: 16
+  y: 6

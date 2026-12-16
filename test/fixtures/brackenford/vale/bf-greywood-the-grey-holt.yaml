@@ -3,10 +3,9 @@ id: bf-greywood-the-grey-holt
 type: location
 name: The Grey Holt
 parent: bf-vale
-description: Lichen-grey oaks in close ranks, the oldest part of the wood.
+description: Lichen-grey oaks in close ranks, the oldest part of the wood that can still be walked.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-the-grey-holt-encounters
@@ -15,7 +14,8 @@ contents:
     from: bf-t-off-road
 shape: |
   ...
-  >..
+  >  ..
+     .
 origin:
-  x: 2
+  x: 12
   y: 0

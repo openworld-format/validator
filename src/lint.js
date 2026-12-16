@@ -1,8 +1,8 @@
 // The rules of SPEC.md §15.2 (errors) and §15.3 (warnings), on a whole world.
-import { readWorld, older, DMShape } from "openworld-core";
+import { readWorld, older, DMShape, BUILTIN_KINDS } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.10"];
+export const VERSIONS = ["0.11"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
 const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10" }; // attributes added later
@@ -19,6 +19,20 @@ export function lint(world, error, warn) {
   const get = W.get;
   const ref = (o, field, id) => { if (!byId.has(id)) error(`${o.id}.${field} -> unknown id ${id}`); return byId.get(id); };
   const { within, inherit } = W;
+
+  // kinds of ground (§7.6, §15.2 rule 17): before 0.11, the closed lists of 0.10; from 0.11, a
+  // built-in kind or one the world declares, and a declared new kind says how it moves
+  const GROUNDS_010 = ["grassland", "farmland", "heath", "scrub", "forest", "hills", "mountains", "marsh", "desert", "snow", "water", "paved"];
+  const TERRAIN_010 = ["difficult", "shallow-water", "deep-water", "impassable"];
+  const kinds = world.world?.kinds;
+  if (kinds !== undefined && older(world.version, "0.11")) error(`world.kinds needs version 0.11, the world says ${world.version}`);
+  else for (const [k, d] of Object.entries(kinds || {})) if (!Object.hasOwn(BUILTIN_KINDS, k) && !d?.moves) error(`world.kinds.${k}: a new kind of ground says how it moves`);
+  const kindOk = (k, old) => (older(world.version, "0.11") ? old.includes(k) : !!W.kind(k));
+  for (const o of byId.values()) {
+    if (o.type !== "location") continue;
+    if (o.ground !== undefined && !kindOk(o.ground, GROUNDS_010)) error(`${o.id}.ground: ${o.ground} is not a kind of ground${older(world.version, "0.11") ? ` of version ${world.version}` : " of this world"}`);
+    for (const [g, k] of Object.entries(o.terrain || {})) if (!kindOk(k, TERRAIN_010)) error(`${o.id}.terrain.${g}: ${k} is not a kind of ground${older(world.version, "0.11") ? ` of version ${world.version}` : " of this world"}`);
+  }
   const same = (x, y) => JSON.stringify(x ?? null) === JSON.stringify(y ?? null);
 
   const PARENTS = {

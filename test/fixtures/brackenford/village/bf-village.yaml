@@ -5,8 +5,8 @@ name: Brackenford
 parent: bf-vale
 site: village
 origin:
-  x: 8
-  y: 9
+  x: 14
+  y: 8
 entry: bf-street
 bounded: true
 description: |-

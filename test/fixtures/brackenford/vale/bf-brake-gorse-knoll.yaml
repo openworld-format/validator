@@ -3,20 +3,19 @@ id: bf-brake-gorse-knoll
 type: location
 name: Gorse Knoll
 parent: bf-vale
-description: A knoll of gorse, yellow and coconut-scented, impassable in places.
+description: A knoll of gorse, yellow and coconut-scented, hard going in places.
 ground: heath
-conditions:
-  - difficult terrain
 contents:
   - id: bf-brake-gorse-knoll-encounters
     type: encounter-table
     name: "Off the road: the brake"
     from: bf-t-off-road
-shape: |
-  ::
-  >::
-terrain:
-  ":": difficult
+shape: |2
+   .
+  >..
+   ...
+  >  ..
+     .
 origin:
-  x: 9
-  y: 2
+  x: 24
+  y: 6

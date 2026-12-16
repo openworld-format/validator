@@ -6,17 +6,15 @@ parent: bf-vale
 description: A stony hilltop of stunted oaks bearded with lichen.
 ground: forest
 conditions:
-  - dense forest
   - lightly obscured
 contents:
   - id: bf-greywood-lichen-hill-encounters
     type: encounter-table
     name: "Off the road: the Greywood"
     from: bf-t-off-road
-shape: |
-  .
-  >..
-  ..
+shape: |2
+   ..
+  >...
 origin:
-  x: 0
-  y: 6
+  x: 15
+  y: 10

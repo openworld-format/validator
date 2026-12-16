@@ -11,10 +11,10 @@ contents:
     name: "Off the road: the open vale"
     from: bf-t-off-road
 shape: |2
-   ~.
-  >~..
-terrain:
-  "~": shallow-water
+   ..
+  >...
+   ..
+  > .
 origin:
-  x: 15
+  x: 16
   y: 4

@@ -27,7 +27,30 @@
         "system": { "type": "string", "description": "Game system the world is written for. Known values: dnd5e (D&D 5th edition, 2014 rules), dnd5e-2024 (2024 rules). See SPEC.md §5.2." },
         "description": { "$ref": "#/$defs/markdown" },
         "grid": { "$ref": "#/$defs/grid" },
-        "orientation": { "$ref": "#/$defs/orientation" }
+        "orientation": { "$ref": "#/$defs/orientation" },
+        "kinds": {
+          "type": "object",
+          "description": "Since 0.11. The world's own kinds of ground, and changes to the built-in ones. See SPEC.md §7.6.",
+          "propertyNames": { "$ref": "#/$defs/kind-name" },
+          "additionalProperties": { "$ref": "#/$defs/kind" }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "kind-name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "A kind of ground: built in (grassland, farmland, heath, scrub, forest, hills, mountains, marsh, desert, snow, water, paved, difficult, shallow-water, deep-water, impassable) or declared in world.kinds. See SPEC.md §7.6."
+    },
+    "kind": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "moves": { "enum": ["open", "difficult", "wade", "swim", "impassable"] },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "description": { "$ref": "#/$defs/markdown" },
+        "notes": { "$ref": "#/$defs/markdown" }
       },
       "additionalProperties": false
     },
@@ -170,7 +193,7 @@
           "type": "object",
           "description": "Since 0.4. Characters of shape that stand for a kind of terrain. See SPEC.md §8.8.",
           "propertyNames": { "pattern": "^[^.#> \\t\\r\\n]$" },
-          "additionalProperties": { "enum": ["difficult", "shallow-water", "deep-water", "impassable"] }
+          "additionalProperties": { "$ref": "#/$defs/kind-name" }
         },
         "origin": {
           "type": "object",
@@ -199,7 +222,7 @@
         "entry": { "$ref": "#/$defs/id", "description": "Since 0.9. The location within this one where a party arriving without a passage is put. See SPEC.md §7.2." },
         "site": { "enum": ["village", "town", "city", "castle", "tower", "temple", "ruin", "cave", "mine", "camp", "farm", "port"], "description": "Since 0.9. What kind of place it is, for an icon on maps. See SPEC.md §7.4." },
         "bounded": { "type": "boolean", "description": "Since 0.10. Default true, inherited. false: open ground, left freely into any unbounded neighbour on the same grid and level. See SPEC.md §7.5." },
-        "ground": { "enum": ["grassland", "farmland", "heath", "scrub", "forest", "hills", "mountains", "marsh", "desert", "snow", "water", "paved"], "description": "Since 0.10. What its ground is, for colouring maps. See SPEC.md §7.6." },
+        "ground": { "$ref": "#/$defs/kind-name", "description": "Since 0.10. The kind of ground of its whole area: how it is drawn and, from 0.11, how the party moves there. See SPEC.md §7.6." },
         "grid": { "$ref": "#/$defs/grid" },
         "orientation": { "$ref": "#/$defs/orientation" }
       }
