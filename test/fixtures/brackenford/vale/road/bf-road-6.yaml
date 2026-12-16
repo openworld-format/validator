@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-6
+type: location
+parent: bf-road
+description: The road runs under oak and holly, rutted and dim; the wood presses in on both sides.
+ground: forest
+shape: |
+  >__
+  _
+origin:
+  x: 7
+  y: 5

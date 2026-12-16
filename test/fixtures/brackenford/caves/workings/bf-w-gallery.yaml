@@ -7,9 +7,9 @@ description: |-
   > [!read]
   > A straight gallery cut square through the rock, propped with new timber. Rails for ore carts run along the floor.
 shape: |
-  ..AAAA....B...........CCC...
-  ............................
-  ....D.....EEE.......F.......
+  ..AAAA....B...........CCC..G
+  ...........................G
+  ....D.....EEE.......F......G
 legend:
   A: bf-p-w-stairhead
   B: bf-p-w-ore
@@ -17,6 +17,7 @@ legend:
   D: bf-p-w-guardroom
   E: bf-p-w-cross
   F: bf-p-w-barracks
+  G: bf-p-w-east-drift
 origin:
   x: 0
   y: 4

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-greywood-15
+type: location
+parent: bf-greywood
+ground: heath
+shape: |2
+    ..
+  >...
+origin:
+  x: 16
+  y: 18

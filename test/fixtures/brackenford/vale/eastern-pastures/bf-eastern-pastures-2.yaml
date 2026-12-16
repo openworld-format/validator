@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-eastern-pastures-2
+type: location
+parent: bf-eastern-pastures
+contents:
+  - id: bf-winding-house
+    type: fixture
+    name: Ruined winding house
+    description: Four roofless stone walls around a shaft fenced with rotten rails, and spoil heaps grown over with grass. The shepherds keep their sheep away from it.
+    interactions: A DC 12 Wisdom (Survival) check finds fresh rope marks on the rails, and boot prints going in and none coming out.
+shape: |
+  >...
+   .BA
+  > ..
+legend:
+  A: bf-p-shaft
+  B: bf-winding-house
+origin:
+  x: 18
+  y: 3

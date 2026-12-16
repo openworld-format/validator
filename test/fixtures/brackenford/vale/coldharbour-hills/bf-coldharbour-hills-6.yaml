@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-coldharbour-hills-6
+type: location
+parent: bf-coldharbour-hills
+ground: forest
+conditions:
+  - lightly obscured
+shape: |
+  >..
+origin:
+  x: 2
+  y: 19

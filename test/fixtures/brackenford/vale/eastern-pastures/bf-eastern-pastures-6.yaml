@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-eastern-pastures-6
+type: location
+parent: bf-eastern-pastures
+ground: heath
+shape: |
+  .
+  >.
+origin:
+  x: 16
+  y: 6

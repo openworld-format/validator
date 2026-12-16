@@ -222,6 +222,8 @@
         "entry": { "$ref": "#/$defs/id", "description": "Since 0.9. The location within this one where a party arriving without a passage is put. See SPEC.md §7.2." },
         "site": { "enum": ["village", "town", "city", "castle", "tower", "temple", "ruin", "cave", "mine", "camp", "farm", "port"], "description": "Since 0.9. What kind of place it is, for an icon on maps. See SPEC.md §7.4." },
         "bounded": { "type": "boolean", "description": "Since 0.10. Default true, inherited. false: open ground, left freely into any unbounded neighbour on the same grid and level. See SPEC.md §7.5." },
+        "group": { "type": "boolean", "description": "Since 0.12. Its places are parts of it, laid on its parent's map; it is never stood in. See SPEC.md §7.7." },
+        "footprint": { "type": "string", "description": "Since 0.12. The cells a site covers on its parent's map, from its origin, written as a shape. See SPEC.md §7.4." },
         "ground": { "$ref": "#/$defs/kind-name", "description": "Since 0.10. The kind of ground of its whole area: how it is drawn and, from 0.11, how the party moves there. See SPEC.md §7.6." },
         "grid": { "$ref": "#/$defs/grid" },
         "orientation": { "$ref": "#/$defs/orientation" }

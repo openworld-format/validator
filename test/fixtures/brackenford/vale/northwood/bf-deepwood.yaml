@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-deepwood
+type: location
+name: The Deepwood
+parent: bf-northwood
+description: Oak and holly so old and so close that no one gets through; the daylight stops at the edge.
+ground: deep-wood
+shape: |
+  >  ..
+     ..
+  >  ...
+    ...
+  >.. .
+origin:
+  x: 10
+  y: 1

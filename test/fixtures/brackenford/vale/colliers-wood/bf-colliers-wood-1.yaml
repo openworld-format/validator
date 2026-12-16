@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-colliers-wood-1
+type: location
+parent: bf-colliers-wood
+conditions:
+  - lightly obscured
+shape: |
+  >..
+origin:
+  x: 4
+  y: 9

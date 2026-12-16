@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-old
+type: location
+name: The old workings
+parent: bf-caves-2
+description: |-
+  > [!read]
+  > These tunnels are not the miners'. They are narrow, rounded, cut with tools that left no marks, and they wind as if whoever made them followed something in the stone.
+contents:
+  - id: bf-old-ghouls
+    type: mob
+    name: Things in the old tunnels
+    creatures:
+      - name: Ghoul
+        count: 3
+        catalog: srd-5.2:ghoul
+    behavior: Followed the miners' noise up from somewhere deeper. They hunt by smell, and come round behind.
+  - id: bf-old-carving
+    type: fixture
+    name: Carved ring
+    description: A ring of symbols cut into the tunnel wall, the same as the ones in the master's hall, worn almost smooth.
+shape: |
+  ..............
+  ..D..........A
+  B.............
+  ........C.....
+  ..............
+  ..............
+  ..............
+legend:
+  A: bf-p-w-old
+  B: bf-p-w-shrine
+  C: bf-old-ghouls
+  D: bf-old-carving
+origin:
+  x: 14
+  y: 24

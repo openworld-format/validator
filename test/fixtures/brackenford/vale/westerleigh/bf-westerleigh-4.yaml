@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-westerleigh-4
+type: location
+parent: bf-westerleigh
+shape: |
+  .
+  >.
+origin:
+  x: 0
+  y: 12

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-eastmead-2
+type: location
+parent: bf-eastmead
+shape: |2
+   .
+  >..
+  ..
+origin:
+  x: 26
+  y: 12

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-3
+type: location
+parent: bf-road
+description: The road bends north past a shepherd's fold; dogs bark from behind the walls, and the bracken begins.
+ground: grassland
+shape: |2
+   _
+  >_
+  _
+origin:
+  x: 5
+  y: 10

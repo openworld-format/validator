@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-northwood-2
+type: location
+parent: bf-northwood
+conditions:
+  - lightly obscured
+shape: |
+  ...
+  >  ..
+     .
+origin:
+  x: 12
+  y: 0

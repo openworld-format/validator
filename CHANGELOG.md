@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 — 2026-12-16
+
+Implements OWF 0.12. Needs openworld-core 0.6.
+
+- Rule 18, groups: a location with `group: true` has no plan, no origin and no footprint of its own, and is drawn through its parts, which are placed on the map of the place the group is in. A group's parts may be groups.
+- Warning 8: a place with no name that is not a part of a named group.
+- `footprint`: only on a site with an origin and no plan; cells and spaces only, its shifted rows marked, in one piece, and on the cells of its parent's map like a plan.
+- Origins, overlaps and passages across a shared edge are checked on the map a place is drawn on, through groups.
+- `group` and `footprint` need 0.12.
+
 ## 0.5.0 — 2026-12-16
 
 Implements OWF 0.11. Needs openworld-core 0.5.

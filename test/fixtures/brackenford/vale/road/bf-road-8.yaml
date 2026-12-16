@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-8
+type: location
+parent: bf-road
+description: Out of the wood, the road runs down between the village's fields to the grey roofs of Brackenford and the river.
+ground: farmland
+shape: |
+  >_
+   A
+legend:
+  A: bf-p-village-road
+origin:
+  x: 12
+  y: 7

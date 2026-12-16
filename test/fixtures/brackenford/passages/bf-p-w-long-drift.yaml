@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-w-long-drift
+type: passage
+name: The long drift
+a: bf-w-east-drift
+b: bf-w-shaft-foot
+nature: tunnel
+description: "The drift runs on south under the hills for the best part of a mile and a half, straight and low, propped with old black timber: an hour's walk, bent double, with water to the ankles in the dips."
+side_a:
+  direction: s
+  label: the long drift, south
+side_b:
+  direction: n
+  label: the long drift, north to the workings

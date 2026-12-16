@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-windy-knowe
+type: location
+name: Windy Knowe
+parent: bf-vale
+group: true
+ground: hills
+description: Bare round hills in the north-west of the vale, where the wind never stops and the grass lies flat.
+contents:
+  - id: bf-windy-knowe-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road

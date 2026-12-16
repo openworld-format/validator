@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-bracken-brake-1
+type: location
+parent: bf-bracken-brake
+shape: |
+  >.
+   .
+  >.
+  ..
+origin:
+  x: 11
+  y: 11

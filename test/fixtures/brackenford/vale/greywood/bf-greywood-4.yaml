@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-greywood-4
+type: location
+parent: bf-greywood
+ground: farmland
+shape: |
+  .
+  >.
+   ..
+origin:
+  x: 12
+  y: 8

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-raven-crags
+type: location
+name: Raven Crags
+parent: bf-vale
+group: true
+ground: mountains
+description: Black crags at the vale's north-east corner, where ravens nest and the fell drops sheer to the east.
+contents:
+  - id: bf-raven-crags-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road

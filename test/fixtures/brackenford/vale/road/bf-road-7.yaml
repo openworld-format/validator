@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-7
+type: location
+parent: bf-road
+description: The road has worn itself deep between banks of roots here, and two carts cannot pass.
+ground: forest
+shape: |
+  >_
+   ___
+origin:
+  x: 9
+  y: 5

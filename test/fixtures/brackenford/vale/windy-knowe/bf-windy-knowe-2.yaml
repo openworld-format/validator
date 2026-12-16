@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-windy-knowe-2
+type: location
+parent: bf-windy-knowe
+shape: |
+  >..
+  ..
+origin:
+  x: 2
+  y: 1

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-cairn-hills
+type: location
+name: The Cairn Hills
+parent: bf-vale
+group: true
+ground: hills
+description: Sheep-walks and cairns below the north-east fells. Cart tracks come up through them from the road, though no farm lies this way.
+contents:
+  - id: bf-cairn-hills-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road

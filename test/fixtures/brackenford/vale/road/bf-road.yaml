@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road
+type: location
+name: The Vale Road
+parent: bf-vale
+group: true
+description: "The road through the vale, from the west to the east: rutted and puddled, grass down the middle, winding round the high ground. It crosses the river only at the ford of Brackenford."
+notes: On foot, 2 hexes an hour whatever the ground beside it. Roll on *On the road* once per 4 hours of travel.
+contents:
+  - id: bf-road-table
+    type: encounter-table
+    name: On the road
+    from: bf-t-on-road

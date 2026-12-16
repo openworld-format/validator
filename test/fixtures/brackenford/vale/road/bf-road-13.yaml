@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-13
+type: location
+parent: bf-road
+description: The road runs out of the vale to the east, toward the world beyond.
+ground: grassland
+shape: |
+  >__
+origin:
+  x: 26
+  y: 11

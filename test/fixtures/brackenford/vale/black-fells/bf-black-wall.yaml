@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-black-wall
+type: location
+name: The Black Wall
+parent: bf-black-fells
+description: A cliff hundreds of feet high, wet and black, streaked with falling water.
+shape: |2
+     ..
+  >.....
+origin:
+  x: 23
+  y: 18

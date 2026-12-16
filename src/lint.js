@@ -2,10 +2,10 @@
 import { readWorld, older, DMShape, BUILTIN_KINDS } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.11"];
+export const VERSIONS = ["0.12"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
-const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10" }; // attributes added later
+const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12" }; // attributes added later
 
 export function lint(world, error, warn) {
   if (!VERSIONS.includes(world.version)) warn(`version ${world.version}: this checker implements ${VERSIONS.join(" and ")}`);
@@ -90,7 +90,28 @@ export function lint(world, error, warn) {
     // a site may stand on one cell of its parent's grid, with an origin and no shape (§7.4, from 0.9)
     const siteMark = !loc.shape && loc.origin && loc.site && !older(world.version, "0.9");
     if (loc.origin && !loc.shape && !siteMark) error(`${loc.id}: origin without shape`);
-    if (siteMark) { shapes.set(loc.id, W.shapeOf(loc.id)); if (!get(loc.parent)) error(`${loc.id}: origin on a location without parent`); continue; }
+    if (loc.footprint !== undefined && (!siteMark || older(world.version, "0.12"))) error(`${loc.id}: footprint needs a site with an origin and no shape (§7.4)`);
+    if (siteMark) {
+      shapes.set(loc.id, W.shapeOf(loc.id));
+      if (!get(loc.parent)) error(`${loc.id}: origin on a location without parent`);
+      // a footprint: the cells the site covers on its map, in one piece (§7.4, from 0.12)
+      if (typeof loc.footprint === "string") {
+        const sh = W.shapeOf(loc.id);
+        const bad = [...new Set(sh.rows.join(""))].filter((g) => g !== "." && g !== " ");
+        if (bad.length) error(`${loc.id}.footprint: only "." and spaces mark its cells, not ${bad.map((g) => `"${g}"`).join(", ")}`);
+        if (sh.hex) sh.rows.forEach((r, y) => { if (/\S/.test(r) && sh.marked[y] !== sh.shifted(y)) error(`${loc.id}.footprint: hex row ${y + 1} should ${sh.shifted(y) ? "" : "not "}start with ">"`); });
+        if (sh.hex && sh.shifted(0) !== (loc.origin.y % 2 === 1)) error(`${loc.id}: origin.y ${loc.origin.y} puts the footprint's shifted rows on even rows of the map (odd rows are shifted)`);
+        const cells = [];
+        sh.rows.forEach((r, y) => [...r].forEach((g, x) => { if (sh.inside(x, y)) cells.push(`${x},${y}`); }));
+        if (!cells.length) error(`${loc.id}.footprint: covers no cell`);
+        else {
+          const seen = new Set([cells[0]]), queue = [cells[0]];
+          while (queue.length) { const [x, y] = queue.pop().split(",").map(Number); for (const d of sh.dirs) { const [nx, ny] = sh.step(x, y, d), k = `${nx},${ny}`; if (sh.inside(nx, ny) && !seen.has(k)) { seen.add(k); queue.push(k); } } }
+          if (seen.size !== cells.length) error(`${loc.id}.footprint: its cells are not in one piece`);
+        }
+      }
+      continue;
+    }
     if (!loc.shape) continue;
     const sh = DMShape.parse(loc.shape);
     shapes.set(loc.id, sh);
@@ -127,7 +148,8 @@ export function lint(world, error, warn) {
     }
     for (const p of passages) if ((p.a === loc.id || p.b === loc.id) && !ids.has(p.id)) warn(`${loc.id}: passage ${p.id} is not in the legend`);
     if (loc.origin) {
-      const par = get(loc.parent);
+      // through groups, the grid is that of the map (§7.7, §8.6)
+      const par = get(W.mapOf(loc.id));
       if (!par) error(`${loc.id}: origin on a location without parent`);
       else {
         if (!same(inherit(loc.id, "grid"), inherit(par.id, "grid"))) error(`${loc.id}: origin needs the same grid as ${par.id}`);
@@ -157,8 +179,9 @@ export function lint(world, error, warn) {
   for (const [id, sh] of shapes) {
     const loc = get(id);
     if (!loc.origin) continue;
-    if (!byParent.has(loc.parent)) byParent.set(loc.parent, []);
-    byParent.get(loc.parent).push({ loc, sh });
+    const map = W.mapOf(id);
+    if (!byParent.has(map)) byParent.set(map, []);
+    byParent.get(map).push({ loc, sh });
   }
   for (const [parent, list] of byParent) {
     // one kind of grid under one parent, all levels together
@@ -205,6 +228,21 @@ export function lint(world, error, warn) {
         if ((v === "up" && ib < ia) || (v === "down" && ib > ia))
           error(`${p.id}: goes ${v} from ${p.a} (level ${get(p.a).level}) to ${p.b}, on a ${v === "up" ? "lower" : "higher"} level (${get(p.b).level})`);
       }
+    }
+  }
+
+  // groups and their parts (from 0.12, §7.7, §15.2 rule 18), and places with no name (§15.3, warning 8)
+  if (!older(world.version, "0.12")) for (const loc of byId.values()) {
+    if (loc.type !== "location" || loc.template) continue;
+    if (W.isGroup(loc)) {
+      if (!loc.parent) error(`${loc.id}: a group has a parent, whose map its parts are on`);
+      for (const k of ["shape", "origin", "site"]) if (loc[k] !== undefined) error(`${loc.id}: a group has no ${k}; its parts are placed on the map`);
+      if (!W.placedOn(loc.id).length) error(`${loc.id}: a group has at least one part, a location with an origin`);
+    }
+    if (loc.name === undefined || loc.name === "") {
+      let named = false;
+      for (let g = W.groupOf(loc.id); g && !named; g = W.groupOf(g)) named = !!get(g).name;
+      if (!named) warn(`${loc.id}: no name, and not a part of a named group: it can only be shown as "Location"`);
     }
   }
 

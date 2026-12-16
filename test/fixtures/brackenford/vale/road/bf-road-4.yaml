@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-4
+type: location
+parent: bf-road
+description: The road cuts through bracken taller than a rider and into the first trees; the verges are trampled where something crossed.
+ground: heath
+shape: |
+  _
+  >_
+origin:
+  x: 6
+  y: 8

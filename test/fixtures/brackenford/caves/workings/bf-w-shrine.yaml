@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-shrine
+type: location
+name: Miners' shrine
+parent: bf-caves-2
+description: "A side chamber where the miners set up a shrine: a niche cut in the rock, candle stubs, offerings, and names scratched on the walls."
+contents:
+  - id: bf-shrine-niche
+    type: fixture
+    name: The shrine
+    description: A niche with a crude stone figure of a woman holding a lamp, candle stubs and a bowl of copper coins.
+    interactions: Whoever leaves a coin and lights a candle has advantage on their next saving throw underground, until they next see daylight. Taking the coins brings nothing but bad luck.
+  - id: bf-shrine-names
+    type: document
+    name: Names on the wall
+    form: inscription
+    text: "Names scratched on the wall, with marks beside them: thirty-one names, the last six crossed through. Jory Pollard is near the end, not crossed through."
+shape: |
+  ....C.
+  ......
+  B....A
+  ......
+  ......
+  ......
+legend:
+  A: bf-p-w-shrine
+  B: bf-shrine-niche
+  C: bf-shrine-names
+origin:
+  x: 8
+  y: 24

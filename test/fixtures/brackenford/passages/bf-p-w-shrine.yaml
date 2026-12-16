@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-w-shrine
+type: passage
+name: Shrine door
+a: bf-w-old
+b: bf-w-shrine
+nature: door
+closure: open

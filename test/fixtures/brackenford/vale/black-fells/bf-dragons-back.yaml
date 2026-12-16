@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-dragons-back
+type: location
+name: Dragon's Back
+parent: bf-black-fells
+description: A knife-edge ridge of shattered rock that no one crosses.
+shape: |
+  >..
+origin:
+  x: 19
+  y: 19

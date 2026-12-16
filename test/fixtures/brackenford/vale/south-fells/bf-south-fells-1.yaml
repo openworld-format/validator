@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-south-fells-1
+type: location
+parent: bf-south-fells
+shape: |2
+   ...
+  >..
+origin:
+  x: 7
+  y: 18

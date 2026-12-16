@@ -2,17 +2,17 @@
 id: bf-p-cave-mouth
 type: passage
 name: Cave mouth
-a: bf-hill-stonechat-bank
+a: bf-stonechat-bank
 b: bf-cave-mouth
 nature: path
 side_a:
-  direction: down
+  direction: ne
   visibility: hidden
   discovery:
     skill: Wisdom (Survival)
     dc: 13
     note: or following the cart tracks from the road
-  label: a cleft hidden by bracken
+  label: a cleft in the side of the fell, hidden by bracken
 side_b:
   direction: up
   label: out into the daylight

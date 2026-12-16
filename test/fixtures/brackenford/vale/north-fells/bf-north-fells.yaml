@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-north-fells
+type: location
+name: The North Fells
+parent: bf-vale
+group: true
+ground: mountains
+description: Scree, crags and bare tops along the north of the vale, where the river is born in a dozen falling streams. Something has been digging under them.
+contents:
+  - id: bf-north-fells-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road

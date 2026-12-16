@@ -60,11 +60,11 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.11") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.12") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
-  const r = validate(world([room, { id: "hall", type: "location", parent: "r", shape: "...\n.D.", legend: { D: "d" } },
+  const r = validate(world([{ ...room, name: "R" }, { id: "hall", type: "location", name: "Hall", parent: "r", shape: "...\n.D.", legend: { D: "d" } },
     { id: "d", type: "passage", nature: "door", a: "r", b: "hall", side_a: { direction: "n" } }]));
   assert.deepEqual(r, { errors: [], warnings: [] });
 });
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.11")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.12")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -209,10 +209,10 @@ test("unbounded places (0.10): reached from neighbour to neighbour", () => {
 });
 
 test("kinds of ground (0.11)", () => {
-  const w = (kinds, objects, version = "0.11") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
+  const w = (kinds, objects, version = "0.12") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
   const root = (extra) => ({ id: "root", type: "location", name: "Root", ...extra });
   const ok = validate(w({ "ice-shelf": { name: "Ice shelf", moves: "difficult", color: "#dfeef5" }, forest: { moves: "impassable" } },
-    [root({ ground: "ice-shelf" }), { id: "wood", type: "location", parent: "root", ground: "forest" }]));
+    [root({ ground: "ice-shelf" }), { id: "wood", type: "location", name: "Wood", parent: "root", ground: "forest" }]));
   assert.deepEqual(ok.errors, []);
   // an unknown kind, in ground or terrain
   const unknown = validate(w(undefined, [root({ ground: "lava" })])).errors;
@@ -232,4 +232,29 @@ test("kinds of ground (0.11)", () => {
   assert.ok(validate(w({ lava: { moves: "open" } }, [root()], "0.10")).errors.some((x) => x.includes("world.kinds needs version 0.11")));
   assert.ok(validate(w(undefined, [root({ ground: "forest" })], "0.10")).errors.length === 0);
   assert.ok(validate(w(undefined, [root({ ground: "deep-water" })], "0.10")).errors.some((x) => x.includes("of version 0.10")));
+});
+
+test("groups, footprints and unnamed places (0.12)", () => {
+  const vale = { id: "vale", type: "location", name: "Vale", bounded: false, shape: "....\n>....\n....\n>....\n" };
+  const wood = { id: "wood", type: "location", name: "The Wood", parent: "vale", group: true, ground: "forest" };
+  const w1 = { id: "w1", type: "location", parent: "wood", shape: "..\n>", origin: { x: 0, y: 0 } };
+  const w2 = { id: "w2", type: "location", parent: "wood", shape: ">..", origin: { x: 0, y: 1 } };
+  const town = { id: "town", type: "location", name: "Town", parent: "vale", site: "town", origin: { x: 2, y: 2 }, footprint: "..\n>.", bounded: true };
+  const ok = validate(world([vale, wood, w1, w2, town]));
+  assert.deepEqual(ok.errors, []);
+  assert.deepEqual(ok.warnings, []);
+  // parts of a group are on the map: they overlap what else is placed there
+  const field = { id: "field", type: "location", name: "Field", parent: "vale", shape: ".", origin: { x: 1, y: 0 } };
+  assert.ok(validate(world([vale, wood, w1, w2, field])).errors.some((e) => e.includes("overlap")));
+  // a group has no shape or origin, and at least one part
+  assert.ok(validate(world([vale, { ...wood, shape: "." }, w1])).errors.some((e) => e.includes("a group has no shape")));
+  assert.ok(validate(world([vale, wood])).errors.some((e) => e.includes("at least one part")));
+  // a footprint in one piece, of "." only, on a site with an origin
+  assert.ok(validate(world([vale, { ...town, footprint: ".\n>\n." }])).errors.some((e) => e.includes("not in one piece")));
+  assert.ok(validate(world([vale, { ...town, footprint: "x." }])).errors.some((e) => e.includes("only \".\"")));
+  assert.ok(validate(world([vale, { ...town, site: undefined }])).errors.some((e) => e.includes("footprint needs a site")));
+  // an unnamed place outside a named group is a warning
+  assert.ok(validate(world([vale, { ...field, name: undefined }])).warnings.some((w) => w.includes("field: no name")));
+  // groups and footprints need 0.12
+  assert.ok(validate(world([vale, wood, w1], "0.11")).errors.some((e) => e.includes("group needs version 0.12")));
 });
