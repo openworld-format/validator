@@ -42,7 +42,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "schemas": "cp ../openworld-spec/schema/world.schema.json ../openworld-spec/schema/file.schema.json schema/"
+    "schemas": "cp ../spec/schema/world.schema.json ../spec/schema/file.schema.json schema/"
   },
   "dependencies": {
     "ajv": "^8.20.0",
