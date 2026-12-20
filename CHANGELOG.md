@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — 2026-12-20
+
+Implements OWF 0.14. Needs openworld-core 0.8.
+
+- Rule 19, maps that join up with themselves (`surface`): what is drawn on a cylinder or a sphere is in hexes, fits it, and covers no cell twice. Neighbours, overlaps and the directions of passages are read across the joins.
+
 ## 0.7.0 — 2026-12-16
 
 Implements OWF 0.13. Needs openworld-core 0.6.

@@ -60,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.13") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.14") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.13")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.14")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -209,7 +209,7 @@ test("unbounded places (0.10): reached from neighbour to neighbour", () => {
 });
 
 test("kinds of ground (0.11)", () => {
-  const w = (kinds, objects, version = "0.13") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
+  const w = (kinds, objects, version = "0.14") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
   const root = (extra) => ({ id: "root", type: "location", name: "Root", ...extra });
   const ok = validate(w({ "ice-shelf": { name: "Ice shelf", moves: "difficult", color: "#dfeef5" }, forest: { moves: "impassable" } },
     [root({ ground: "ice-shelf" }), { id: "wood", type: "location", name: "Wood", parent: "root", ground: "forest" }]));
@@ -265,4 +265,22 @@ test("groups, footprints and unnamed places (0.12)", () => {
   assert.ok(validate(world([vale, { ...field, name: undefined }])).warnings.some((w) => w.includes("field: no name")));
   // groups and footprints need 0.12
   assert.ok(validate(world([vale, wood, w1], "0.11")).errors.some((e) => e.includes("group needs version 0.12")));
+});
+
+test("maps that join up with themselves (0.14)", () => {
+  const root = (surface, more = {}) => ({ id: "w", type: "location", name: "W", bounded: false, surface, ...more });
+  const at = (id, x, y, shape) => ({ id, type: "location", name: id, parent: "w", origin: { x, y }, shape });
+  const errs = (objects, version) => validate(world(objects, version)).errors;
+  const round = { form: "cylinder", width: 6 }, ball = { form: "sphere", divisions: 2 };
+  const row = "...\n>";
+  assert.deepEqual(errs([root(round), at("a", 0, 0, row), at("b", 3, 0, row)]), []);
+  assert.deepEqual(errs([root(round), at("a", 5, 0, row)]), [], "a place across the join is written in one piece");
+  assert.ok(errs([root(round), at("a", 0, 0, row), at("b", 5, 0, row)]).some((e) => e.includes("overlap")));
+  assert.ok(errs([root(round), at("a", 0, 0, "........\n>")]).some((e) => e.includes("drawn twice")));
+  assert.ok(errs([root(round), at("a", 0, 0, "...")]).some((e) => e.includes("not drawn in hexes")));
+  assert.deepEqual(errs([root(ball), at("pole", 1, 0, ".\n>"), at("ring", 0, 1, ">. . . . .")]), []);
+  assert.ok(errs([root(ball), at("a", 0, 0, row)]).some((e) => e.includes("no cell at 0,0 2,0")));
+  assert.ok(errs([root(ball, { orientation: { up: "e" } }), at("pole", 1, 0, ".\n>")]).some((e) => e.includes("north is up")));
+  assert.ok(errs([root(round), at("a", 0, 0, row)], "0.13").some((e) => e.includes("surface needs version 0.14")));
+  for (const s of [{ form: "cylinder" }, { form: "sphere", width: 4 }, { form: "torus" }, { form: "sphere", divisions: 0 }]) assert.ok(errs([root(s)]).some((e) => e.startsWith("schema")), JSON.stringify(s));
 });
