@@ -2,10 +2,10 @@
 import { readWorld, older, DMShape, BUILTIN_KINDS } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.13"];
+export const VERSIONS = ["0.14"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
-const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13" }; // attributes added later
+const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14" }; // attributes added later
 
 export function lint(world, error, warn) {
   if (!VERSIONS.includes(world.version)) warn(`version ${world.version}: this checker implements ${VERSIONS.join(" and ")}`);
@@ -113,7 +113,7 @@ export function lint(world, error, warn) {
       continue;
     }
     if (!loc.shape) continue;
-    const sh = DMShape.parse(loc.shape);
+    const sh = W.shapeOf(loc.id);
     shapes.set(loc.id, sh);
     const legend = loc.legend || {};
     const terrain = loc.terrain || {};
@@ -160,14 +160,38 @@ export function lint(world, error, warn) {
     }
   }
 
+  // maps that join up with themselves (from 0.14, §8.10, §15.2 rule 19)
+  if (!older(world.version, "0.14")) for (const P of byId.values()) {
+    if (P.type !== "location" || P.surface === undefined) continue;
+    if (P.group) error(`${P.id}: a group has no surface; the map its parts are on does`);
+    if (P.shape && P.origin) error(`${P.id}: a location with a surface has a shape or an origin, not both`);
+    const sf = W.surfaceOf(P.id);
+    if (!sf) continue;
+    if (sf.form === "sphere" && (inherit(P.id, "orientation")?.up ?? "n") !== "n") error(`${P.id}: the north is up on a sphere`);
+    for (const o of [...W.placedOn(P.id), ...(P.shape && !P.origin ? [P] : [])]) {
+      const sh = shapes.get(o.id);
+      if (!sh) continue;
+      if (!sh.hex) { error(`${o.id}: not drawn in hexes, and the map of ${P.id} is a ${sf.form}`); continue; }
+      const at = o === P ? { x: 0, y: 0 } : o.origin, missing = [], twice = [], own = new Set();
+      sh.rows.forEach((r, y) => [...r].forEach((g, x) => {
+        if (!sh.inside(x, y)) return;
+        const c = sf.cell(at.x + x, at.y + y);
+        if (!c) missing.push(`${at.x + x},${at.y + y}`);
+        else if (own.has(c.join())) twice.push(c.join()); else own.add(c.join());
+      }));
+      const some = (l) => `${l.slice(0, 3).join(" ")}${l.length > 3 ? ` and ${l.length - 3} more` : ""}`;
+      if (missing.length) error(`${o.id}: there is no cell at ${some(missing)} on the ${sf.form} of ${P.id}`);
+      if (twice.length) error(`${o.id}: the same cell of the ${sf.form} of ${P.id} is drawn twice: ${some(twice)}`);
+    }
+  }
+
   // directions (§8.7): a corner door is settled by the other end's cell when both are placed
-  const across = W.across;
   for (const p of passages) {
     for (const end of ["a", "b"]) {
       const side = p[`side_${end}`] || {};
       const loc = get(p[end]);
       const sh = shapes.get(p[end]);
-      const d = sh ? DMShape.derive(sh, loc.legend, p.id, inherit(loc.id, "orientation")?.up, across(p, end)) : { direction: null, reason: "absent" };
+      const d = sh ? W.derive(p, end) : { direction: null, reason: "absent" };
       if (!side.direction && !d.direction) error(`${p.id}.side_${end}: no direction, and none can be derived (${sh ? d.reason : "no shape"})`);
       else if (side.direction && d.direction && side.direction !== d.direction && !["up", "down"].includes(side.direction))
         error(`${p.id}.side_${end}: direction ${side.direction} but the shape of ${loc.id} gives ${d.direction}`);
@@ -191,7 +215,9 @@ export function lint(world, error, warn) {
     const owner = new Map();
     for (const { loc, sh } of list) sh.rows.forEach((r, y) => [...r].forEach((g, x) => {
       if (!sh.inside(x, y)) return;
-      const k = `${loc.level ?? ""}|${loc.origin.x + x},${loc.origin.y + y}`;
+      const c = sh.mapCell ? sh.mapCell(x, y) : [loc.origin.x + x, loc.origin.y + y];
+      if (!c || (sh.mapCell && owner.get(`${loc.level ?? ""}|${c}`) === loc.id)) return; // said above
+      const k = `${loc.level ?? ""}|${c}`;
       const at = k.split("|")[1];
       if (owner.has(k)) error(`${loc.id} and ${owner.get(k)} overlap at ${at}${loc.level ? ` (level ${loc.level})` : ""}`); else owner.set(k, loc.id);
     }));
