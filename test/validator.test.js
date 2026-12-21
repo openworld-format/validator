@@ -322,3 +322,34 @@ test("the examples of 0.15", () => {
     assert.deepEqual(validate(owf), { errors: [], warnings: [] }, f);
   }
 });
+
+test("light (0.15)", () => {
+  const root = { id: "root", type: "location", name: "Root" };
+  const src = (light, type = "fixture", more = {}) => ({ id: "f", type, parent: "root", ...(type === "fixture" ? {} : { items: [{ name: "x" }] }), light, ...more });
+  const run = (objects, version) => validate(world([root, ...objects], version));
+  const errs = (objects, version) => run(objects, version).errors;
+  const clean = { errors: [], warnings: [] };
+  for (const l of [{ source: "candle" }, { bright: 5 }, { dim: 20 }, { source: "lamp", dim: 60, unit: "m", lit: false, fixed: true }, { source: "torch", bright: 20, dim: 20 }]) {
+    assert.deepEqual(run([src(l)]), clean, JSON.stringify(l));
+    assert.deepEqual(run([src(l, "loot")]), clean, `loot ${JSON.stringify(l)}`);
+  }
+  assert.deepEqual(validate(world([{ ...root, light: "dim" }])), clean, "a location says how lit it is");
+  // rule 21, with the usual reaches
+  assert.deepEqual(errs([src({ source: "candle", bright: 30 })]), ["f.light: dim 10 (the usual dim of a candle) is less than bright 30 (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ bright: 30, dim: 10 }, "loot")]), ["f.light: dim 10 (written) is less than bright 30 (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ source: "lamp", dim: 10 })]), ["f.light: dim 10 (written) is less than bright 15 (the usual bright of a lamp); dim is at least bright"]);
+  assert.deepEqual(errs([src({ dim: 10 })]), [], "without source, bright is 0");
+  // a template is reported once, not once per instance
+  const tpl = { id: "tpl", type: "fixture", template: true, light: { source: "candle", bright: 30 } };
+  assert.deepEqual(errs([tpl, { id: "a", type: "fixture", parent: "root", from: "tpl" }, { id: "b", type: "fixture", parent: "root", from: "tpl" }]),
+    ["tpl.light: dim 10 (the usual dim of a candle) is less than bright 30 (written); dim is at least bright"]);
+  // a wrong value: one clear message
+  assert.deepEqual(errs([src("sunny")]), ["schema: f.light: must be an object { source, bright, dim, unit, lit, fixed }"]);
+  assert.deepEqual(errs([src({})]), ["schema: f.light: needs a source, a bright or a dim"]);
+  assert.deepEqual(errs([src({ source: "sun" })]), ["schema: f.light.source: must be one of candle, torch, lamp, lantern, brazier, fireplace, campfire"]);
+  assert.deepEqual(validate(world([{ ...root, light: "sunny" }])).errors, ["schema: root.light: must be one of bright, dim, dark, daylight"]);
+  for (const l of [{ source: "candle", colour: "red" }, { bright: -1 }, { bright: "5" }, { source: "candle", lit: "yes" }]) assert.ok(errs([src(l)]).some((e) => e.startsWith("schema")), JSON.stringify(l));
+  // older versions
+  assert.ok(errs([src({ source: "candle" })], "0.14").some((e) => e.includes("f: light needs version 0.15, the world says 0.14")));
+  assert.ok(validate(world([{ ...root, light: "dim" }], "0.14")).errors.some((e) => e.includes("root: light needs version 0.15, the world says 0.14")));
+});

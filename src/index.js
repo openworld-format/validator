@@ -23,6 +23,9 @@ const typeCheck = (type) => {
 const say = (errs, where) => [...new Set((errs || []).map((e) => {
   const at = `${where}${e.instancePath}`.replace(/\//g, ".");
   if (e.keyword === "unevaluatedProperties" || e.keyword === "additionalProperties") return `${at}: unknown attribute "${e.params.unevaluatedProperty ?? e.params.additionalProperty}"`;
+  // a light source: one message for the three ways it can lack its reach, and for a value that is no object
+  if (e.keyword === "required" && at.endsWith(".light") && ["source", "bright", "dim"].includes(e.params.missingProperty)) return `${at}: needs a source, a bright or a dim`;
+  if (e.keyword === "type" && at.endsWith(".light") && e.params.type === "object") return `${at}: must be an object { source, bright, dim, unit, lit, fixed }`;
   if (e.keyword === "required") return `${at}: missing "${e.params.missingProperty}"`;
   if (e.keyword === "enum") return `${at}: must be one of ${e.params.allowedValues.join(", ")}`;
   if (e.keyword === "anyOf" || e.keyword === "oneOf" || e.keyword === "if") return null;

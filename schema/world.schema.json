@@ -179,6 +179,7 @@
         "type": { "const": "location" },
         "access": { "enum": ["open", "passages"], "default": "open" },
         "conditions": { "type": "array", "items": { "type": "string" } },
+        "light": { "enum": ["bright", "dim", "dark", "daylight"], "description": "Since 0.15. How lit the place is. Without it, that of the nearest location above that says one. See SPEC.md §7.8." },
         "shape": {
           "type": "string",
           "pattern": "^[^\\t]*$",
@@ -311,6 +312,21 @@
       "additionalProperties": false
     },
 
+    "light-source": {
+      "description": "Since 0.15. A lamp, a candle, a fireplace: gives light, and is lit or not. See SPEC.md §10.11.",
+      "type": "object",
+      "anyOf": [{ "required": ["source"] }, { "required": ["bright"] }, { "required": ["dim"] }],
+      "properties": {
+        "source": { "enum": ["candle", "torch", "lamp", "lantern", "brazier", "fireplace", "campfire"], "description": "What it is: gives the usual reaches (bright / dim, in ft: 5/10, 20/40, 15/45, 30/60, 20/40, 20/40, 20/40)." },
+        "bright": { "type": "number", "minimum": 0, "description": "How far from the source the light is bright. dim must be at least bright (SPEC.md §15.2, rule 21)." },
+        "dim": { "type": "number", "minimum": 0, "description": "How far from the source the light is dim." },
+        "unit": { "enum": ["ft", "m"], "default": "ft" },
+        "lit": { "type": "boolean", "default": true, "description": "Whether it burns at the start." },
+        "fixed": { "type": "boolean", "default": false, "description": "It cannot be lit or put out in play." }
+      },
+      "additionalProperties": false
+    },
+
     "loot": {
       "allOf": [{ "$ref": "#/$defs/base" }],
       "properties": {
@@ -327,7 +343,8 @@
           },
           "additionalProperties": false
         },
-        "container": { "type": "string" }
+        "container": { "type": "string" },
+        "light": { "$ref": "#/$defs/light-source" }
       }
     },
 
@@ -371,7 +388,8 @@
       "allOf": [{ "$ref": "#/$defs/base" }],
       "properties": {
         "type": { "const": "fixture" },
-        "interactions": { "$ref": "#/$defs/markdown" }
+        "interactions": { "$ref": "#/$defs/markdown" },
+        "light": { "$ref": "#/$defs/light-source" }
       }
     },
 

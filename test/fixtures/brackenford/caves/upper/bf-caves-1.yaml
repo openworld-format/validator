@@ -9,5 +9,3 @@ description: Natural caverns of wet limestone that open into one another.
 grid:
   size: 10
   unit: ft
-conditions:
-  - darkness

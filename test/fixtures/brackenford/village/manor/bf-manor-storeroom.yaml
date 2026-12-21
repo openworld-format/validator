@@ -4,6 +4,7 @@ type: location
 name: Cellar storeroom
 parent: bf-manor
 level: cellar
+light: dark
 description: Sacks, salt meat on hooks, broken furniture.
 shape: |
   ......

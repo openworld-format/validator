@@ -4,6 +4,7 @@ type: location
 name: Old vault
 parent: bf-manor
 level: cellar
+light: dark
 description: "A vaulted room forgotten behind the stair: the old family's strongroom, its iron-bound chests furred with dust."
 contents:
   - id: bf-vault-chests

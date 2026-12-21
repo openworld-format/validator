@@ -3,6 +3,7 @@ id: bf-cave-grotto
 type: location
 name: Fungus grotto
 parent: bf-caves-1
+light: dim
 description: A low grotto where fallen rock is furred with pale fungus that glows faintly.
 contents:
   - id: bf-grotto-rats

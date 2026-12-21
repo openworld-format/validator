@@ -8,5 +8,3 @@ description: "Galleries and rooms cut square into the rock by miners: someone ha
 grid:
   size: 5
   unit: ft
-conditions:
-  - darkness

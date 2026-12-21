@@ -5,7 +5,7 @@ name: The Vale Road
 parent: bf-vale
 group: true
 description: "The road through the vale, from the west to the east: rutted and puddled, grass down the middle, winding round the high ground. It crosses the river only at the ford of Brackenford."
-notes: On foot, 2 hexes an hour whatever the ground beside it. Roll on *On the road* once per 4 hours of travel.
+notes: On foot, 2 hexes an hour whatever the ground beside it.
 contents:
   - id: bf-road-table
     type: encounter-table

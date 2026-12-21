@@ -5,7 +5,7 @@ import { readWorld, older, DMShape, BUILTIN_KINDS } from "openworld-core";
 export const VERSIONS = ["0.15"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
-const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14", travel: "0.15" }; // attributes added later
+const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14", travel: "0.15", light: "0.15" }; // attributes added later
 
 export function lint(world, error, warn) {
   if (!VERSIONS.includes(world.version)) warn(`version ${world.version}: this checker implements ${VERSIONS.join(" and ")}`);
@@ -286,6 +286,21 @@ export function lint(world, error, warn) {
     travelling.get(o.parent).push(o.id);
   }
   for (const [place, ids] of travelling) if (ids.length > 1) warn(`${place}: ${ids.length} encounter tables with travel (${ids.join(", ")}); the first, ${ids[0]}, counts`);
+
+  // light sources (from 0.15, §10.11, §15.2 rule 21): once the usual reaches of `source` are applied, dim >= bright.
+  // What the object itself says: one error for a template, not one per instance
+  const USUAL = { candle: [5, 10], lamp: [15, 45], lantern: [30, 60], torch: [20, 40], brazier: [20, 40], fireplace: [20, 40], campfire: [20, 40] };
+  for (const o of byId.values()) {
+    const l = raw.get(o.id).light;
+    if (!["fixture", "loot"].includes(o.type) || !l || typeof l !== "object" || Array.isArray(l)) continue;
+    const usual = USUAL[l.source];
+    const bright = l.bright ?? usual?.[0] ?? 0;
+    const dim = l.dim ?? usual?.[1] ?? bright;
+    if (typeof bright === "number" && typeof dim === "number" && dim < bright) {
+      const from = (key, i) => (l[key] !== undefined ? "written" : usual ? `the usual ${key} of a ${l.source}` : i ? "the same as bright" : "the default");
+      error(`${o.id}.light: dim ${dim} (${from("dim", 1)}) is less than bright ${bright} (${from("bright", 0)}); dim is at least bright`);
+    }
+  }
 
   // entry (from 0.9, §15.2 rule 16): a location within this one, not a template
   for (const loc of byId.values()) {
