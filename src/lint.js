@@ -2,10 +2,10 @@
 import { readWorld, older, DMShape, BUILTIN_KINDS } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.14"];
+export const VERSIONS = ["0.15"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
-const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14" }; // attributes added later
+const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14", travel: "0.15" }; // attributes added later
 
 export function lint(world, error, warn) {
   if (!VERSIONS.includes(world.version)) warn(`version ${world.version}: this checker implements ${VERSIONS.join(" and ")}`);
@@ -271,6 +271,21 @@ export function lint(world, error, warn) {
       if (!named) warn(`${loc.id}: no name, and not a part of a named group: it can only be shown as "Location"`);
     }
   }
+
+  // encounters on a journey (from 0.15, §10.8, §15.2 rule 20, §15.3 warning 9)
+  const tables = [...byId.values()].filter((o) => o.type === "encounter-table");
+  for (const o of tables) {
+    const chance = raw.get(o.id).travel?.chance; // what the table itself says: one error, not one per instance
+    const m = typeof chance === "string" ? /^([1-9]\d*) in ([1-9]\d*)$/.exec(chance) : null;
+    if (m && Number(m[1]) > Number(m[2])) error(`${o.id}.travel.chance: "${chance}" needs 1 <= n <= m`);
+  }
+  const travelling = new Map();
+  for (const o of tables) {
+    if (o.template || !o.parent || o.travel === undefined) continue;
+    if (!travelling.has(o.parent)) travelling.set(o.parent, []);
+    travelling.get(o.parent).push(o.id);
+  }
+  for (const [place, ids] of travelling) if (ids.length > 1) warn(`${place}: ${ids.length} encounter tables with travel (${ids.join(", ")}); the first, ${ids[0]}, counts`);
 
   // entry (from 0.9, §15.2 rule 16): a location within this one, not a template
   for (const loc of byId.values()) {

@@ -60,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.14") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.15") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.14")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.15")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -209,7 +209,7 @@ test("unbounded places (0.10): reached from neighbour to neighbour", () => {
 });
 
 test("kinds of ground (0.11)", () => {
-  const w = (kinds, objects, version = "0.14") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
+  const w = (kinds, objects, version = "0.15") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
   const root = (extra) => ({ id: "root", type: "location", name: "Root", ...extra });
   const ok = validate(w({ "ice-shelf": { name: "Ice shelf", moves: "difficult", color: "#dfeef5" }, forest: { moves: "impassable" } },
     [root({ ground: "ice-shelf" }), { id: "wood", type: "location", name: "Wood", parent: "root", ground: "forest" }]));
@@ -283,4 +283,42 @@ test("maps that join up with themselves (0.14)", () => {
   assert.ok(errs([root(ball, { orientation: { up: "e" } }), at("pole", 1, 0, ".\n>")]).some((e) => e.includes("north is up")));
   assert.ok(errs([root(round), at("a", 0, 0, row)], "0.13").some((e) => e.includes("surface needs version 0.14")));
   for (const s of [{ form: "cylinder" }, { form: "sphere", width: 4 }, { form: "torus" }, { form: "sphere", divisions: 0 }]) assert.ok(errs([root(s)]).some((e) => e.startsWith("schema")), JSON.stringify(s));
+});
+
+test("encounters on a journey (0.15)", () => {
+  const root = { id: "root", type: "location", name: "Root" };
+  const table = (id, travel, more = {}) => ({ id, type: "encounter-table", parent: "root", die: "d6", entries: [{ range: 1, text: "a" }], ...(travel === undefined ? {} : { travel }), ...more });
+  const run = (objects, version) => validate(world([root, ...objects], version));
+  const errs = (objects, version) => run(objects, version).errors;
+  const clean = { errors: [], warnings: [] };
+  assert.deepEqual(run([table("t", { hours: 4, chance: "1 in 6" })]), clean);
+  assert.deepEqual(run([table("t", { hours: 0.5 })]), clean, "without chance");
+  assert.deepEqual(run([table("t", { hours: 2, chance: "6 in 6" }, { mode: "sequence", die: undefined })]), clean, "in sequence mode");
+  // rule 20
+  assert.deepEqual(errs([table("t", { hours: 4, chance: "7 in 6" })]), ['t.travel.chance: "7 in 6" needs 1 <= n <= m']);
+  // the schema: the form, hours above 0, unknown keys
+  for (const t of [{ hours: 4, chance: "one in six" }, { hours: 4, chance: "1 in 0" }, { hours: 4, chance: "0 in 6" }, { hours: 0 }, { hours: -1 }, { chance: "1 in 6" }, { hours: 4, days: 1 }])
+    assert.ok(errs([table("t", t)]).some((e) => e.startsWith("schema")), JSON.stringify(t));
+  // through from: one error for the template, none more for its instances; the instance inherits travel
+  const tpl = { id: "tpl", type: "encounter-table", template: true, die: "d6", entries: [{ range: 1, text: "a" }], travel: { hours: 4, chance: "5 in 4" } };
+  const inst = { id: "t", type: "encounter-table", parent: "root", from: "tpl" };
+  assert.deepEqual(errs([tpl, inst]), ['tpl.travel.chance: "5 in 4" needs 1 <= n <= m']);
+  assert.deepEqual(run([{ ...tpl, travel: { hours: 4, chance: "1 in 6" } }, inst]), clean);
+  // warning 9: two tables with travel in one place, one inherited through from, one written
+  const two = run([{ ...tpl, travel: { hours: 4 } }, inst, table("u", { hours: 2 })]);
+  assert.deepEqual(two.errors, []);
+  assert.deepEqual(two.warnings, ["root: 2 encounter tables with travel (t, u); the first, t, counts"]);
+  assert.deepEqual(run([table("t", { hours: 4 }), table("u")]).warnings, [], "one with travel, one without");
+  assert.deepEqual(run([table("t", { hours: 4 }), { ...table("u", { hours: 4 }), parent: "r2" }, { id: "r2", type: "location", name: "R2", parent: "root" }]).warnings, [], "tables in two places");
+  // an older version
+  assert.ok(errs([table("t", { hours: 4 })], "0.14").some((e) => e.includes("t: travel needs version 0.15, the world says 0.14")));
+  assert.ok(validate(world([root], "0.14")).warnings.some((w) => w.includes("implements 0.15")));
+});
+
+test("the examples of 0.15", () => {
+  for (const f of ["brackenford", "morgansfort"]) {
+    const owf = JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}.owf`, import.meta.url), "utf8"));
+    assert.equal(owf.version, "0.15");
+    assert.deepEqual(validate(owf), { errors: [], warnings: [] }, f);
+  }
 });

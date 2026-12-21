@@ -15,13 +15,11 @@ contents:
     behavior: Swarm whatever is weakest; flee from fire.
 shape: |
   > ..
-  A.::.
-  >.::.B
-   C..
+  ..::.
+  >.::..
+   A..
 legend:
-  A: bf-p-c1-pool-grotto
-  B: bf-p-c1-grotto-dig
-  C: bf-grotto-rats
+  A: bf-grotto-rats
 terrain:
   ":": difficult
 origin:

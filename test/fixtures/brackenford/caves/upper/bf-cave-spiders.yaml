@@ -12,7 +12,7 @@ contents:
       - name: Giant Spider
         count: 2
         catalog: srd-5.2:giant-spider
-    behavior: Hide in the webs above the crawl and drop on whoever comes through.
+    behavior: Hide in the webs above the way in and drop on whoever comes through.
   - id: bf-web-husk
     type: loot
     container: "a husk in the webs: a digger who wandered"
@@ -28,13 +28,12 @@ contents:
         form: token
         text: "A lead token stamped O and a number: 7."
 shape: |2
-   A.C
-  >..B.
+   ..B
+  >..A.
   ...
 legend:
-  A: bf-p-c1-bats-spiders
-  B: bf-cave-spiders-mob
-  C: bf-web-husk
+  A: bf-cave-spiders-mob
+  B: bf-web-husk
 origin:
   x: 11
   y: 4

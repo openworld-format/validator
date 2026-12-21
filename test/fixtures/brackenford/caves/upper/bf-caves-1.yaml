@@ -4,7 +4,8 @@ type: location
 name: Upper caves
 parent: bf-caves
 access: passages
-description: Natural caverns of wet limestone, joined by low openings.
+bounded: false
+description: Natural caverns of wet limestone that open into one another.
 grid:
   size: 10
   unit: ft

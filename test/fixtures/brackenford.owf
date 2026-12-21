@@ -1,6 +1,6 @@
 {
   "format": "openworld",
-  "version": "0.14",
+  "version": "0.15",
   "world": {
     "title": "Brackenford",
     "system": "dnd5e-2024",
@@ -43,12 +43,9 @@
       "name": "Bat roost",
       "parent": "bf-caves-1",
       "description": "A high cavern whose ceiling moves: thousands of bats. The floor is deep in guano.",
-      "shape": "A...\n>..D.B\n.....\n>C..\n",
+      "shape": "....\n>..A..\n.....\n>...\n",
       "legend": {
-        "A": "bf-p-c1-mouth-bats",
-        "B": "bf-p-c1-bats-spiders",
-        "C": "bf-p-c1-bats-pool",
-        "D": "bf-bats"
+        "A": "bf-bats"
       },
       "origin": {
         "x": 7,
@@ -75,11 +72,10 @@
       "name": "The dig",
       "parent": "bf-caves-1",
       "description": "> [!read]\n> Here the cave changes: the walls are cut square, there are pick marks on the rock, and a stair of dressed stone goes down into a black doorway.",
-      "shape": ">AB\n.C.\n>..\n",
+      "shape": ">A.\n.B.\n>..\n",
       "legend": {
-        "A": "bf-p-c1-grotto-dig",
-        "B": "bf-dig-goblins",
-        "C": "bf-p-cave-stair"
+        "A": "bf-dig-goblins",
+        "B": "bf-p-cave-stair"
       },
       "origin": {
         "x": 12,
@@ -120,11 +116,9 @@
       "name": "Fungus grotto",
       "parent": "bf-caves-1",
       "description": "A low grotto where fallen rock is furred with pale fungus that glows faintly.",
-      "shape": "> ..\nA.::.\n>.::.B\n C..\n",
+      "shape": "> ..\n..::.\n>.::..\n A..\n",
       "legend": {
-        "A": "bf-p-c1-pool-grotto",
-        "B": "bf-p-c1-grotto-dig",
-        "C": "bf-grotto-rats"
+        "A": "bf-grotto-rats"
       },
       "terrain": {
         ":": "difficult"
@@ -154,10 +148,9 @@
       "name": "Cave mouth",
       "parent": "bf-caves-1",
       "description": "> [!read]\n> Behind a curtain of bracken the hillside opens into a low cave. Daylight reaches a few yards in; beyond, the floor slopes down into the dark and the air smells of wet stone.",
-      "shape": " ...\n>.B.A.\n....\n> ..\n",
+      "shape": " ...\n>.A...\n....\n> ..\n",
       "legend": {
-        "A": "bf-p-c1-mouth-bats",
-        "B": "bf-p-cave-mouth"
+        "A": "bf-p-cave-mouth"
       },
       "origin": {
         "x": 3,
@@ -170,12 +163,10 @@
       "name": "The black pool",
       "parent": "bf-caves-1",
       "description": "> [!read]\n> The cavern floor drops into still black water. Your light does not reach the bottom.",
-      "shape": "> ...\n.C~~DA\n>.~==B.\n .~.\n",
+      "shape": "> ...\n.A~~B.\n>.~==~.\n .~.\n",
       "legend": {
-        "A": "bf-p-c1-bats-pool",
-        "B": "bf-p-c1-pool-grotto",
-        "C": "bf-pool-ooze",
-        "D": "bf-pool-trap"
+        "A": "bf-pool-ooze",
+        "B": "bf-pool-trap"
       },
       "terrain": {
         "~": "shallow-water",
@@ -221,11 +212,10 @@
       "name": "Spider gallery",
       "parent": "bf-caves-1",
       "description": "A dry side cavern hung with old webs, thick as sailcloth, and the husks of things caught in them.",
-      "shape": " A.C\n>..B.\n...\n",
+      "shape": " ..B\n>..A.\n...\n",
       "legend": {
-        "A": "bf-p-c1-bats-spiders",
-        "B": "bf-cave-spiders-mob",
-        "C": "bf-web-husk"
+        "A": "bf-cave-spiders-mob",
+        "B": "bf-web-husk"
       },
       "origin": {
         "x": 11,
@@ -243,7 +233,7 @@
           "catalog": "srd-5.2:giant-spider"
         }
       ],
-      "behavior": "Hide in the webs above the crawl and drop on whoever comes through.",
+      "behavior": "Hide in the webs above the way in and drop on whoever comes through.",
       "parent": "bf-cave-spiders"
     },
     {
@@ -275,7 +265,8 @@
       "name": "Upper caves",
       "parent": "bf-caves",
       "access": "passages",
-      "description": "Natural caverns of wet limestone, joined by low openings.",
+      "bounded": false,
+      "description": "Natural caverns of wet limestone that open into one another.",
       "grid": {
         "size": 10,
         "unit": "ft"
@@ -889,46 +880,6 @@
       "a": "bf-bee-garden",
       "b": "bf-midden-lane",
       "nature": "gate"
-    },
-    {
-      "id": "bf-p-c1-bats-pool",
-      "type": "passage",
-      "name": "Slope down",
-      "a": "bf-cave-bats",
-      "b": "bf-cave-pool",
-      "nature": "opening"
-    },
-    {
-      "id": "bf-p-c1-bats-spiders",
-      "type": "passage",
-      "name": "Dry crawl",
-      "a": "bf-cave-bats",
-      "b": "bf-cave-spiders",
-      "nature": "opening"
-    },
-    {
-      "id": "bf-p-c1-grotto-dig",
-      "type": "passage",
-      "name": "Low arch",
-      "a": "bf-cave-grotto",
-      "b": "bf-cave-dig",
-      "nature": "opening"
-    },
-    {
-      "id": "bf-p-c1-mouth-bats",
-      "type": "passage",
-      "name": "Into the dark",
-      "a": "bf-cave-mouth",
-      "b": "bf-cave-bats",
-      "nature": "opening"
-    },
-    {
-      "id": "bf-p-c1-pool-grotto",
-      "type": "passage",
-      "name": "Ledge",
-      "a": "bf-cave-pool",
-      "b": "bf-cave-grotto",
-      "nature": "opening"
     },
     {
       "id": "bf-p-cave-mouth",
@@ -1717,7 +1668,10 @@
       "type": "encounter-table",
       "name": "Off the road",
       "die": "d8",
-      "when": "Once per 4 hours of travel off the road; an encounter on 1–2 on a d6, then roll here.",
+      "travel": {
+        "hours": 4,
+        "chance": "2 in 6"
+      },
       "entries": [
         {
           "range": 1,
@@ -1762,7 +1716,10 @@
       "type": "encounter-table",
       "name": "On the road",
       "die": "d8",
-      "when": "Once per 4 hours of travel on the road; an encounter on 1 on a d6, then roll here.",
+      "travel": {
+        "hours": 4,
+        "chance": "1 in 6"
+      },
       "entries": [
         {
           "range": "1-2",

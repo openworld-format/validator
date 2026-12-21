@@ -3,7 +3,9 @@ id: bf-t-on-road
 type: encounter-table
 name: On the road
 die: d8
-when: Once per 4 hours of travel on the road; an encounter on 1 on a d6, then roll here.
+travel:
+  hours: 4
+  chance: 1 in 6
 entries:
   - range: 1-2
     text: A tinker's cart going to Brackenford, pots clanking. The tinker trades gossip for news.

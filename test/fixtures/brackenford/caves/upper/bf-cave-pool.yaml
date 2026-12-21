@@ -27,14 +27,12 @@ contents:
     effect: The creature slides into the deep water and must swim.
 shape: |
   > ...
-  .C~~DA
-  >.~==B.
+  .A~~B.
+  >.~==~.
    .~.
 legend:
-  A: bf-p-c1-bats-pool
-  B: bf-p-c1-pool-grotto
-  C: bf-pool-ooze
-  D: bf-pool-trap
+  A: bf-pool-ooze
+  B: bf-pool-trap
 terrain:
   "~": shallow-water
   =: deep-water

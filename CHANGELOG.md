@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+
+Implements OWF 0.15. Works with the published openworld-core 0.8 (the chance is checked here, not through core).
+
+- `travel` on an encounter table (`{ hours, chance? }`) is checked against the schema and needs 0.15.
+- Rule 20: in `travel.chance`, 1 <= n <= m. The schema checks the form; a table and its template are reported once, on the table that says it.
+- Warning 9: two or more encounter tables with `travel` (after `from`) in one place; they are named, and the first counts.
+
 ## 0.8.0 — 2026-12-20
 
 Implements OWF 0.14. Needs openworld-core 0.8.
