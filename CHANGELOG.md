@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.0
+## 0.9.0 — 2026-12-21
 
 Implements OWF 0.15. Works with the published openworld-core 0.8 (the chance is checked here, not through core).
 
