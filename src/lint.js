@@ -293,13 +293,19 @@ export function lint(world, error, warn) {
   for (const o of byId.values()) {
     const l = raw.get(o.id).light;
     if (!["fixture", "loot"].includes(o.type) || !l || typeof l !== "object" || Array.isArray(l)) continue;
-    const usual = USUAL[l.source];
-    const bright = l.bright ?? usual?.[0] ?? 0;
-    const dim = l.dim ?? usual?.[1] ?? bright;
-    if (typeof bright === "number" && typeof dim === "number" && dim < bright) {
-      const from = (key, i) => (l[key] !== undefined ? "written" : usual ? `the usual ${key} of a ${l.source}` : i ? "the same as bright" : "the default");
-      error(`${o.id}.light: dim ${dim} (${from("dim", 1)}) is less than bright ${bright} (${from("bright", 0)}); dim is at least bright`);
-    }
+    // the usual reaches are in feet, `unit` is that of the reaches written: compare in feet (1 ft = 0.3048 m)
+    const usual = USUAL[l.source], metres = l.unit === "m";
+    const reach = (key, i, fallback) => {
+      if (typeof l[key] === "number") return { ft: metres ? l[key] / 0.3048 : l[key], note: "written" };
+      if (l[key] !== undefined) return null;
+      return usual ? { ft: usual[i], note: `the usual ${key} of a ${l.source}` } : fallback;
+    };
+    const bright = reach("bright", 0, { ft: 0, note: "the default" });
+    const dim = reach("dim", 1, bright && { ft: bright.ft, note: "the same as bright" });
+    if (!bright || !dim || dim.ft >= bright.ft - 1e-9) continue;
+    const num = (ft) => { const v = metres ? ft * 0.3048 : ft; return `${Math.round(v * 10) / 10}`; };
+    const say = (r) => `${num(r.ft)} ${metres ? `m (${Math.round(r.ft * 10) / 10} ft)` : "ft"} (${r.note})`;
+    error(`${o.id}.light: dim ${say(dim)} is less than bright ${say(bright)}; dim is at least bright`);
   }
 
   // entry (from 0.9, §15.2 rule 16): a location within this one, not a template

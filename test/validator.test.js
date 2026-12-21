@@ -335,14 +335,20 @@ test("light (0.15)", () => {
   }
   assert.deepEqual(validate(world([{ ...root, light: "dim" }])), clean, "a location says how lit it is");
   // rule 21, with the usual reaches
-  assert.deepEqual(errs([src({ source: "candle", bright: 30 })]), ["f.light: dim 10 (the usual dim of a candle) is less than bright 30 (written); dim is at least bright"]);
-  assert.deepEqual(errs([src({ bright: 30, dim: 10 }, "loot")]), ["f.light: dim 10 (written) is less than bright 30 (written); dim is at least bright"]);
-  assert.deepEqual(errs([src({ source: "lamp", dim: 10 })]), ["f.light: dim 10 (written) is less than bright 15 (the usual bright of a lamp); dim is at least bright"]);
+  assert.deepEqual(errs([src({ source: "candle", bright: 30 })]), ["f.light: dim 10 ft (the usual dim of a candle) is less than bright 30 ft (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ bright: 30, dim: 10 }, "loot")]), ["f.light: dim 10 ft (written) is less than bright 30 ft (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ source: "lamp", dim: 10 })]), ["f.light: dim 10 ft (written) is less than bright 15 ft (the usual bright of a lamp); dim is at least bright"]);
   assert.deepEqual(errs([src({ dim: 10 })]), [], "without source, bright is 0");
+  // in metres: the usual reaches are in feet, the reaches written are in the unit
+  assert.deepEqual(errs([src({ source: "torch", bright: 15, unit: "m" })]), ["f.light: dim 12.2 m (40 ft) (the usual dim of a torch) is less than bright 15 m (49.2 ft) (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ source: "torch", bright: 10, unit: "m" })]), [], "10 m is 32.8 ft");
+  assert.deepEqual(errs([src({ source: "torch", bright: 12.192, unit: "m" })]), [], "40 ft in metres, rounding tolerated");
+  assert.deepEqual(errs([src({ bright: 10, dim: 6, unit: "m" })]), ["f.light: dim 6 m (19.7 ft) (written) is less than bright 10 m (32.8 ft) (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ bright: 6, dim: 10, unit: "m" })]), []);
   // a template is reported once, not once per instance
   const tpl = { id: "tpl", type: "fixture", template: true, light: { source: "candle", bright: 30 } };
   assert.deepEqual(errs([tpl, { id: "a", type: "fixture", parent: "root", from: "tpl" }, { id: "b", type: "fixture", parent: "root", from: "tpl" }]),
-    ["tpl.light: dim 10 (the usual dim of a candle) is less than bright 30 (written); dim is at least bright"]);
+    ["tpl.light: dim 10 ft (the usual dim of a candle) is less than bright 30 ft (written); dim is at least bright"]);
   // a wrong value: one clear message
   assert.deepEqual(errs([src("sunny")]), ["schema: f.light: must be an object { source, bright, dim, unit, lit, fixed }"]);
   assert.deepEqual(errs([src({})]), ["schema: f.light: needs a source, a bright or a dim"]);

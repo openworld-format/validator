@@ -7,7 +7,7 @@ Implements OWF 0.15. Works with the published openworld-core 0.8 (the chance is 
 - `travel` on an encounter table (`{ hours, chance? }`) is checked against the schema and needs 0.15.
 - Rule 20: in `travel.chance`, 1 <= n <= m. The schema checks the form; a table and its template are reported once, on the table that says it.
 - `light` on a location (how lit it is) and on a fixture or loot (a light source: `{ source?, bright?, dim?, unit?, lit?, fixed? }`) is checked against the schema and needs 0.15. A wrong value gets one message, not one per branch of the schema: `light: "sunny"`, `light: {}` and an unknown `source`.
-- Rule 21: once the usual reaches of `source` are applied, `dim` is at least `bright`; the message gives both numbers and says which is written and which is the usual of the source. Reported once for a template.
+- Rule 21: once the usual reaches of `source` are applied, `dim` is at least `bright`; compared in one unit (the usual reaches are in feet, `unit` is that of the reaches written, 1 ft = 0.3048 m). The message gives both numbers, in both units when `unit` is `m`, and says which is written and which is the usual of the source. Reported once for a template.
 - Warning 9: two or more encounter tables with `travel` (after `from`) in one place; they are named, and the first counts.
 
 ## 0.8.0 — 2026-12-20
