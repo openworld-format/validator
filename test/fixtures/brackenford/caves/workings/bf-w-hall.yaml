@@ -7,6 +7,13 @@ description: |-
   > [!read]
   > A long hall cut smooth as glass, lit by cold blue lamps. At the far end, beneath a ring of carved symbols, someone is waiting for you.
 contents:
+  - id: bf-w-hall-lamps
+    type: fixture
+    name: Cold blue lamps
+    light:
+      source: lamp
+      fixed: true
+    description: Lamps of pale blue glass set in the walls, burning without oil and without a flicker.
   - id: bf-orr
     type: npc
     name: Master Maelis Orr
@@ -32,17 +39,18 @@ contents:
     description: A ring of symbols cut into the far wall, around a smooth patch of rock that is warm to the touch.
 shape: |
   .......A..........
-  ........D........E
-  .............C...B
-  .................E
-  ........D.........
+  ...C....EC.....C.F
+  .............D...B
+  .................F
+  ...C....EC.....C..
   ..................
 legend:
   A: bf-p-w-iron-door
   B: bf-p-w-study
-  C: bf-orr
-  D: bf-orr-acolytes
-  E: bf-sigil-ring
+  C: bf-w-hall-lamps
+  D: bf-orr
+  E: bf-orr-acolytes
+  F: bf-sigil-ring
 origin:
   x: 4
   y: 16

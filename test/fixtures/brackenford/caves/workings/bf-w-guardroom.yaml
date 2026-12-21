@@ -5,6 +5,12 @@ name: Guard room
 parent: bf-caves-2
 description: A table, stools, dice, a brazier and a rack of spears.
 contents:
+  - id: bf-w-brazier
+    type: fixture
+    name: Brazier
+    light:
+      source: brazier
+    description: A basin of glowing coals on three legs.
   - id: bf-w-guards
     type: mob
     name: Orr's guards
@@ -25,14 +31,15 @@ contents:
           - name: Key to Silas Crane's room at the inn
 shape: |
   ....A...
-  ........
+  ...C....
   ...B....
   ........
   ........
   ........
 legend:
   A: bf-p-w-guardroom
-  B: bf-w-guards
+  B: bf-w-brazier
+  C: bf-w-guards
 origin:
   x: 0
   y: 7

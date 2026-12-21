@@ -7,4 +7,5 @@ access: passages
 site: cave
 entry: bf-cave-mouth
 bounded: true
+light: dark
 description: A cave under the north-east fells, hidden by bracken, that goes further down than anyone in the village knows.

@@ -8,6 +8,9 @@ contents:
   - id: bf-lantern-rack
     type: fixture
     name: Lantern rack
+    light:
+      source: lantern
+      lit: false
     description: Six hooded lanterns, two of them filled.
 shape: |
   C...

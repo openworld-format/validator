@@ -48,6 +48,8 @@ contents:
   - id: bf-hearth
     type: fixture
     name: The great hearth
+    light:
+      source: fireplace
     description: Big enough to roast an ox. Two dogs sleep in front of it.
 shape: |
   ..B.....

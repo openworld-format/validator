@@ -8,6 +8,9 @@ contents:
   - id: bf-shrine-niche
     type: fixture
     name: The shrine
+    light:
+      source: candle
+      lit: false
     description: A niche with a crude stone figure of a woman holding a lamp, candle stubs and a bowl of copper coins.
     interactions: Whoever leaves a coin and lights a candle has advantage on their next saving throw underground, until they next see daylight. Taking the coins brings nothing but bad luck.
   - id: bf-shrine-names

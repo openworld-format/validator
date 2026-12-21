@@ -4,6 +4,7 @@ type: location
 name: Wine cellar
 parent: bf-manor
 level: cellar
+light: dark
 description: Racks of dusty bottles and three great casks.
 contents:
   - id: bf-casks

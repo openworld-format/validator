@@ -3,7 +3,9 @@ id: bf-t-off-road
 type: encounter-table
 name: Off the road
 die: d8
-when: Once per 4 hours of travel off the road; an encounter on 1–2 on a d6, then roll here.
+travel:
+  hours: 4
+  chance: 2 in 6
 entries:
   - range: 1
     text: A wolf pack on a fresh trail.

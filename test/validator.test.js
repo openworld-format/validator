@@ -60,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.14") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.15") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.14")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.15")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -209,7 +209,7 @@ test("unbounded places (0.10): reached from neighbour to neighbour", () => {
 });
 
 test("kinds of ground (0.11)", () => {
-  const w = (kinds, objects, version = "0.14") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
+  const w = (kinds, objects, version = "0.15") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
   const root = (extra) => ({ id: "root", type: "location", name: "Root", ...extra });
   const ok = validate(w({ "ice-shelf": { name: "Ice shelf", moves: "difficult", color: "#dfeef5" }, forest: { moves: "impassable" } },
     [root({ ground: "ice-shelf" }), { id: "wood", type: "location", name: "Wood", parent: "root", ground: "forest" }]));
@@ -283,4 +283,79 @@ test("maps that join up with themselves (0.14)", () => {
   assert.ok(errs([root(ball, { orientation: { up: "e" } }), at("pole", 1, 0, ".\n>")]).some((e) => e.includes("north is up")));
   assert.ok(errs([root(round), at("a", 0, 0, row)], "0.13").some((e) => e.includes("surface needs version 0.14")));
   for (const s of [{ form: "cylinder" }, { form: "sphere", width: 4 }, { form: "torus" }, { form: "sphere", divisions: 0 }]) assert.ok(errs([root(s)]).some((e) => e.startsWith("schema")), JSON.stringify(s));
+});
+
+test("encounters on a journey (0.15)", () => {
+  const root = { id: "root", type: "location", name: "Root" };
+  const table = (id, travel, more = {}) => ({ id, type: "encounter-table", parent: "root", die: "d6", entries: [{ range: 1, text: "a" }], ...(travel === undefined ? {} : { travel }), ...more });
+  const run = (objects, version) => validate(world([root, ...objects], version));
+  const errs = (objects, version) => run(objects, version).errors;
+  const clean = { errors: [], warnings: [] };
+  assert.deepEqual(run([table("t", { hours: 4, chance: "1 in 6" })]), clean);
+  assert.deepEqual(run([table("t", { hours: 0.5 })]), clean, "without chance");
+  assert.deepEqual(run([table("t", { hours: 2, chance: "6 in 6" }, { mode: "sequence", die: undefined })]), clean, "in sequence mode");
+  // rule 20
+  assert.deepEqual(errs([table("t", { hours: 4, chance: "7 in 6" })]), ['t.travel.chance: "7 in 6" needs 1 <= n <= m']);
+  // the schema: the form, hours above 0, unknown keys
+  for (const t of [{ hours: 4, chance: "one in six" }, { hours: 4, chance: "1 in 0" }, { hours: 4, chance: "0 in 6" }, { hours: 0 }, { hours: -1 }, { chance: "1 in 6" }, { hours: 4, days: 1 }])
+    assert.ok(errs([table("t", t)]).some((e) => e.startsWith("schema")), JSON.stringify(t));
+  // through from: one error for the template, none more for its instances; the instance inherits travel
+  const tpl = { id: "tpl", type: "encounter-table", template: true, die: "d6", entries: [{ range: 1, text: "a" }], travel: { hours: 4, chance: "5 in 4" } };
+  const inst = { id: "t", type: "encounter-table", parent: "root", from: "tpl" };
+  assert.deepEqual(errs([tpl, inst]), ['tpl.travel.chance: "5 in 4" needs 1 <= n <= m']);
+  assert.deepEqual(run([{ ...tpl, travel: { hours: 4, chance: "1 in 6" } }, inst]), clean);
+  // warning 9: two tables with travel in one place, one inherited through from, one written
+  const two = run([{ ...tpl, travel: { hours: 4 } }, inst, table("u", { hours: 2 })]);
+  assert.deepEqual(two.errors, []);
+  assert.deepEqual(two.warnings, ["root: 2 encounter tables with travel (t, u); the first, t, counts"]);
+  assert.deepEqual(run([table("t", { hours: 4 }), table("u")]).warnings, [], "one with travel, one without");
+  assert.deepEqual(run([table("t", { hours: 4 }), { ...table("u", { hours: 4 }), parent: "r2" }, { id: "r2", type: "location", name: "R2", parent: "root" }]).warnings, [], "tables in two places");
+  // an older version
+  assert.ok(errs([table("t", { hours: 4 })], "0.14").some((e) => e.includes("t: travel needs version 0.15, the world says 0.14")));
+  assert.ok(validate(world([root], "0.14")).warnings.some((w) => w.includes("implements 0.15")));
+});
+
+test("the examples of 0.15", () => {
+  for (const f of ["brackenford", "morgansfort"]) {
+    const owf = JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}.owf`, import.meta.url), "utf8"));
+    assert.equal(owf.version, "0.15");
+    assert.deepEqual(validate(owf), { errors: [], warnings: [] }, f);
+  }
+});
+
+test("light (0.15)", () => {
+  const root = { id: "root", type: "location", name: "Root" };
+  const src = (light, type = "fixture", more = {}) => ({ id: "f", type, parent: "root", ...(type === "fixture" ? {} : { items: [{ name: "x" }] }), light, ...more });
+  const run = (objects, version) => validate(world([root, ...objects], version));
+  const errs = (objects, version) => run(objects, version).errors;
+  const clean = { errors: [], warnings: [] };
+  for (const l of [{ source: "candle" }, { bright: 5 }, { dim: 20 }, { source: "lamp", dim: 60, unit: "m", lit: false, fixed: true }, { source: "torch", bright: 20, dim: 20 }]) {
+    assert.deepEqual(run([src(l)]), clean, JSON.stringify(l));
+    assert.deepEqual(run([src(l, "loot")]), clean, `loot ${JSON.stringify(l)}`);
+  }
+  assert.deepEqual(validate(world([{ ...root, light: "dim" }])), clean, "a location says how lit it is");
+  // rule 21, with the usual reaches
+  assert.deepEqual(errs([src({ source: "candle", bright: 30 })]), ["f.light: dim 10 ft (the usual dim of a candle) is less than bright 30 ft (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ bright: 30, dim: 10 }, "loot")]), ["f.light: dim 10 ft (written) is less than bright 30 ft (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ source: "lamp", dim: 10 })]), ["f.light: dim 10 ft (written) is less than bright 15 ft (the usual bright of a lamp); dim is at least bright"]);
+  assert.deepEqual(errs([src({ dim: 10 })]), [], "without source, bright is 0");
+  // in metres: the usual reaches are in feet, the reaches written are in the unit
+  assert.deepEqual(errs([src({ source: "torch", bright: 15, unit: "m" })]), ["f.light: dim 12.2 m (40 ft) (the usual dim of a torch) is less than bright 15 m (49.2 ft) (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ source: "torch", bright: 10, unit: "m" })]), [], "10 m is 32.8 ft");
+  assert.deepEqual(errs([src({ source: "torch", bright: 12.192, unit: "m" })]), [], "40 ft in metres, rounding tolerated");
+  assert.deepEqual(errs([src({ bright: 10, dim: 6, unit: "m" })]), ["f.light: dim 6 m (19.7 ft) (written) is less than bright 10 m (32.8 ft) (written); dim is at least bright"]);
+  assert.deepEqual(errs([src({ bright: 6, dim: 10, unit: "m" })]), []);
+  // a template is reported once, not once per instance
+  const tpl = { id: "tpl", type: "fixture", template: true, light: { source: "candle", bright: 30 } };
+  assert.deepEqual(errs([tpl, { id: "a", type: "fixture", parent: "root", from: "tpl" }, { id: "b", type: "fixture", parent: "root", from: "tpl" }]),
+    ["tpl.light: dim 10 ft (the usual dim of a candle) is less than bright 30 ft (written); dim is at least bright"]);
+  // a wrong value: one clear message
+  assert.deepEqual(errs([src("sunny")]), ["schema: f.light: must be an object { source, bright, dim, unit, lit, fixed }"]);
+  assert.deepEqual(errs([src({})]), ["schema: f.light: needs a source, a bright or a dim"]);
+  assert.deepEqual(errs([src({ source: "sun" })]), ["schema: f.light.source: must be one of candle, torch, lamp, lantern, brazier, fireplace, campfire"]);
+  assert.deepEqual(validate(world([{ ...root, light: "sunny" }])).errors, ["schema: root.light: must be one of bright, dim, dark, daylight"]);
+  for (const l of [{ source: "candle", colour: "red" }, { bright: -1 }, { bright: "5" }, { source: "candle", lit: "yes" }]) assert.ok(errs([src(l)]).some((e) => e.startsWith("schema")), JSON.stringify(l));
+  // older versions
+  assert.ok(errs([src({ source: "candle" })], "0.14").some((e) => e.includes("f: light needs version 0.15, the world says 0.14")));
+  assert.ok(validate(world([{ ...root, light: "dim" }], "0.14")).errors.some((e) => e.includes("root: light needs version 0.15, the world says 0.14")));
 });

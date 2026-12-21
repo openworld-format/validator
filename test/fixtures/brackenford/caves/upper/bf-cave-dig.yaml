@@ -24,13 +24,12 @@ contents:
           - name: Lead wage tokens stamped O
             quantity: 3
 shape: |
-  >AB
-  .C.
+  >A.
+  .B.
   >..
 legend:
-  A: bf-p-c1-grotto-dig
-  B: bf-dig-goblins
-  C: bf-p-cave-stair
+  A: bf-dig-goblins
+  B: bf-p-cave-stair
 origin:
   x: 12
   y: 9

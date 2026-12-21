@@ -179,6 +179,7 @@
         "type": { "const": "location" },
         "access": { "enum": ["open", "passages"], "default": "open" },
         "conditions": { "type": "array", "items": { "type": "string" } },
+        "light": { "enum": ["bright", "dim", "dark", "daylight"], "description": "Since 0.15. How lit the place is. Without it, that of the nearest location above that says one. See SPEC.md §7.8." },
         "shape": {
           "type": "string",
           "pattern": "^[^\\t]*$",
@@ -311,6 +312,21 @@
       "additionalProperties": false
     },
 
+    "light-source": {
+      "description": "Since 0.15. A lamp, a candle, a fireplace: gives light, and is lit or not. See SPEC.md §10.11.",
+      "type": "object",
+      "anyOf": [{ "required": ["source"] }, { "required": ["bright"] }, { "required": ["dim"] }],
+      "properties": {
+        "source": { "enum": ["candle", "torch", "lamp", "lantern", "brazier", "fireplace", "campfire"], "description": "What it is: gives the usual reaches (bright / dim, in ft: 5/10, 20/40, 15/45, 30/60, 20/40, 20/40, 20/40)." },
+        "bright": { "type": "number", "minimum": 0, "description": "How far from the source the light is bright. dim must be at least bright (SPEC.md §15.2, rule 21)." },
+        "dim": { "type": "number", "minimum": 0, "description": "How far from the source the light is dim." },
+        "unit": { "enum": ["ft", "m"], "default": "ft" },
+        "lit": { "type": "boolean", "default": true, "description": "Whether it burns at the start." },
+        "fixed": { "type": "boolean", "default": false, "description": "It cannot be lit or put out in play." }
+      },
+      "additionalProperties": false
+    },
+
     "loot": {
       "allOf": [{ "$ref": "#/$defs/base" }],
       "properties": {
@@ -327,7 +343,8 @@
           },
           "additionalProperties": false
         },
-        "container": { "type": "string" }
+        "container": { "type": "string" },
+        "light": { "$ref": "#/$defs/light-source" }
       }
     },
 
@@ -371,7 +388,8 @@
       "allOf": [{ "$ref": "#/$defs/base" }],
       "properties": {
         "type": { "const": "fixture" },
-        "interactions": { "$ref": "#/$defs/markdown" }
+        "interactions": { "$ref": "#/$defs/markdown" },
+        "light": { "$ref": "#/$defs/light-source" }
       }
     },
 
@@ -401,6 +419,17 @@
       "additionalProperties": false
     },
 
+    "encounter-travel": {
+      "description": "Since 0.15. How often and how likely travelling brings the table up. See SPEC.md §10.8 and §13.11.",
+      "type": "object",
+      "required": ["hours"],
+      "properties": {
+        "hours": { "type": "number", "exclusiveMinimum": 0, "description": "One roll per that many hours of travel." },
+        "chance": { "type": "string", "pattern": "^[1-9][0-9]* in [1-9][0-9]*$", "description": "\"<n> in <m>\", 1 <= n <= m (the n <= m check is SPEC.md §15.2, rule 20). Without it, every roll brings an encounter." }
+      },
+      "additionalProperties": false
+    },
+
     "encounter-table": {
       "allOf": [{ "$ref": "#/$defs/base" }],
       "anyOf": [
@@ -413,6 +442,7 @@
         "mode": { "enum": ["roll", "sequence"], "default": "roll" },
         "die": { "type": "string", "pattern": "^d[0-9]+$" },
         "when": { "type": "string" },
+        "travel": { "$ref": "#/$defs/encounter-travel" },
         "entries": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/encounter-entry" } }
       }
     },
