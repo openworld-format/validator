@@ -2,7 +2,7 @@
 import { readWorld, older, DMShape, BUILTIN_KINDS } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.15"];
+export const VERSIONS = ["0.16"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
 const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14", travel: "0.15", light: "0.15" }; // attributes added later
@@ -130,15 +130,27 @@ export function lint(world, error, warn) {
       if (/\S/.test(r) && sh.marked[y] !== sh.shifted(y)) error(`${loc.id}: hex row ${y + 1} should ${sh.shifted(y) ? "" : "not "}start with ">" (shifted and plain rows alternate)`);
     });
     const ids = new Set();
-    for (const [g, id] of Object.entries(legend)) {
+    const plain = new Set(); // ids named by a plain key: from 0.16 another key may name one of them in a list (§8.2)
+    for (const [g, value] of Object.entries(legend)) {
       if ([...g].length !== 1 || builtIn(g)) error(`${loc.id}: legend key "${g}" must be one character other than . # ${road ? "_ " : ""}and space`);
       if (!used.has(g)) error(`${loc.id}: legend glyph "${g}" is not drawn`);
-      if (ids.has(id)) error(`${loc.id}: two glyphs stand for ${id}`);
-      ids.add(id);
-      const t = ref(loc, `legend.${g}`, id);
-      if (!t) continue;
-      const ok = t.type === "passage" ? t.a === loc.id || t.b === loc.id : t.type !== "location" && within(id, loc.id);
-      if (!ok) error(`${loc.id}: legend "${g}" -> ${id}, which is neither one of its passages nor inside it`);
+      // from 0.16 a value may be a list of at least two different ids (§8.2, §15.2 rule 7)
+      if (Array.isArray(value)) {
+        if (older(world.version, "0.16")) error(`${loc.id}: legend "${g}" is a list, which needs version 0.16, the world says ${world.version}`);
+        else if (value.length < 2) error(`${loc.id}: legend "${g}" is a list of fewer than two ids`);
+      }
+      const listed = new Set();
+      for (const id of DMShape.legendIds(value)) {
+        if (listed.has(id)) error(`${loc.id}: legend "${g}" names ${id} twice`);
+        else if (!Array.isArray(value) && plain.has(id)) error(`${loc.id}: two glyphs stand for ${id}`);
+        listed.add(id);
+        if (!Array.isArray(value)) plain.add(id);
+        ids.add(id);
+        const t = ref(loc, `legend.${g}`, id);
+        if (!t) continue;
+        const ok = t.type === "passage" ? t.a === loc.id || t.b === loc.id : t.type !== "location" && within(id, loc.id);
+        if (!ok) error(`${loc.id}: legend "${g}" -> ${id}, which is neither one of its passages nor inside it`);
+      }
     }
     for (const g of Object.keys(terrain)) {
       if ([...g].length !== 1 || builtIn(g) || g === DMShape.SHIFT) error(`${loc.id}: terrain key "${g}" must be one character other than . # > ${road ? "_ " : ""}and space`);
@@ -195,6 +207,27 @@ export function lint(world, error, warn) {
       if (!side.direction && !d.direction) error(`${p.id}.side_${end}: no direction, and none can be derived (${sh ? d.reason : "no shape"})`);
       else if (side.direction && d.direction && side.direction !== d.direction && !["up", "down"].includes(side.direction))
         error(`${p.id}.side_${end}: direction ${side.direction} but the shape of ${loc.id} gives ${d.direction}`);
+    }
+  }
+
+  // two passages of one legend list on the same side of the same cell (from 0.16, §15.3 warning 10)
+  if (!older(world.version, "0.16")) for (const [id, sh] of shapes) {
+    const loc = get(id);
+    for (const [g, value] of Object.entries(loc.legend || {})) {
+      if (!Array.isArray(value)) continue;
+      const sides = new Map();
+      for (const pid of DMShape.legendIds(value)) {
+        const p = passages.find((x) => x.id === pid);
+        if (!p || (p.a !== id && p.b !== id)) continue;
+        const end = p.a === id ? "a" : "b";
+        const edge = W.wallEdge(p, end);
+        if (!edge) continue;
+        const cell = DMShape.cellsOfId(sh, loc.legend, pid)[0];
+        const side = W.compassOf(id, ...cell, edge);
+        if (!sides.has(side)) sides.set(side, []);
+        sides.get(side).push(pid);
+      }
+      for (const [side, list] of sides) if (list.length > 1) warn(`${id}: legend "${g}": ${list.join(" and ")} are on the same side (${side}) of the same cell`);
     }
   }
 
