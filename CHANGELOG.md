@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.10.0 — unreleased
+## 0.10.0 — 2026-12-22
 
 Implements OWF 0.16. Needs openworld-core 0.12.
 
