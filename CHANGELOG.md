@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0 — unreleased
+
+Implements OWF 0.16. Needs openworld-core 0.12.
+
+- A `legend` value may be a list of at least two different ids (several things in one cell, §8.2), checked against the schema; a list in a world declaring a version before 0.16 is an error. Rules 7 and 8 work on each id of a list: it exists, is a passage of the location or an object inside it, and appears under one key only and once in its list. "Passage not in the legend" warnings see the ids of lists.
+- Warning 10: two passages of one legend list on the same side of the same cell, named with the side (read through core's `wallEdge`).
+- 0.16 is the version this checker implements; a world declaring another gets the warning.
+
 ## 0.9.0 — 2026-12-21
 
 Implements OWF 0.15. Works with the published openworld-core 0.8 (the chance is checked here, not through core).

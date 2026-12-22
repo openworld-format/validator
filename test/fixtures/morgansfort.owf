@@ -1,6 +1,6 @@
 {
   "format": "openworld",
-  "version": "0.15",
+  "version": "0.16",
   "world": {
     "title": "Morgansfort: The Western Lands Campaign",
     "system": "bfrpg",
@@ -2799,7 +2799,14 @@
       "name": "23. Left Bent Room",
       "parent": "nd-level-1",
       "description": "> [!read]\n> This room is obviously an ancient alchemical laboratory, containing two long worktables laden with glass and metal implements of alchemy as well as a large kiln in the farthest part of the room.",
-      "notes": "*Layout:* irregular, 40'×20' with a 20'×20' alcove east in the northeast corner, door south in the southeast corner of the alcove."
+      "notes": "*Layout:* irregular, 40'×20' with a 20'×20' alcove east in the northeast corner, door south in the southeast corner of the alcove.",
+      "shape": "    ..\n.....D\n....\n",
+      "legend": {
+        "D": [
+          "nd-23-door",
+          "nd-23-door-trap"
+        ]
+      }
     },
     {
       "id": "nd-23-door-trap",

@@ -60,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.15") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.16") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.15")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.16")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -209,7 +209,7 @@ test("unbounded places (0.10): reached from neighbour to neighbour", () => {
 });
 
 test("kinds of ground (0.11)", () => {
-  const w = (kinds, objects, version = "0.15") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
+  const w = (kinds, objects, version = "0.16") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
   const root = (extra) => ({ id: "root", type: "location", name: "Root", ...extra });
   const ok = validate(w({ "ice-shelf": { name: "Ice shelf", moves: "difficult", color: "#dfeef5" }, forest: { moves: "impassable" } },
     [root({ ground: "ice-shelf" }), { id: "wood", type: "location", name: "Wood", parent: "root", ground: "forest" }]));
@@ -312,13 +312,13 @@ test("encounters on a journey (0.15)", () => {
   assert.deepEqual(run([table("t", { hours: 4 }), { ...table("u", { hours: 4 }), parent: "r2" }, { id: "r2", type: "location", name: "R2", parent: "root" }]).warnings, [], "tables in two places");
   // an older version
   assert.ok(errs([table("t", { hours: 4 })], "0.14").some((e) => e.includes("t: travel needs version 0.15, the world says 0.14")));
-  assert.ok(validate(world([root], "0.14")).warnings.some((w) => w.includes("implements 0.15")));
+  assert.ok(validate(world([root], "0.14")).warnings.some((w) => w.includes("implements 0.16")));
 });
 
-test("the examples of 0.15", () => {
+test("the examples of 0.16", () => {
   for (const f of ["brackenford", "morgansfort"]) {
     const owf = JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}.owf`, import.meta.url), "utf8"));
-    assert.equal(owf.version, "0.15");
+    assert.equal(owf.version, "0.16");
     assert.deepEqual(validate(owf), { errors: [], warnings: [] }, f);
   }
 });
@@ -358,4 +358,47 @@ test("light (0.15)", () => {
   // older versions
   assert.ok(errs([src({ source: "candle" })], "0.14").some((e) => e.includes("f: light needs version 0.15, the world says 0.14")));
   assert.ok(validate(world([{ ...root, light: "dim" }], "0.14")).errors.some((e) => e.includes("root: light needs version 0.15, the world says 0.14")));
+});
+
+test("several things in one cell (0.16)", () => {
+  const root = { id: "root", type: "location", name: "Root" };
+  const room = (legend, shape = "...\n..X", extra = {}) => ({ id: "room", type: "location", name: "Room", parent: "root", shape, legend, ...extra });
+  const east = { id: "east-door", type: "passage", a: "room", b: "root", side_a: { direction: "e" }, side_b: { direction: "w" } };
+  const south = { id: "south-door", type: "passage", a: "room", b: "root", side_a: { direction: "s" }, side_b: { direction: "n" } };
+  const pit = { id: "pit", type: "fixture", name: "Pit", parent: "room" };
+  const run = (objects, version) => validate(world([root, ...objects], version));
+  const errs = (objects, version) => run(objects, version).errors;
+
+  // a list of two exits in one corner, and a trap in a door's cell: valid
+  assert.deepEqual(run([room({ X: ["east-door", "south-door"] }), east, south]), { errors: [], warnings: [] });
+  assert.deepEqual(run([room({ X: ["east-door", "pit"] }), east, pit]).errors, []);
+
+  // rule 7: an id under two keys, twice in one list, in a list of one
+  assert.ok(errs([room({ X: ["east-door", "pit"], Y: "pit" }, "...\n.YX"), east, pit]).includes("room: two glyphs stand for pit"));
+  assert.ok(errs([room({ X: ["pit", "pit"] }), pit]).some((e) => e === 'room: legend "X" names pit twice'));
+  assert.ok(errs([room({ X: ["pit"] }), pit]).some((e) => e.includes("fewer than two ids")));
+  // rule 8: each id of a list
+  assert.ok(errs([room({ X: ["pit", "nowhere"] }), pit]).some((e) => e.includes("unknown id nowhere")));
+  assert.ok(errs([room({ X: ["pit", "root"] }), pit]).some((e) => e.includes("legend \"X\" -> root, which is neither")));
+  const far = { id: "far", type: "passage", a: "root", b: "root2" };
+  assert.ok(errs([room({ X: ["pit", "far"] }), pit, far, { id: "root2", type: "location", parent: "root" }]).some((e) => e.includes("legend \"X\" -> far, which is neither")));
+  // a passage seen in a list is in the legend
+  assert.deepEqual(run([room({ X: ["east-door", "south-door"] }), east, south]).warnings, []);
+  assert.ok(run([room({ X: "pit" }), pit, east]).warnings.some((w) => w.includes("passage east-door is not in the legend")));
+
+  // before 0.16, no list
+  assert.ok(errs([room({ X: ["east-door", "pit"] }), east, pit], "0.15").some((e) => e === 'room: legend "X" is a list, which needs version 0.16, the world says 0.15'));
+  assert.deepEqual(errs([room({ X: "pit" }), pit], "0.15"), []);
+
+  // warning 10: two passages of one list on the same side of the same cell
+  const north2 = { ...south, side_a: { direction: "e" } };
+  assert.ok(run([room({ X: ["east-door", "south-door"] }), east, north2]).warnings.some((w) => w.includes("east-door and south-door are on the same side")));
+  assert.deepEqual(run([room({ X: ["east-door", "pit"] }), east, pit]).warnings, []);
+});
+
+test("the spec's room 23: a door and its trap in one cell (0.16)", () => {
+  const owf = JSON.parse(fs.readFileSync(new URL("./fixtures/morgansfort.owf", import.meta.url), "utf8"));
+  const room = owf.objects.find((o) => o.id === "nd-23");
+  assert.deepEqual(room.legend, { D: ["nd-23-door", "nd-23-door-trap"] });
+  assert.deepEqual(validate(owf), { errors: [], warnings: [] });
 });
