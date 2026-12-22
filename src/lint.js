@@ -130,6 +130,7 @@ export function lint(world, error, warn) {
       if (/\S/.test(r) && sh.marked[y] !== sh.shifted(y)) error(`${loc.id}: hex row ${y + 1} should ${sh.shifted(y) ? "" : "not "}start with ">" (shifted and plain rows alternate)`);
     });
     const ids = new Set();
+    const plain = new Set(); // ids named by a plain key: from 0.16 another key may name one of them in a list (§8.2)
     for (const [g, value] of Object.entries(legend)) {
       if ([...g].length !== 1 || builtIn(g)) error(`${loc.id}: legend key "${g}" must be one character other than . # ${road ? "_ " : ""}and space`);
       if (!used.has(g)) error(`${loc.id}: legend glyph "${g}" is not drawn`);
@@ -141,8 +142,9 @@ export function lint(world, error, warn) {
       const listed = new Set();
       for (const id of DMShape.legendIds(value)) {
         if (listed.has(id)) error(`${loc.id}: legend "${g}" names ${id} twice`);
-        else if (ids.has(id)) error(`${loc.id}: two glyphs stand for ${id}`);
+        else if (!Array.isArray(value) && plain.has(id)) error(`${loc.id}: two glyphs stand for ${id}`);
         listed.add(id);
+        if (!Array.isArray(value)) plain.add(id);
         ids.add(id);
         const t = ref(loc, `legend.${g}`, id);
         if (!t) continue;
@@ -217,12 +219,15 @@ export function lint(world, error, warn) {
       for (const pid of DMShape.legendIds(value)) {
         const p = passages.find((x) => x.id === pid);
         if (!p || (p.a !== id && p.b !== id)) continue;
-        const edge = W.wallEdge(p, p.a === id ? "a" : "b");
+        const end = p.a === id ? "a" : "b";
+        const edge = W.wallEdge(p, end);
         if (!edge) continue;
-        if (!sides.has(edge)) sides.set(edge, []);
-        sides.get(edge).push(pid);
+        const cell = DMShape.cellsOfId(sh, loc.legend, pid)[0];
+        const side = W.compassOf(id, ...cell, edge);
+        if (!sides.has(side)) sides.set(side, []);
+        sides.get(side).push(pid);
       }
-      for (const [edge, list] of sides) if (list.length > 1) warn(`${id}: legend "${g}": ${list.join(" and ")} are on the same side (${edge}) of the same cell`);
+      for (const [side, list] of sides) if (list.length > 1) warn(`${id}: legend "${g}": ${list.join(" and ")} are on the same side (${side}) of the same cell`);
     }
   }
 

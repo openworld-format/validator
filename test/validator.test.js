@@ -374,7 +374,11 @@ test("several things in one cell (0.16)", () => {
   assert.deepEqual(run([room({ X: ["east-door", "pit"] }), east, pit]).errors, []);
 
   // rule 7: an id under two keys, twice in one list, in a list of one
-  assert.ok(errs([room({ X: ["east-door", "pit"], Y: "pit" }, "...\n.YX"), east, pit]).includes("room: two glyphs stand for pit"));
+  assert.ok(errs([room({ A: "pit", B: "pit" }, "...\n.AB"), pit]).includes("room: two glyphs stand for pit"));
+  // from 0.16 an id may be under several keys when one of the values is a list
+  assert.deepEqual(errs([room({ P: "pit", X: ["east-door", "pit"] }, "..P\n.PX"), east, pit]), []);
+  assert.deepEqual(errs([room({ X: ["east-door", "pit"], Y: ["pit", "south-door"] }, "..X\n.YX"), east, south, pit]), []);
+  assert.ok(errs([room({ P: "pit", X: ["east-door", "pit"] }, "..P\n.PX"), east, pit], "0.15").some((e) => e.includes("is a list")));
   assert.ok(errs([room({ X: ["pit", "pit"] }), pit]).some((e) => e === 'room: legend "X" names pit twice'));
   assert.ok(errs([room({ X: ["pit"] }), pit]).some((e) => e.includes("fewer than two ids")));
   // rule 8: each id of a list
@@ -392,7 +396,7 @@ test("several things in one cell (0.16)", () => {
 
   // warning 10: two passages of one list on the same side of the same cell
   const north2 = { ...south, side_a: { direction: "e" } };
-  assert.ok(run([room({ X: ["east-door", "south-door"] }), east, north2]).warnings.some((w) => w.includes("east-door and south-door are on the same side")));
+  assert.ok(run([room({ X: ["east-door", "south-door"] }), east, north2]).warnings.some((w) => w.includes("east-door and south-door are on the same side (e) of the same cell")));
   assert.deepEqual(run([room({ X: ["east-door", "pit"] }), east, pit]).warnings, []);
 });
 
