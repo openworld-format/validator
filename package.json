@@ -30,6 +30,7 @@
     "./node": "./src/node.js",
     "./schema/world.schema.json": "./schema/world.schema.json",
     "./schema/file.schema.json": "./schema/file.schema.json",
+    "./schema/play.schema.json": "./schema/play.schema.json",
     "./package.json": "./package.json"
   },
   "files": [
@@ -42,7 +43,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "schemas": "cp ../spec/schema/world.schema.json ../spec/schema/file.schema.json schema/"
+    "schemas": "cp ../spec/schema/world.schema.json ../spec/schema/file.schema.json ../spec/schema/play.schema.json schema/"
   },
   "dependencies": {
     "ajv": "^8.20.0",

@@ -60,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.16") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.17") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.16")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.17")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -209,7 +209,7 @@ test("unbounded places (0.10): reached from neighbour to neighbour", () => {
 });
 
 test("kinds of ground (0.11)", () => {
-  const w = (kinds, objects, version = "0.16") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
+  const w = (kinds, objects, version = "0.17") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
   const root = (extra) => ({ id: "root", type: "location", name: "Root", ...extra });
   const ok = validate(w({ "ice-shelf": { name: "Ice shelf", moves: "difficult", color: "#dfeef5" }, forest: { moves: "impassable" } },
     [root({ ground: "ice-shelf" }), { id: "wood", type: "location", name: "Wood", parent: "root", ground: "forest" }]));
@@ -312,13 +312,13 @@ test("encounters on a journey (0.15)", () => {
   assert.deepEqual(run([table("t", { hours: 4 }), { ...table("u", { hours: 4 }), parent: "r2" }, { id: "r2", type: "location", name: "R2", parent: "root" }]).warnings, [], "tables in two places");
   // an older version
   assert.ok(errs([table("t", { hours: 4 })], "0.14").some((e) => e.includes("t: travel needs version 0.15, the world says 0.14")));
-  assert.ok(validate(world([root], "0.14")).warnings.some((w) => w.includes("implements 0.16")));
+  assert.ok(validate(world([root], "0.14")).warnings.some((w) => w.includes("implements 0.17")));
 });
 
-test("the examples of 0.16", () => {
+test("the examples of 0.17", () => {
   for (const f of ["brackenford", "morgansfort"]) {
     const owf = JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}.owf`, import.meta.url), "utf8"));
-    assert.equal(owf.version, "0.16");
+    assert.equal(owf.version, "0.17");
     assert.deepEqual(validate(owf), { errors: [], warnings: [] }, f);
   }
 });
@@ -405,4 +405,67 @@ test("the spec's room 23: a door and its trap in one cell (0.16)", () => {
   const room = owf.objects.find((o) => o.id === "nd-23");
   assert.deepEqual(room.legend, { D: ["nd-23-door", "nd-23-door-trap"] });
   assert.deepEqual(validate(owf), { errors: [], warnings: [] });
+});
+
+test("the day (0.17, rule 22)", () => {
+  const w = (day, version) => ({ ...world([{ ...room, name: "R" }], version), world: { title: "t", day } });
+  assert.deepEqual(validate(w({ dawn: "05:30", dusk: "21:30" })), { errors: [], warnings: [] });
+  assert.deepEqual(validate(w({ dusk: "07:00" })).errors, []);
+  assert.ok(validate(w({ dawn: "19:00" })).errors.some((e) => e.includes("world.day: dawn 19:00 is not before dusk 18:00")));
+  assert.ok(validate(w({ dawn: "06:00", dusk: "06:00" })).errors.some((e) => e.includes("is not before dusk")));
+  assert.ok(validate(w({ dawn: "6am" })).errors.some((e) => e.startsWith("schema:")));
+  assert.ok(validate(w({ dawn: "05:00" }, "0.16")).errors.some((e) => e === "world.day needs version 0.17, the world says 0.16"));
+});
+
+test("a game's copy (0.17, rule 23 and rule 3)", () => {
+  const sha = "a".repeat(64);
+  const game = (of = { title: "t", version: "0.17", sha256: sha }) => ({ of, applied: 0 });
+  const w = (objects, g) => ({ ...world(objects), world: { title: "t", ...(g ? { game: g } : {}) } });
+  const root = { ...room, name: "R" };
+  const goblin = { id: "g", type: "mob", creatures: [{ name: "goblin", count: 2 }] };
+  // at large only in a game's copy
+  assert.deepEqual(validate(w([root, goblin, { id: "n", type: "npc", name: "N" }], game())), { errors: [], warnings: [] });
+  const e = validate(w([root, goblin])).errors;
+  assert.ok(e.some((x) => x.startsWith("g has no parent")), e.join("\n"));
+  assert.ok(validate(w([root, { id: "l", type: "loot", items: [{ name: "x" }] }], game())).errors.some((x) => x === "l has no parent"));
+  // game on a location, a bad hash
+  assert.ok(validate(w([{ ...root, game: game() }])).errors.some((x) => x.includes("r: game belongs on the world, not on a location")));
+  assert.ok(validate(w([root], game({ title: "t", version: "0.17", sha256: "ABC" }))).errors.some((x) => x.includes("world.game.of.sha256 is 64 lowercase hexadecimal digits")));
+  assert.ok(validate({ ...w([root], game()), version: "0.16" }).errors.some((x) => x === "world.game needs version 0.17, the world says 0.16"));
+});
+
+test("the attributes of 0.17 need 0.17 (rule 24)", () => {
+  const root = { ...room, name: "R" };
+  const things = [
+    ["taken", { id: "l", type: "loot", parent: "r", items: [{ name: "x" }], taken: true }],
+    ["alive", { id: "m", type: "mob", parent: "r", creatures: [{ name: "rat" }], alive: false }],
+    ["captured", { id: "m", type: "mob", parent: "r", creatures: [{ name: "rat" }], captured: true }],
+    ["happened", { id: "e", type: "event", parent: "r", trigger: "t", repeat: "once", happened: true }],
+    ["used", { id: "t", type: "encounter-table", parent: "r", mode: "sequence", entries: [{ text: "a" }], used: [0] }],
+  ];
+  for (const [k, o] of things) {
+    assert.deepEqual(validate(world([root, o])).errors, [], k);
+    assert.ok(validate(world([root, o], "0.16")).errors.some((e) => e === `${o.id}: ${k} needs version 0.17, the world says 0.16`), k);
+  }
+  const mob = (attitude) => ({ id: "m", type: "mob", parent: "r", creatures: [{ name: "rat" }], attitude });
+  assert.ok(validate(world([root, mob("hostile")], "0.16")).errors.some((e) => e === "m: attitude on a mob needs version 0.17, the world says 0.16"));
+  const npc = (attitude) => ({ id: "n", type: "npc", parent: "r", name: "N", attitude });
+  assert.deepEqual(validate(world([root, npc("friendly")], "0.16")).errors, []);
+  assert.ok(validate(world([root, npc("allied")], "0.16")).errors.some((e) => e === "n: attitude allied needs version 0.17, the world says 0.16"));
+  assert.ok(validate(world([root, npc("wary")], "0.16")).errors.some((e) => e.includes("attitude wary needs version 0.17")));
+});
+
+test("used entries of a sequence table (0.17, rule 24)", () => {
+  const root = { ...room, name: "R" };
+  const table = (used, more = {}) => ({ id: "t", type: "encounter-table", parent: "r", mode: "sequence", entries: [{ text: "a" }, { text: "b" }], used, ...more });
+  const errs = (objects) => validate(world([root, ...objects])).errors;
+  assert.deepEqual(errs([table([0, 1])]), []);
+  assert.deepEqual(errs([table([])]), []);
+  assert.ok(errs([table([0, 0])]).some((e) => e === "t.used: index 0 is there twice"));
+  assert.ok(errs([table([2])]).some((e) => e === "t.used: index 2 is out of range, the table has 2 entries"));
+  assert.ok(errs([table([0], { mode: "roll", die: "d6", entries: [{ range: 1, text: "a" }] })]).some((e) => e === "t.used: only a table in sequence mode has used entries"));
+  // entries come from the template once `from` is resolved
+  const tpl = { id: "tpl", type: "encounter-table", template: true, mode: "sequence", entries: [{ text: "a" }, { text: "b" }] };
+  assert.deepEqual(errs([tpl, { id: "t", type: "encounter-table", parent: "r", from: "tpl", used: [1] }]), []);
+  assert.ok(errs([tpl, { id: "t", type: "encounter-table", parent: "r", from: "tpl", used: [2] }]).some((e) => e.includes("t.used: index 2 is out of range")));
 });

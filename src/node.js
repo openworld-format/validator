@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 import { liftFolder } from "openworld-core";
-import { validate, validateFile } from "./index.js";
+import { validate, validateFile, validatePlay } from "./index.js";
 
 export * from "./index.js";
 
@@ -35,4 +35,14 @@ export function validateOwf(file) {
   let world;
   try { world = JSON.parse(fs.readFileSync(file, "utf8")); } catch (err) { return { world: null, errors: [`${file}: ${err.message}`], warnings: [] }; }
   return { world, ...validate(world) };
+}
+
+/** a play file and its world (an .owf file) -> { errors, warnings }; the hash is that of the world file's bytes */
+export function validatePlayFile(file, worldFile) {
+  let play;
+  try { play = JSON.parse(fs.readFileSync(file, "utf8")); } catch (err) { return { errors: [`${file}: ${err.message}`], warnings: [] }; }
+  if (worldFile === undefined || worldFile === null) return validatePlay(play, null);
+  let bytes, world;
+  try { bytes = fs.readFileSync(worldFile); world = JSON.parse(bytes.toString("utf8")); } catch (err) { return { errors: [`${worldFile}: ${err.message}`], warnings: [] }; }
+  return validatePlay(play, world, { bytes });
 }

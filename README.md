@@ -18,6 +18,19 @@ warning  crypt: no passage reaches it, and manor is entered only through passage
 2 error(s), 1 warning(s)
 ```
 
+A play file (`*.play.json`, [PLAY.md](https://openworld.observer/spec)) is checked against its schema and, with `--world`, replayed on the `.owf` file it was written for: the title, the version and the SHA-256 of that file's bytes, then each action of the log, up to the first one that does not apply.
+
+```sh
+npx openworld-validator game.play.json --world brackenford.owf
+```
+
+```
+ERROR    replay: log[3] (action 4): unknown-id: `passage` "cellar-door" is not in the game
+1 error(s), 0 warning(s)
+```
+
+Without `--world`, only the schema is checked, and a warning says the log was not replayed.
+
 Errors make the exit code 1, so it fits in CI; warnings do not. `--json` prints `{ errors, warnings }`, `--quiet` leaves out the warnings.
 
 ## Library
@@ -26,15 +39,19 @@ Errors make the exit code 1, so it fits in CI; warnings do not. `--json` prints 
 import { validate } from "openworld-validator";            // anywhere: browsers too
 const { errors, warnings } = validate(world);              // the parsed .owf document
 
-import { validateFolder, validateOwf } from "openworld-validator/node";
+import { validateFolder, validateOwf, validatePlayFile } from "openworld-validator/node";
 const r = validateFolder("my-world");                      // { world, files, errors, warnings }
+const p = validatePlayFile("game.play.json", "world.owf"); // { errors, warnings }: schema, world, replay
+
+import { validatePlay } from "openworld-validator";        // parsed documents; `bytes` are those of the .owf file
+const q = validatePlay(play, world, { bytes });            // { errors, warnings }
 ```
 
-`validateFile(doc)` checks one parsed YAML file of a folder. The schemas are exported too: `openworld-validator/schema/world.schema.json` and `file.schema.json`.
+`validateFile(doc)` checks one parsed YAML file of a folder. The schemas are exported too: `openworld-validator/schema/world.schema.json`, `file.schema.json` and `play.schema.json`.
 
 ## Format versions
 
-Version 0.10 implements OpenWorld Format 0.16. A world declaring another version gets a warning, then the 0.16 rules, except those that depend on the version: a world keeps the meaning of the version it declares.
+Version 0.11 implements OpenWorld Format 0.17 (and play files of PLAY.md 0.1). A world declaring another version gets a warning, then the 0.17 rules, except those that depend on the version: a world keeps the meaning of the version it declares.
 
 The schemas come from the [spec](https://openworld.observer/spec); `npm run schemas` copies them from a checkout of it next to this one.
 
