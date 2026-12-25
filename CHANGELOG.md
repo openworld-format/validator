@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 — 2026-12-25
+
+Implements play 0.3.0 (PLAY.md). Needs openworld-core 0.15. The format stays 0.18.
+
+- Play files of 0.3: the action `forget` (`target`, `side`?) is checked against `play.schema.json` (copied from the spec) and replayed with core (a `side` on what is not a passage, nothing known of the target, the party's current place). Play 0.3, 0.2 and 0.1 are accepted.
+
 ## 0.12.0 — 2026-12-25
 
 Implements OWF 0.18 and play 0.2.0 (PLAY.md). Needs openworld-core 0.14 (unreleased).
