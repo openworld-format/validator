@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.11.0 — unreleased
+## 0.11.0 — 2026-12-25
 
 Implements OWF 0.17 and the play layer (PLAY.md 0.1.0). Needs openworld-core 0.13 (`openworld-core/play`).
 
