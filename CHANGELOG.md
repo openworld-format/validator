@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.13.0 — unreleased
+## 0.13.0 — 2026-12-25
 
 Implements play 0.3.0 (PLAY.md). Needs openworld-core 0.15. The format stays 0.18.
 
