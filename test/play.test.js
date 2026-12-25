@@ -93,6 +93,32 @@ test("the actions of play 0.2", () => {
   assert.match(run(withLog({ do: "wake", party: "company", target: "bf-cave-mouth" })).errors[0], /^replay: log\[\d+\]/);
 });
 
+test("the forget action of play 0.3", () => {
+  const at = (p) => p.log.findIndex((a) => a.do === "wait") + 1;
+  const withLog = (...actions) => { const p = play(); p.log.splice(at(p), 0, ...actions); return p; };
+  const visited = play().log.find((a) => a.do === "go")?.to;
+  assert.ok(visited);
+  // a place the party visited, and the forget of it once it has left
+  const ok = withLog({ do: "forget", party: "company", target: visited });
+  assert.deepEqual(run(ok).errors, []);
+  // the schema: target is required, side is a or b, nothing else
+  assert.ok(run(withLog({ do: "forget", party: "company" })).errors.some((e) => e.startsWith("schema:") && e.includes('missing "target"')));
+  assert.ok(run(withLog({ do: "forget", party: "company", target: visited, side: "c" })).errors.some((e) => e.startsWith("schema:")));
+  assert.ok(run(withLog({ do: "forget", party: "company", target: visited, colour: "red" })).errors.some((e) => e.startsWith("schema:") && e.includes('unknown attribute "colour"')));
+  // the replay: the party knows nothing of it, or it is a place, with a side
+  assert.match(run(withLog({ do: "forget", party: "company", target: "nothing-of-the-kind" })).errors[0], /^replay: log\[\d+\] \(action \d+\)/);
+  assert.match(run(withLog({ do: "forget", party: "company", target: "bf-cave-mouth", side: "a" })).errors[0], /^replay: log\[\d+\]/);
+});
+
+test("the play versions 0.1, 0.2 and 0.3", () => {
+  for (const v of ["0.1", "0.2", "0.3"]) {
+    const p = play();
+    p.play = v;
+    const { errors } = run(p);
+    assert.ok(!errors.some((e) => e.includes("play.play") || e.includes('"play"')), `${v}: ${errors.join("\n")}`);
+  }
+});
+
 test("the command line", () => {
   const cli = new URL("../bin/openworld-validator.js", import.meta.url).pathname;
   const out = execFileSync("node", [cli, path("brackenford.play.json"), "--world", path("brackenford.owf")], { encoding: "utf8" });
