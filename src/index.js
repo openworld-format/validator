@@ -3,15 +3,19 @@
 import Ajv2020 from "ajv/dist/2020.js";
 import worldSchema from "../schema/world.schema.json" with { type: "json" };
 import fileSchema from "../schema/file.schema.json" with { type: "json" };
+import playSchema from "../schema/play.schema.json" with { type: "json" };
+import { replay, worldHash } from "openworld-core/play";
 import { lint, VERSIONS } from "./lint.js";
 
-export { VERSIONS, worldSchema, fileSchema };
+export { VERSIONS, worldSchema, fileSchema, playSchema };
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 ajv.addSchema(worldSchema, "world.schema.json");
 ajv.addSchema(fileSchema, "file.schema.json");
+ajv.addSchema(playSchema, "play.schema.json");
 const vWorld = ajv.getSchema("world.schema.json");
 const vFile = ajv.getSchema("file.schema.json");
+const vPlay = ajv.getSchema("play.schema.json");
 
 const TYPES = ["location", "passage", "mob", "loot", "clue", "npc", "trap", "fixture", "event", "encounter-table", "service", "document"];
 const byType = new Map();
@@ -63,4 +67,57 @@ export function validate(world) {
  *  -> a list of schema errors */
 export function validateFile(doc) {
   return vFile(doc) ? [] : [ajv.errorsText(vFile.errors)];
+}
+
+// the branches of an action in the play schema, by the `do` they name: ajv's errors for a oneOf are
+// those of every branch, so an action is checked against the one its `do` names
+const branches = new Map();
+for (const { $ref } of playSchema.$defs.action.oneOf) {
+  const def = playSchema.$defs[$ref.split("/").pop()], d = def.properties?.do;
+  for (const name of d?.enum ?? (d?.const ? [d.const] : [])) branches.set(name, $ref);
+}
+const branchCheck = (ref) => ajv.compile({ $ref: `play.schema.json${ref}` });
+
+/** the schema errors of a play file, as lines */
+function playErrors(play) {
+  const out = [];
+  if (!vPlay({ ...play, log: [] })) out.push(...say(vPlay.errors, "play"));
+  if (!Array.isArray(play.log)) return out.length ? out : [`play.log: must be an array`];
+  play.log.forEach((a, i) => {
+    const at = `play.log.${i}`, ref = a && typeof a === "object" ? branches.get(a.do) : undefined;
+    if (!ref) return out.push(`${at}: not an action of PLAY.md §6`);
+    const v = branchCheck(ref);
+    if (!v(a)) out.push(...say(v.errors, at));
+  });
+  return out;
+}
+
+/**
+ * A play file (PLAY.md §3, the parsed `*.play.json`) -> { errors, warnings }, each a list of strings.
+ * Checks it against play.schema.json; then, given its world (the parsed .owf document), that it names
+ * that world (title, version) and replays the log, which stops at the first action that does not apply.
+ * `options.bytes` are the bytes (or the text) of the world's .owf file: they give the SHA-256 the file
+ * must name. Without them the hash is not checked, and that is a warning.
+ */
+export function validatePlay(play, world, options = {}) {
+  const errors = [], warnings = [];
+  const said = play && typeof play === "object" && !Array.isArray(play) ? playErrors(play) : ["play: not an object"];
+  if (said.length) return { errors: said.map((e) => `schema: ${e}`), warnings };
+  if (!world) return { errors, warnings: ["no world given: the log was not replayed"] };
+  const sha256 = options.bytes !== undefined ? worldHash(options.bytes) : undefined;
+  if (sha256 === undefined) warnings.push("the SHA-256 of the world was not checked: no bytes of its .owf file were given");
+  const game = replay(world, play, {
+    ...(sha256 !== undefined ? { sha256 } : {}),
+    // an `add` follows the world schema, as the object of a world does
+    validateObject: (o) => {
+      if (!o || typeof o !== "object" || !TYPES.includes(o.type)) return `unknown type "${o?.type}"`;
+      const v = typeCheck(o.type);
+      return v(o) ? undefined : say(v.errors, o.id ?? o.type).join("; ");
+    },
+  });
+  if (game.error) {
+    const { index, where, code, reason } = game.error;
+    errors.push(`replay: ${where ?? "play file"}${typeof index === "number" ? ` (action ${index + 1})` : ""}: ${code}: ${reason}`);
+  }
+  return { errors, warnings };
 }

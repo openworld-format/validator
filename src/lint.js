@@ -2,10 +2,14 @@
 import { readWorld, older, DMShape, BUILTIN_KINDS } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.16"];
+export const VERSIONS = ["0.17"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
-const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14", travel: "0.15", light: "0.15" }; // attributes added later
+const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14", travel: "0.15", light: "0.15" };
+// attributes of 0.17 (rule 24): on an object, whatever its type; `attitude` is checked on its own
+const ATTR_017 = ["taken", "alive", "captured", "happened", "used"];
+const NEW_ATTITUDES = ["wary", "allied"];
+const minutesOfDay = (t) => { const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(t); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }; // attributes added later
 
 export function lint(world, error, warn) {
   if (!VERSIONS.includes(world.version)) warn(`version ${world.version}: this checker implements ${VERSIONS.join(" and ")}`);
@@ -13,6 +17,25 @@ export function lint(world, error, warn) {
   for (const o of world.objects) for (const [k, v] of Object.entries(ATTR_SINCE)) if (o[k] !== undefined && older(world.version, v)) error(`${o.id}: ${k} needs version ${v}, the world says ${world.version}`);
   const raw = new Map();
   for (const o of world.objects) { if (raw.has(o.id)) error(`duplicate id ${o.id}`); raw.set(o.id, o); }
+  const game = world.world?.game;
+  // the attributes of 0.17 (§15.2 rule 24): not in a world that declares an earlier version
+  if (older(world.version, "0.17")) {
+    for (const k of ["day", "game"]) if (world.world?.[k] !== undefined) error(`world.${k} needs version 0.17, the world says ${world.version}`);
+    for (const o of raw.values()) {
+      for (const k of ATTR_017) if (o[k] !== undefined) error(`${o.id}: ${k} needs version 0.17, the world says ${world.version}`);
+      if (o.attitude !== undefined && o.type === "mob") error(`${o.id}: attitude on a mob needs version 0.17, the world says ${world.version}`);
+      else if (NEW_ATTITUDES.includes(o.attitude)) error(`${o.id}: attitude ${o.attitude} needs version 0.17, the world says ${world.version}`);
+    }
+  }
+  // the day (§5.2, rule 22): dawn before dusk, once the defaults are applied
+  const day = world.world?.day;
+  if (day && typeof day === "object") {
+    const dawn = minutesOfDay(day.dawn ?? "06:00"), dusk = minutesOfDay(day.dusk ?? "18:00");
+    if (dawn !== null && dusk !== null && dawn >= dusk) error(`world.day: dawn ${day.dawn ?? "06:00"} is not before dusk ${day.dusk ?? "18:00"}`);
+  }
+  // the game's copy (§5.3, rule 23): `game` only on the world, and with it parentless npcs and mobs
+  for (const o of raw.values()) if (o.game !== undefined) error(`${o.id}: game belongs on the world, not on a ${o.type}`);
+  if (game !== undefined && game?.of && typeof game.of === "object" && !/^[0-9a-f]{64}$/.test(game.of.sha256 ?? "")) error("world.game.of.sha256 is 64 lowercase hexadecimal digits");
   // template instances take their template's attributes (§11)
   const W = readWorld(world);
   const byId = W.byId;
@@ -61,7 +84,8 @@ export function lint(world, error, warn) {
       }
     } else if (!o.parent) {
       if (o.type === "location") roots.push(o.id);
-      else error(`${o.id} has no parent`);
+      else if (game !== undefined && ["npc", "mob"].includes(o.type)) continue; // at large, in a game's copy (§5.3)
+      else error(`${o.id} has no parent${["npc", "mob"].includes(o.type) ? ": only a game's copy (world.game) has a mob or an npc at large (§5.3)" : ""}`);
     } else if (p) {
       const ok = PARENTS[o.type] || PARENTS.other;
       if (!ok.includes(p.type)) error(`${o.id}: a ${o.type} cannot sit in a ${p.type}`);
@@ -319,6 +343,20 @@ export function lint(world, error, warn) {
     travelling.get(o.parent).push(o.id);
   }
   for (const [place, ids] of travelling) if (ids.length > 1) warn(`${place}: ${ids.length} encounter tables with travel (${ids.join(", ")}); the first, ${ids[0]}, counts`);
+
+  // what happened in an encounter table that is read in sequence (from 0.17, §10.8, rule 24)
+  for (const o of tables) {
+    const used = raw.get(o.id).used;
+    if (!Array.isArray(used)) continue;
+    if ((o.mode || "roll") !== "sequence") { error(`${o.id}.used: only a table in sequence mode has used entries`); continue; }
+    const n = (o.entries || []).length, seen = new Set();
+    for (const i of used) {
+      if (!Number.isInteger(i)) continue; // the schema says so
+      if (seen.has(i)) error(`${o.id}.used: index ${i} is there twice`);
+      else if (i < 0 || i >= n) error(`${o.id}.used: index ${i} is out of range, the table has ${n} entr${n === 1 ? "y" : "ies"}`);
+      seen.add(i);
+    }
+  }
 
   // light sources (from 0.15, §10.11, §15.2 rule 21): once the usual reaches of `source` are applied, dim >= bright.
   // What the object itself says: one error for a template, not one per instance

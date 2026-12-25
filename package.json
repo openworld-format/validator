@@ -1,6 +1,6 @@
 {
   "name": "openworld-validator",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Checks OpenWorld Format (.owf) worlds against the spec: JSON Schemas plus every validation rule and warning, for an .owf file or a YAML folder. CLI and library.",
   "license": "MIT",
   "author": "Gavrilo Bozovic",
@@ -30,6 +30,7 @@
     "./node": "./src/node.js",
     "./schema/world.schema.json": "./schema/world.schema.json",
     "./schema/file.schema.json": "./schema/file.schema.json",
+    "./schema/play.schema.json": "./schema/play.schema.json",
     "./package.json": "./package.json"
   },
   "files": [
@@ -42,11 +43,11 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "schemas": "cp ../spec/schema/world.schema.json ../spec/schema/file.schema.json schema/"
+    "schemas": "cp ../spec/schema/world.schema.json ../spec/schema/file.schema.json ../spec/schema/play.schema.json schema/"
   },
   "dependencies": {
     "ajv": "^8.20.0",
-    "openworld-core": "^0.12.0",
+    "openworld-core": "^0.13.0",
     "yaml": "^2.9.1"
   },
   "engines": {

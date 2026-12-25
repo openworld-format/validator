@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.0 — 2026-12-25
+
+Implements OWF 0.17 and the play layer (PLAY.md 0.1.0). Needs openworld-core 0.13 (`openworld-core/play`).
+
+- Play files: `validatePlay(play, world, { bytes })` (library), `validatePlayFile(file, worldFile)` (`openworld-validator/node`) and `openworld-validator game.play.json --world world.owf` (CLI). The file is checked against `play.schema.json` (one message per fault, only the branch its `do` names; an unknown `do` is "not an action of PLAY.md §6"), then, given the world, replayed with core's `replay`: title, version and the SHA-256 of the world file's bytes must be those the file names, and the first action that does not apply is reported with its place in the log (`log[3] (action 4)`), its code and the reason. An `add` is checked against the world schema. Without the world, only the schema is checked (a warning says so); without the bytes of the file the hash is not checked (a warning says so).
+- `play.schema.json` is copied from the spec with the other schemas and exported (`openworld-validator/schema/play.schema.json`).
+- Rule 22: `world.day` has `dawn` before `dusk`, once the defaults (06:00, 18:00) are applied.
+- Rule 23: `game` is on the world, not on an object, and `game.of.sha256` is 64 lowercase hexadecimal digits. Rule 3 updated: a mob or an npc without a parent is an error, unless the world has `game` (a game's copy).
+- Rule 24: `taken`, `alive`, `captured`, `happened`, `used`, `day`, `game`, `attitude` on a mob, and the attitudes `wary` and `allied` need version 0.17. The `used` of an encounter table is only in `sequence` mode, has no index twice and none outside its entries (once `from` is resolved).
+- 0.17 is the version this checker implements; a world declaring another gets the warning.
+
 ## 0.10.0 — 2026-12-22
 
 Implements OWF 0.16. Needs openworld-core 0.12.
