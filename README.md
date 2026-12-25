@@ -51,7 +51,7 @@ const q = validatePlay(play, world, { bytes });            // { errors, warnings
 
 ## Format versions
 
-Version 0.11 implements OpenWorld Format 0.17 (and play files of PLAY.md 0.1). A world declaring another version gets a warning, then the 0.17 rules, except those that depend on the version: a world keeps the meaning of the version it declares.
+Version 0.12 implements OpenWorld Format 0.18 (and play files of PLAY.md 0.2). A world declaring another version gets a warning, then the 0.18 rules, except those that depend on the version: a world keeps the meaning of the version it declares.
 
 The schemas come from the [spec](https://openworld.observer/spec); `npm run schemas` copies them from a checkout of it next to this one.
 

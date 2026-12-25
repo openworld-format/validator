@@ -46,8 +46,8 @@ test("a wrong hash, title or version", () => {
   t.world.title = "Elsewhere";
   assert.ok(run(t).errors.some((e) => e.includes("the log is for Elsewhere")));
   const v = play();
-  v.world.version = "0.16";
-  assert.ok(run(v).errors.some((e) => e.includes("the log is for Brackenford 0.16")));
+  v.world.version = "0.17";
+  assert.ok(run(v).errors.some((e) => e.includes("the log is for Brackenford 0.17")));
 });
 
 test("the first action that does not apply is named", () => {
@@ -69,6 +69,28 @@ test("an added object follows the world schema", () => {
   p.log[at] = { do: "add", party: "company", object: { id: "loot-new", type: "loot", parent: "bf-cave-mouth", items: [{ name: "coin" }], colour: "red" } };
   const { errors } = run(p);
   assert.ok(errors.some((e) => e.startsWith("schema:") && e.includes('unknown attribute "colour"')), errors.join("\n"));
+});
+
+test("the actions of play 0.2", () => {
+  const at = (p) => p.log.findIndex((a) => a.do === "wait") + 1;
+  const withLog = (...actions) => { const p = play(); p.log.splice(at(p), 0, ...actions); return p; };
+  // add-character with a party, knock-out and wake
+  const ok = withLog(
+    { do: "add-character", character: "pia", name: "Pia Marsh", party: "company" },
+    { do: "knock-out", party: "company", target: "bf-pool-ooze" },
+    { do: "wake", party: "company", target: "bf-pool-ooze" },
+    { do: "remove-character", character: "pia" },
+  );
+  assert.deepEqual(run(ok).errors, []);
+  // the schema: party is not for set-characteristics, remove-character takes a character and a note only
+  const bad = withLog({ do: "remove-character", character: "pia", party: "company" });
+  assert.ok(run(bad).errors.some((e) => e.startsWith("schema:") && e.includes("play.log.") && e.includes('unknown attribute "party"')), run(bad).errors.join("\n"));
+  assert.ok(run(withLog({ do: "knock-out", party: "company" })).errors.some((e) => e.startsWith("schema:") && e.includes('missing "target"')));
+  // the replay: a party not formed, a character that left, wake of what is not a creature
+  assert.match(run(withLog({ do: "add-character", character: "pia", name: "Pia", party: "nobody" })).errors[0], /^replay: log\[\d+\] \(action \d+\)/);
+  assert.match(run(withLog({ do: "add-character", character: "pia", name: "Pia", party: "company" }, { do: "remove-character", character: "pia" }, { do: "add-character", character: "pia", name: "Pia again" })).errors[0], /^replay: log\[\d+\]/);
+  assert.match(run(withLog({ do: "remove-character", character: "nobody" })).errors[0], /^replay: log\[\d+\]/);
+  assert.match(run(withLog({ do: "wake", party: "company", target: "bf-cave-mouth" })).errors[0], /^replay: log\[\d+\]/);
 });
 
 test("the command line", () => {

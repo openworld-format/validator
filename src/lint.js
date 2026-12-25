@@ -2,7 +2,7 @@
 import { readWorld, older, DMShape, BUILTIN_KINDS } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.17"];
+export const VERSIONS = ["0.18"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
 const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14", travel: "0.15", light: "0.15" };
@@ -27,6 +27,8 @@ export function lint(world, error, warn) {
       else if (NEW_ATTITUDES.includes(o.attitude)) error(`${o.id}: attitude ${o.attitude} needs version 0.17, the world says ${world.version}`);
     }
   }
+  // `conscious` (§10.1, §10.4, rule 25): not in a world that declares a version before 0.18
+  if (older(world.version, "0.18")) for (const o of raw.values()) if (o.conscious !== undefined) error(`${o.id}: conscious needs version 0.18, the world says ${world.version}`);
   // the day (§5.2, rule 22): dawn before dusk, once the defaults are applied
   const day = world.world?.day;
   if (day && typeof day === "object") {
