@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0 — unreleased
+
+Implements OWF 0.18 and play 0.2.0 (PLAY.md). Needs openworld-core 0.14 (unreleased).
+
+- Rule 25: `conscious` on a mob or an npc needs version 0.18; the schema checks it is a boolean. The schemas are those of the spec's 0.18 branch.
+- Play files of 0.2: `add-character` takes `party`, and `remove-character`, `knock-out` and `wake` are actions; they are checked against `play.schema.json` and replayed with core (a party not formed, a character that left, an id reused).
+- 0.18 is the version this checker implements; a world declaring another gets the warning. The test fixtures are the spec's 0.18 examples.
+
 ## 0.11.0 — 2026-12-25
 
 Implements OWF 0.17 and the play layer (PLAY.md 0.1.0). Needs openworld-core 0.13 (`openworld-core/play`).
