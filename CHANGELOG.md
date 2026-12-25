@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.12.0 — unreleased
+## 0.12.0 — 2026-12-25
 
 Implements OWF 0.18 and play 0.2.0 (PLAY.md). Needs openworld-core 0.14 (unreleased).
 
