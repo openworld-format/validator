@@ -304,7 +304,7 @@
       "additionalProperties": false
     },
     "split-group": {
-      "description": "Some of the creatures of a mob (or items of a loot) part ways and become the new object `new`. Without `away` it has the same parent; with it, none.",
+      "description": "Some of the creatures of a mob (or items of a loot) part ways and become the new object `new`. Without `away` it has the same parent; with it, none, which only a mob may have (`away` is refused on a loot).",
       "type": "object",
       "required": ["do", "party", "group", "new", "entries"],
       "properties": {
@@ -372,7 +372,7 @@
     },
 
     "find": {
-      "description": "`target` is a hidden object, a trap with detect, or, with `side`, a passage whose side is hidden.",
+      "description": "`target` is a hidden object, a trap with detect, or a passage that is itself hidden (found without `side`); with `side`, a passage whose side is hidden.",
       "type": "object",
       "required": ["do", "party", "target"],
       "properties": {
