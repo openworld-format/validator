@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.1 — 2026-12-27
+
+- A trap with `fail` and no `save` is an error: the schema is the spec's again (`dependentRequired`, rule 29).
+
 ## 0.14.0 — 2026-12-27
 
 Implements OWF 0.19 and play 0.4.0 (PLAY.md). Needs openworld-core 0.16.
