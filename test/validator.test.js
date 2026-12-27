@@ -527,3 +527,10 @@ test("the structure of 0.19 (rules 26 to 29, warning 11)", () => {
   assert.deepEqual(r.errors, []);
   assert.ok(r.warnings.some((x) => x.startsWith("crypt-groan:")), r.warnings.join(" | "));
 });
+
+test("a trap's fail needs a save (rule 29)", () => {
+  const root = { ...room, name: "R" };
+  const trap = { id: "t", type: "trap", parent: "r", trigger: "a step", effect: "a snare", fail: [{ do: "show", text: "x" }] };
+  assert.ok(validate(world([root, trap])).errors.length > 0);
+  assert.deepEqual(validate(world([root, { ...trap, save: { skill: "Dexterity", dc: 12 } }])).errors, []);
+});
