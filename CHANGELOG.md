@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.14.1)
+## 0.14.1 — 2026-12-27
 
 - A trap with `fail` and no `save` is an error: the schema is the spec's again (`dependentRequired`, rule 29).
 
