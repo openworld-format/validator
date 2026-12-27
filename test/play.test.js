@@ -160,12 +160,12 @@ test("the actions of play 0.4: cause, ext, remove of a loot", () => {
   assert.ok(run(room).errors.some((e) => e.startsWith("replay: ")), run(room).errors.join("\n"));
 });
 
-test("old plays of 0.3 and 0.2 still validate", () => {
-  assert.equal(play().play, "0.3"); // the spec's example
+test("old plays of 0.2 and 0.1 still validate", () => {
+  assert.equal(play().play, "0.4"); // the spec's example
   assert.deepEqual(run(play()), { errors: [], warnings: [] });
   const old = JSON.parse(fs.readFileSync(path("old/brackenford.play.json"), "utf8")); // 0.2, with the deprecated characteristics
   const oldBytes = fs.readFileSync(path("old/brackenford.owf"));
   assert.equal(old.play, "0.2");
   assert.deepEqual(run(old, JSON.parse(oldBytes), oldBytes), { errors: [], warnings: [] });
-  assert.deepEqual(run({ ...old, play: "0.1" }, JSON.parse(oldBytes), oldBytes).errors.filter((e) => e.startsWith("schema")), []);
+  for (const v of ["0.1", "0.3"]) assert.deepEqual(run({ ...old, play: v }, JSON.parse(oldBytes), oldBytes).errors.filter((e) => e.startsWith("schema")), []);
 });

@@ -90,10 +90,9 @@ test("an older version is reported", () => {
 
 test("the example world, as an .owf file and as a YAML folder", () => {
   const owf = JSON.parse(fs.readFileSync(new URL("./fixtures/brackenford.owf", import.meta.url), "utf8"));
-  const old = ["version 0.18: this checker implements 0.19"]; // the example is still at 0.18
-  assert.deepEqual(validate(owf), { errors: [], warnings: old });
+  assert.deepEqual(validate(owf), { errors: [], warnings: [] });
   const r = validateFolder(new URL("./fixtures/brackenford", import.meta.url).pathname);
-  assert.deepEqual([r.errors, r.warnings], [[], old]);
+  assert.deepEqual([r.errors, r.warnings], [[], []]);
   assert.deepEqual(r.world, owf);
 });
 
@@ -324,12 +323,15 @@ test("the crypt validates clean (0.19)", () => {
   assert.deepEqual(validate(owf), { errors: [], warnings: [] });
 });
 
-test("the other examples are still at 0.18: no error, and the version warning", () => {
+test("the other examples are at 0.19 too", () => {
   for (const f of ["brackenford", "morgansfort"]) {
     const owf = example(f);
-    assert.equal(owf.version, "0.18");
-    assert.deepEqual(validate(owf), { errors: [], warnings: ["version 0.18: this checker implements 0.19"] }, f);
+    assert.equal(owf.version, "0.19");
+    assert.deepEqual(validate(owf), { errors: [], warnings: [] }, f);
   }
+  // the 0.18 versions are kept: no error, and the version warning
+  const old = JSON.parse(fs.readFileSync(new URL("./fixtures/old/brackenford.owf", import.meta.url), "utf8"));
+  assert.deepEqual(validate(old), { errors: [], warnings: ["version 0.18: this checker implements 0.19"] });
 });
 
 test("light (0.15)", () => {
@@ -413,7 +415,7 @@ test("the spec's room 23: a door and its trap in one cell (0.16)", () => {
   const owf = JSON.parse(fs.readFileSync(new URL("./fixtures/morgansfort.owf", import.meta.url), "utf8"));
   const room = owf.objects.find((o) => o.id === "nd-23");
   assert.deepEqual(room.legend, { D: ["nd-23-door", "nd-23-door-trap"] });
-  assert.deepEqual(validate(owf), { errors: [], warnings: ["version 0.18: this checker implements 0.19"] });
+  assert.deepEqual(validate(owf), { errors: [], warnings: [] });
 });
 
 test("the day (0.17, rule 22)", () => {
