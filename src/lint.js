@@ -12,6 +12,7 @@ const NEW_ATTITUDES = ["wary", "allied"];
 // what a game's copy may leave without a parent: an npc or a mob (from 0.17), a loot that is gone (from 0.19)
 const AT_LARGE = ["npc", "mob", "loot"];
 const atLarge = (o, version) => AT_LARGE.includes(o.type) && !(o.type === "loot" && older(version, "0.19"));
+const noParentWhy = (o) => o.type === "loot" ? ": a loot may be gone (no parent) only in a game's copy (world.game) from 0.19 (§5.3)" : AT_LARGE.includes(o.type) ? `: only a game's copy (world.game) has a ${o.type} at large (§5.3)` : "";
 const minutesOfDay = (t) => { const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(t); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }; // attributes added later
 
 export function lint(world, error, warn) {
@@ -91,7 +92,7 @@ export function lint(world, error, warn) {
     } else if (!o.parent) {
       if (o.type === "location") roots.push(o.id);
       else if (game !== undefined && atLarge(o, world.version)) continue; // at large (or gone), in a game's copy (§5.3)
-      else error(`${o.id} has no parent${AT_LARGE.includes(o.type) ? `: only a game's copy (world.game) has a ${o.type} ${o.type === "loot" ? "gone" : "at large"} (§5.3)` : ""}`);
+      else error(`${o.id} has no parent${noParentWhy(o)}`);
     } else if (p) {
       const ok = PARENTS[o.type] || PARENTS.other;
       if (!ok.includes(p.type)) error(`${o.id}: a ${o.type} cannot sit in a ${p.type}`);
