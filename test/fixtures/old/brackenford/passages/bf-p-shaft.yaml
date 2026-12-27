@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-shaft
+type: passage
+name: Old shaft
+a: bf-eastern-pastures-2
+b: bf-w-shaft-foot
+nature: shaft
+description: A square shaft lined with rotten timber, 120 feet deep, from the days when the hill was mined for silver. Iron rungs go down one side.
+side_a:
+  direction: down
+  label: an old shaft under a ruined winding house
+side_b:
+  direction: up
+  label: up the shaft to the daylight

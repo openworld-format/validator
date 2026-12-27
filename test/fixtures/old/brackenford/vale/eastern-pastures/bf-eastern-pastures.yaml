@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-eastern-pastures
+type: location
+name: The Eastern Pastures
+parent: bf-vale
+group: true
+ground: grassland
+description: "Open pasture beyond the river, rolling up toward the hills: stone walls half-swallowed by turf, sheep everywhere, and the river glinting between alders."
+contents:
+  - id: bf-eastern-pastures-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-village-road
+type: passage
+name: West end of Main Street
+a: bf-road-8
+b: bf-street
+nature: road
+side_a:
+  direction: e
+  label: Brackenford
+side_b:
+  direction: w

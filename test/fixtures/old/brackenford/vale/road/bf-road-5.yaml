@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-5
+type: location
+parent: bf-road
+description: The road climbs along the edge of the wood below a green hill crowned by the stump of a tower.
+ground: forest
+shape: |
+  __
+  >_
+origin:
+  x: 5
+  y: 6

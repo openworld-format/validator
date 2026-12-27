@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-stope
+type: location
+name: Flooded stope
+parent: bf-caves-2
+description: |-
+  > [!read]
+  > The drift opens on a great cavity where a vein was taken out, floor and all. Black water fills it; a ledge runs round the edge, and something pale floats in the middle.
+contents:
+  - id: bf-stope-drowned
+    type: mob
+    name: The drowned
+    creatures:
+      - name: Zombie
+        count: 2
+        catalog: srd-5.2:zombie
+    behavior: Lie under the black water and rise when anyone wades in.
+  - id: bf-stope-float
+    type: loot
+    name: The floating thing
+    container: a dead miner's leather jerkin, buoyed up by the air in it
+    coins:
+      sp: 12
+    items:
+      - name: Lead wage tokens stamped O
+        quantity: 2
+      - name: Tinderbox
+shape: |
+  ..........
+  ..........
+  ..~~~~~~..
+  A.~====~..
+  A.~====~..
+  ..~=BC=~..
+  ..~====~..
+  ..~====~..
+  ..~~~~~~..
+  ..........
+  ..........
+legend:
+  A: bf-p-w-stope
+  B: bf-stope-drowned
+  C: bf-stope-float
+terrain:
+  "~": shallow-water
+  =: deep-water
+origin:
+  x: 31
+  y: 17

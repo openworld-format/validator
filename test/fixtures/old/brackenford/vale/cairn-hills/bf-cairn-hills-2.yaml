@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-cairn-hills-2
+type: location
+parent: bf-cairn-hills
+shape: |
+  .
+  >. .
+   ..
+  > ..
+origin:
+  x: 25
+  y: 4

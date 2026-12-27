@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-w-study
+type: passage
+name: Secret door
+a: bf-w-hall
+b: bf-w-study
+nature: door
+side_a:
+  visibility: hidden
+  discovery:
+    skill: Intelligence (Investigation)
+    dc: 15
+  label: one of the carved panels

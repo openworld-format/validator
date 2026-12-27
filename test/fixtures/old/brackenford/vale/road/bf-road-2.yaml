@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-2
+type: location
+parent: bf-road
+description: Open pasture on both sides, stone walls running off from the road, sheep watching you go.
+ground: grassland
+shape: |
+  >__
+origin:
+  x: 3
+  y: 13

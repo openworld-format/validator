@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-inn-snug
+type: passage
+name: Curtain
+a: bf-inn-common
+b: bf-inn-snug
+nature: opening
+description: A heavy curtain, usually drawn.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-manor-stairfoot
+type: location
+name: Cellar stair
+parent: bf-manor
+level: cellar
+light: dark
+description: The foot of the stair, damp and cold, a lamp on a hook.
+contents:
+  - id: bf-manor-stair-lamp
+    type: fixture
+    name: Lamp on a hook
+    light:
+      source: lamp
+    description: A small oil lamp hung from an iron hook.
+shape: |
+  ..E...
+  C.B...
+  C....D
+  ....A.
+  ......
+legend:
+  A: bf-p-manor-stair-down
+  B: bf-manor-stair-lamp
+  C: bf-p-manor-wine
+  D: bf-p-manor-storeroom
+  E: bf-p-manor-vault
+origin:
+  x: 6
+  y: 9

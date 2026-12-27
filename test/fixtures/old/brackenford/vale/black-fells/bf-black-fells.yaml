@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-black-fells
+type: location
+name: The Black Fells
+parent: bf-vale
+group: true
+ground: peaks
+description: "The south-east rim of the vale: fell and scree under black peaks no one climbs."
+contents:
+  - id: bf-black-fells-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road

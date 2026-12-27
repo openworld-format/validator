@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-w-stope
+type: passage
+name: Stope edge
+a: bf-w-east-drift
+b: bf-w-stope
+nature: opening

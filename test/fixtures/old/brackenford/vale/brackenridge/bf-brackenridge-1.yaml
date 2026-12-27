@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-brackenridge-1
+type: location
+parent: bf-brackenridge
+shape: |
+  >....
+    ...
+  >  ..
+origin:
+  x: 16
+  y: 9

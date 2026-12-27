@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-cave-stair
+type: passage
+name: Cut stair
+a: bf-cave-dig
+b: bf-w-stairhead
+nature: stairs
+side_a:
+  direction: down
+side_b:
+  direction: up

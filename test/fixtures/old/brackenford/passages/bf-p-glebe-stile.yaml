@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-glebe-stile
+type: passage
+name: Stile
+a: bf-glebe
+b: bf-bee-garden
+nature: path
+side_a:
+  label: a stile
+side_b:
+  label: a stile

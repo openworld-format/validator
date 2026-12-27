@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-church-vestry
+type: location
+name: Vestry
+parent: bf-church
+description: Robes on pegs, a chest of candles, a shelf of hymn books.
+contents:
+  - id: bf-alms
+    type: loot
+    container: an alms box, padlocked
+    coins:
+      sp: 43
+      cp: 210
+shape: |
+  ..
+  BA
+  ..
+legend:
+  A: bf-p-church-vestry
+  B: bf-alms
+origin:
+  x: 0
+  y: 8

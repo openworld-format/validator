@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-house-pollard
+type: location
+name: The Pollards' house
+parent: bf-lane
+description: A crowded farmhouse with a muddy yard full of children, hens and a goat.
+contents:
+  - id: bf-pollards
+    type: npc
+    name: Ned and Mary Pollard
+    role: farmers
+    catalog: srd-5.2:commoner
+    attitude: friendly
+    goals: Their eldest, Jory, went to work in the hills and came back once, pale and silent, then left again.

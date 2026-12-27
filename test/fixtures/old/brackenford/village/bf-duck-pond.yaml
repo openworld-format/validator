@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-duck-pond
+type: location
+name: The duck pond
+parent: bf-village
+bounded: false
+ground: grassland
+description: |-
+  > [!read]
+  > A muddy pond fringed with reeds, a willow leaning over it, and a dozen ducks who clearly own the place.
+shape: |
+  A.~~~..
+  .~~~~..
+  .......
+legend:
+  A: bf-p-inn-yard-pond
+terrain:
+  "~": shallow-water
+origin:
+  x: 14
+  y: 0

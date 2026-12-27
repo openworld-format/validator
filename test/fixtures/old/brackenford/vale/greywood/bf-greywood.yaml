@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-greywood
+type: location
+name: The Greywood
+parent: bf-vale
+group: true
+ground: forest
+description: Old oak and holly, grey with lichen, crowding the south and east of the vale. The light comes down green and the ground is soft with a hundred years of leaves. In its heart the trees grow too close for anyone to pass.
+contents:
+  - id: bf-greywood-encounters
+    type: encounter-table
+    name: "Off the road: the Greywood"
+    from: bf-t-off-road

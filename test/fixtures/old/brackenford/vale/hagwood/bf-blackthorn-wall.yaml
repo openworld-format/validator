@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-blackthorn-wall
+type: location
+name: Blackthorn Wall
+parent: bf-hagwood
+description: Blackthorn and bramble grown into a wall of thorns twice a man's height.
+ground: deep-wood
+shape: |
+  ..
+  >..
+origin:
+  x: 26
+  y: 0

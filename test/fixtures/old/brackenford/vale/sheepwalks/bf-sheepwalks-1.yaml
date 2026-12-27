@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-sheepwalks-1
+type: location
+parent: bf-sheepwalks
+shape: |2
+     ..
+  >.....
+    ...
+  >    .
+origin:
+  x: 1
+  y: 14

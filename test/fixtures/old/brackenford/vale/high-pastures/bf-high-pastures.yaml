@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-high-pastures
+type: location
+name: High Pastures
+parent: bf-vale
+group: true
+ground: grassland
+description: Sheep-walk at the top of the vale, behind the western hills, where the flocks are brought up in summer and the larks never stop.
+contents:
+  - id: bf-high-pastures-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-chutes
+type: location
+name: Ore chutes
+parent: bf-caves-2
+description: "A chamber under a row of square holes in the roof: chutes from older workings above, choked with fallen ore. Rubble lies knee-deep."
+contents:
+  - id: bf-chute-rats
+    type: mob
+    name: Rats in the ore
+    creatures:
+      - name: Giant Rat
+        count: 6
+        catalog: srd-5.2:giant-rat
+    behavior: Nest in the fallen ore; pour out of the chutes when the rubble is disturbed.
+  - id: bf-chute-trap
+    type: trap
+    name: Hanging ore
+    trigger: noise or a blow under the chutes
+    detect:
+      skill: Wisdom (Perception)
+      dc: 13
+    save:
+      skill: Dexterity
+      dc: 13
+    effect: "A chute empties: 3d6 bludgeoning damage to everyone under it, half on a success."
+    armed: true
+shape: |
+  :::::::
+  ::C::::
+  A:::B::
+  A::::::
+  :::::::
+  :::::::
+legend:
+  A: bf-p-w-chutes
+  B: bf-chute-rats
+  C: bf-chute-trap
+terrain:
+  ":": difficult
+origin:
+  x: 31
+  y: 8

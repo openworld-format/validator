@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-collapse
+type: location
+name: Collapsed drift
+parent: bf-caves-2
+description: A drift where the roof came down. Rubble fills it, and under the rubble, boots.
+contents:
+  - id: bf-collapse-dead
+    type: mob
+    name: The buried
+    creatures:
+      - name: Zombie
+        count: 3
+        catalog: srd-5.2:zombie
+    behavior: Claw their way out of the rubble when anyone walks over it.
+shape: |
+  ::::::::
+  ::::B:::
+  ::::::::
+  ::AAA:::
+legend:
+  A: bf-p-w-collapse
+  B: bf-collapse-dead
+terrain:
+  ":": difficult
+origin:
+  x: 20
+  y: 0

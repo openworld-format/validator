@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-maidens-rise
+type: location
+name: Maidens' Rise
+parent: bf-eastern-pastures
+description: A low rise beyond the river where nine grey stones stand in a ring and nothing grazes.
+contents:
+  - id: bf-stones
+    type: fixture
+    name: The Nine Maidens
+    description: A ring of nine standing stones on a low rise, each leaning a little toward the centre.
+    interactions: At dawn, the shadow of the tallest stone points north, across the ruined winding house to the fells and the caves.
+shape: |
+  > A
+   ..
+  >...
+legend:
+  A: bf-stones
+origin:
+  x: 20
+  y: 5

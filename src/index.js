@@ -23,8 +23,12 @@ const typeCheck = (type) => {
   if (!byType.has(type)) byType.set(type, ajv.compile({ $ref: `world.schema.json#/$defs/${type}`, unevaluatedProperties: false }));
   return byType.get(type);
 };
+// the light of a location is a level or { day, night }: one message when it is neither
+const LIGHT_LEVELS = "must be one of bright, dim, dark, daylight";
+const LIGHT_OBJECT = "must be an object { source, bright, dim, unit, lit, fixed }";
+const oneLight = (lines) => lines.filter((l) => !(l.endsWith(`.light: ${LIGHT_OBJECT}`) && lines.includes(`${l.slice(0, -LIGHT_OBJECT.length)}${LIGHT_LEVELS}`)));
 // ajv's errors in a few words each, without the noise of the branches that were not taken
-const say = (errs, where) => [...new Set((errs || []).map((e) => {
+const say = (errs, where) => oneLight([...new Set((errs || []).map((e) => {
   const at = `${where}${e.instancePath}`.replace(/\//g, ".");
   if (e.keyword === "unevaluatedProperties" || e.keyword === "additionalProperties") return `${at}: unknown attribute "${e.params.unevaluatedProperty ?? e.params.additionalProperty}"`;
   // a light source: one message for the three ways it can lack its reach, and for a value that is no object
@@ -34,7 +38,7 @@ const say = (errs, where) => [...new Set((errs || []).map((e) => {
   if (e.keyword === "enum") return `${at}: must be one of ${e.params.allowedValues.join(", ")}`;
   if (e.keyword === "anyOf" || e.keyword === "oneOf" || e.keyword === "if") return null;
   return `${at} ${e.message}`;
-}).filter(Boolean))];
+}).filter(Boolean))]);
 
 /** schema errors of a whole world, one object at a time */
 function schemaErrors(world) {
