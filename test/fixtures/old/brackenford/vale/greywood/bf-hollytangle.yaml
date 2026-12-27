@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-hollytangle
+type: location
+name: Hollytangle
+parent: bf-greywood
+description: Holly trees so close their crowns touch, grey sheets of web strung between them.
+conditions:
+  - lightly obscured
+contents:
+  - id: bf-webbed-hollow
+    type: mob
+    name: Webbed hollow
+    from: bf-t-spiders
+    description: Grey sheets of web between the holly trees; something wrapped hangs in the middle.
+    contents:
+      - id: bf-web-cocoon
+        type: loot
+        container: a wrapped bundle in the web
+        items:
+          - name: Silvered shortsword
+            value: 110 gp
+            catalog: srd-5.2:shortsword
+          - name: Potion of Healing
+            catalog: srd-5.2:potion-of-healing
+shape: |
+  > ..
+    ..
+  >...
+   .A.
+  >...
+legend:
+  A: bf-webbed-hollow
+origin:
+  x: 11
+  y: 13

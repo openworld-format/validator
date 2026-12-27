@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-sheepwalks
+type: location
+name: The Sheepwalks
+parent: bf-vale
+group: true
+ground: grassland
+description: Wide sheep pasture in the south-west of the vale, cropped short around Old Wenna's fold.
+contents:
+  - id: bf-sheepwalks-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road

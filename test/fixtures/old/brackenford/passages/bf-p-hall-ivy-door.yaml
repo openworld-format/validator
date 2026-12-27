@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-hall-ivy-door
+type: passage
+name: Ivy door
+a: bf-hall-garden
+b: bf-manor-back
+nature: door
+description: An old servants' door, long out of use, its outer face lost under a curtain of ivy. From inside it is a plain door with a rusty bolt.
+side_a:
+  visibility: hidden
+  discovery:
+    skill: Wisdom (Perception)
+    dc: 14
+    note: or Intelligence (Investigation) DC 12 when searching the ivy
+  label: under the ivy on the back wall of the Hall
+side_b:
+  label: at the end of the back passage, behind a stack of firewood

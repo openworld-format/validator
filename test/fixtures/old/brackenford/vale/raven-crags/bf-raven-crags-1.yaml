@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-raven-crags-1
+type: location
+parent: bf-raven-crags
+shape: |
+  >..
+  .
+origin:
+  x: 26
+  y: 3

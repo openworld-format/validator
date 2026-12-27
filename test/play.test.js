@@ -137,3 +137,35 @@ test("the command line", () => {
     assert.equal(JSON.parse(j.stdout).warnings.length, 1);
   } finally { fs.rmSync(tmp, { recursive: true }); }
 });
+
+test("the actions of play 0.4: cause, ext, remove of a loot", () => {
+  const p = play();
+  p.play = "0.4";
+  p.characters[0].ext = { "l-auberge": { sheet: 12 } };
+  const at = p.log.findIndex((a) => a.do === "form") + 1;
+  p.log.splice(at, 0,
+    { do: "add-character", party: "company", character: "mira", name: "Mira", ext: { "l-auberge": { sheet: 7 } } },
+    { do: "wait", party: "company", minutes: 5, cause: { chain: "c1", by: "bf-cave-mouth" } },
+    { do: "remove", party: "company", object: "bf-guards-purse", cause: { chain: "c1", by: "bf-cave-mouth" }, note: "spent" });
+  assert.deepEqual(run(p).errors, []);
+  // a bad cause, a bad ext and an unknown key on remove are schema errors
+  const bad = (a) => { const q = play(); q.log.splice(at, 0, a); return run(q).errors; };
+  assert.ok(bad({ do: "wait", party: "company", minutes: 5, cause: { chain: "c1" } }).some((e) => e.startsWith("schema:") && e.includes('missing "by"')));
+  assert.ok(bad({ do: "remove", party: "company", object: "bf-guards-purse", cause: { chain: "c1", by: "x", why: "y" } }).some((e) => e.includes('unknown attribute "why"')));
+  assert.ok(bad({ do: "remove", party: "company", object: "bf-guards-purse", colour: "red" }).some((e) => e.includes('unknown attribute "colour"')));
+  assert.ok(bad({ do: "add-character", party: "company", character: "mira", name: "Mira", ext: { Bad: {} } }).some((e) => e.startsWith("schema:")));
+  // what is not a mob, an npc or a loot cannot be removed
+  const room = play();
+  room.log.splice(at, 0, { do: "remove", party: "company", object: "bf-cave-pool" });
+  assert.ok(run(room).errors.some((e) => e.startsWith("replay: ")), run(room).errors.join("\n"));
+});
+
+test("old plays of 0.2 and 0.1 still validate", () => {
+  assert.equal(play().play, "0.4"); // the spec's example
+  assert.deepEqual(run(play()), { errors: [], warnings: [] });
+  const old = JSON.parse(fs.readFileSync(path("old/brackenford.play.json"), "utf8")); // 0.2, with the deprecated characteristics
+  const oldBytes = fs.readFileSync(path("old/brackenford.owf"));
+  assert.equal(old.play, "0.2");
+  assert.deepEqual(run(old, JSON.parse(oldBytes), oldBytes), { errors: [], warnings: [] });
+  for (const v of ["0.1", "0.3"]) assert.deepEqual(run({ ...old, play: v }, JSON.parse(oldBytes), oldBytes).errors.filter((e) => e.startsWith("schema")), []);
+});

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-street
+type: location
+name: Main Street
+parent: bf-village
+bounded: false
+ground: paved
+description: A cobbled street, muddy at the edges, running east to west through the village. Houses lean over it on both sides.
+shape: |
+  I_____C____DD____________________E________________
+  P________________________________________________Q
+  _______FF_______G_______________HH________________
+legend:
+  C: bf-p-inn-door
+  D: bf-p-inn-stable-doors
+  E: bf-p-shop-door
+  F: bf-p-church-doors
+  G: bf-p-lychgate
+  H: bf-p-manor-gates
+  I: bf-p-inn-yard-gate
+  P: bf-p-village-road
+  Q: bf-p-village-road-east
+origin:
+  x: 0
+  y: 13

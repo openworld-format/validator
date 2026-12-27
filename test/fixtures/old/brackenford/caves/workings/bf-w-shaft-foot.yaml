@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-w-shaft-foot
+type: location
+name: Shaft foot
+parent: bf-caves-2
+description: |-
+  > [!read]
+  > A square chamber at the foot of a shaft. Far above, a square of daylight; around you, the wreck of a winch, coils of rotten rope and a cage smashed flat.
+contents:
+  - id: bf-shaft-winch
+    type: fixture
+    name: Wrecked winch
+    description: An iron winch, rusted solid, and a cage crushed flat by its own fall.
+    interactions: "The iron rungs set in the shaft wall are still there: climbing the 120 feet takes a DC 12 Strength (Athletics) check halfway up, where three rungs are missing."
+shape: |
+  ...A....
+  ........
+  ...C....
+  ....B...
+  ........
+  ........
+legend:
+  A: bf-p-w-long-drift
+  B: bf-shaft-winch
+  C: bf-p-shaft
+origin:
+  x: 26
+  y: 34

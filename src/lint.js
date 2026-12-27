@@ -1,14 +1,18 @@
 // The rules of SPEC.md §15.2 (errors) and §15.3 (warnings), on a whole world.
-import { readWorld, older, DMShape, BUILTIN_KINDS } from "openworld-core";
+import { readWorld, older, DMShape, BUILTIN_KINDS, checkStructure } from "openworld-core";
 
 // the versions this validator implements, and what each one added (§16.1)
-export const VERSIONS = ["0.18"];
+export const VERSIONS = ["0.19"];
 const SINCE = { document: "0.2" };
 const PARENT_SINCE = { mob: "0.3" }; // a parent type allowed later than its children
 const ATTR_SINCE = { terrain: "0.4", levels: "0.8", level: "0.8", entry: "0.9", site: "0.9", bounded: "0.10", ground: "0.10", group: "0.12", footprint: "0.12", length: "0.13", surface: "0.14", travel: "0.15", light: "0.15" };
 // attributes of 0.17 (rule 24): on an object, whatever its type; `attitude` is checked on its own
 const ATTR_017 = ["taken", "alive", "captured", "happened", "used"];
 const NEW_ATTITUDES = ["wary", "allied"];
+// what a game's copy may leave without a parent: an npc or a mob (from 0.17), a loot that is gone (from 0.19)
+const AT_LARGE = ["npc", "mob", "loot"];
+const atLarge = (o, version) => AT_LARGE.includes(o.type) && !(o.type === "loot" && older(version, "0.19"));
+const noParentWhy = (o) => o.type === "loot" ? ": a loot may be gone (no parent) only in a game's copy (world.game) from 0.19 (§5.3)" : AT_LARGE.includes(o.type) ? `: only a game's copy (world.game) has a ${o.type} at large (§5.3)` : "";
 const minutesOfDay = (t) => { const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(t); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }; // attributes added later
 
 export function lint(world, error, warn) {
@@ -18,6 +22,7 @@ export function lint(world, error, warn) {
   const raw = new Map();
   for (const o of world.objects) { if (raw.has(o.id)) error(`duplicate id ${o.id}`); raw.set(o.id, o); }
   const game = world.world?.game;
+  checkStructure(world, error, warn); // rules 26 to 29 and warning 11, in core
   // the attributes of 0.17 (§15.2 rule 24): not in a world that declares an earlier version
   if (older(world.version, "0.17")) {
     for (const k of ["day", "game"]) if (world.world?.[k] !== undefined) error(`world.${k} needs version 0.17, the world says ${world.version}`);
@@ -86,8 +91,8 @@ export function lint(world, error, warn) {
       }
     } else if (!o.parent) {
       if (o.type === "location") roots.push(o.id);
-      else if (game !== undefined && ["npc", "mob"].includes(o.type)) continue; // at large, in a game's copy (§5.3)
-      else error(`${o.id} has no parent${["npc", "mob"].includes(o.type) ? ": only a game's copy (world.game) has a mob or an npc at large (§5.3)" : ""}`);
+      else if (game !== undefined && atLarge(o, world.version)) continue; // at large (or gone), in a game's copy (§5.3)
+      else error(`${o.id} has no parent${noParentWhy(o)}`);
     } else if (p) {
       const ok = PARENTS[o.type] || PARENTS.other;
       if (!ok.includes(p.type)) error(`${o.id}: a ${o.type} cannot sit in a ${p.type}`);

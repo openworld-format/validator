@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-shop-hobb
+type: location
+name: Hobb's parlour
+parent: bf-shop
+description: A tiny parlour with a fire, an armchair and a cage with a talking jackdaw.
+contents:
+  - id: bf-jackdaw
+    type: fixture
+    name: Pip the jackdaw
+    description: A jackdaw in a wicker cage.
+    interactions: 'Repeats the last thing said in the room, and sometimes one thing said long ago: "Down the stair, down the stair."'
+shape: |
+  ..B
+  ...
+  .A.
+legend:
+  A: bf-p-shop-hobb
+  B: bf-jackdaw
+origin:
+  x: 4
+  y: 0

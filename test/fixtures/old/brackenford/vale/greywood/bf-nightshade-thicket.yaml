@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-nightshade-thicket
+type: location
+name: Nightshade Thicket
+parent: bf-greywood
+description: Yew and holly as dark as a cellar, where no bird sings.
+ground: deep-wood
+shape: |
+  ..
+  >
+origin:
+  x: 8
+  y: 6

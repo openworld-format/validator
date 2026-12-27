@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-fernside-1
+type: location
+parent: bf-fernside
+shape: |
+  >    .
+  . ...
+  >....
+   .
+origin:
+  x: 6
+  y: 1

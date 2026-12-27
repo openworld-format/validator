@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-manor-gates
+type: passage
+name: Iron gates
+a: bf-street
+b: bf-manor-forecourt
+nature: gate
+closure: open
+description: Wrought-iron gates with a green boar on each; shut at sunset.

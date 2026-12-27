@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-wennas-fold
+type: location
+name: Wenna's Fold
+parent: bf-sheepwalks
+description: Sheep-cropped turf around a shepherd's hut and a fold of drystone walls. Three dogs come out to look at you.
+contents:
+  - id: bf-wenna
+    type: npc
+    name: Old Wenna
+    role: shepherd
+    catalog: srd-5.2:commoner
+    attitude: friendly
+    description: A small, weathered woman in a sheepskin coat, with a crook taller than herself and three black-and-white dogs.
+    personality: Talks to her dogs more than to people. Knows every hex of the vale and every rumour in it.
+    goals: Keep her flock out of the brake, where things have been taking sheep.
+    contents:
+      - id: bf-wenna-hut
+        type: fixture
+        name: Wenna's hut
+        description: A turf-roofed hut with a fold of drystone walls. A pot of mutton stew is always on.
+shape: |
+  > ..
+   .A
+  >...
+legend:
+  A: bf-wenna
+origin:
+  x: 5
+  y: 11

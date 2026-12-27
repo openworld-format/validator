@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-10
+type: location
+parent: bf-road
+description: On the far bank the road runs over open pasture, a broken wall beside it.
+ground: grassland
+shape: |
+  ____
+  >
+origin:
+  x: 17
+  y: 8

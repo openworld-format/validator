@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-11
+type: location
+parent: bf-road
+description: The road swings south round the foot of the hills, between hedges, dusty in summer.
+ground: grassland
+shape: |
+  _
+  >_
+   _
+  > _
+origin:
+  x: 21
+  y: 8

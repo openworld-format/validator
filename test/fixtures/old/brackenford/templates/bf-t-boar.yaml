@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-t-boar
+type: mob
+name: Wild boar
+creatures:
+  - name: Boar
+    catalog: srd-5.2:boar
+behavior: Charges anything that comes between it and its sounder.
+template: true

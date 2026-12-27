@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-tuskers-wallow
+type: location
+name: Tusker's Wallow
+parent: bf-bracken-brake
+description: Churned mud and flattened bracken around a wallow. The bark of the birches is scored at the height of a man's hip.
+contents:
+  - id: bf-boar
+    type: mob
+    name: Old Tusker
+    from: bf-t-boar
+    description: A huge grey boar with a torn ear, known to every farmer in the vale.
+shape: |
+  >.
+  .A
+  > .
+   ..
+  > ..
+    .
+legend:
+  A: bf-boar
+origin:
+  x: 7
+  y: 9

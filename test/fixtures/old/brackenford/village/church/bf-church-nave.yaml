@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-church-nave
+type: location
+name: Nave
+parent: bf-church
+description: |-
+  > [!read]
+  > Rows of worn benches face an archway and the altar beyond. Light falls through a round window of yellow glass, so the chapel always seems to be at sunrise.
+shape: |
+  ....AA....
+  ..........
+  ..........
+  .........D
+  ..........
+  ..........
+  ..........
+  ...BBBB.C.
+legend:
+  A: bf-p-church-doors
+  B: bf-p-church-arch
+  C: bf-p-church-tower
+  D: bf-p-church-yard-door
+origin:
+  x: 0
+  y: 0

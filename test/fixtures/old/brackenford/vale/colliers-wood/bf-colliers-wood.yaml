@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-colliers-wood
+type: location
+name: Collier's Wood
+parent: bf-vale
+group: true
+ground: forest
+description: A strip of oak along the road in the west, coppiced by the charcoal burners for as long as anyone remembers.
+contents:
+  - id: bf-colliers-wood-encounters
+    type: encounter-table
+    name: "Off the road: the woods"
+    from: bf-t-off-road

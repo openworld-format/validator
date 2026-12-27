@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-church-apse
+type: location
+name: Sanctuary
+parent: bf-church
+description: A raised apse with a stone altar, a brass sun on the wall and candles in iron stands.
+contents:
+  - id: bf-ilsabet
+    type: npc
+    name: Mother Ilsabet
+    role: priest of the Dawn
+    catalog: srd-5.2:priest
+    attitude: friendly
+    description: A tall old woman with a sunburst pendant and a limp.
+    personality: Patient, dry-humoured, stubborn as stone.
+    goals: Bury the miners whose bodies were never brought home.
+  - id: bf-church-service
+    type: service
+    name: The Dawn's blessings
+    offers:
+      - name: Cure Wounds (a donation)
+        price: 10 gp
+      - name: Lesser Restoration
+        price: 40 gp
+      - name: Holy water (flask)
+        price: 25 gp
+        catalog: srd-5.2:holy-water
+  - id: bf-altar
+    type: fixture
+    name: Altar of the Dawn
+    description: A block of white stone carved with waves.
+shape: |
+  .AAAA.
+  B.C...
+  ..DD..
+legend:
+  A: bf-p-church-arch
+  B: bf-p-church-vestry
+  C: bf-ilsabet
+  D: bf-altar
+origin:
+  x: 2
+  y: 8

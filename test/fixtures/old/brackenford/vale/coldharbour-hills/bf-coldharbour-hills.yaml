@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-coldharbour-hills
+type: location
+name: Coldharbour Hills
+parent: bf-vale
+group: true
+ground: hills
+description: Low hills in the south-west corner, with copses and bracken in their folds.
+contents:
+  - id: bf-coldharbour-hills-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road

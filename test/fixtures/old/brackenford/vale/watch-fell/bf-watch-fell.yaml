@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-watch-fell
+type: location
+name: Watch Fell
+parent: bf-vale
+group: true
+ground: mountains
+description: A high fell at the west end of the vale, with Tower Hill on its shoulder above the road.
+contents:
+  - id: bf-watch-fell-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road

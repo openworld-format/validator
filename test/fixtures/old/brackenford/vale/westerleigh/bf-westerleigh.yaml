@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-westerleigh
+type: location
+name: Westerleigh
+parent: bf-vale
+group: true
+ground: grassland
+description: Pasture and old ploughland along the western edge of the vale, where the road comes in.
+contents:
+  - id: bf-westerleigh-encounters
+    type: encounter-table
+    name: "Off the road: the open vale"
+    from: bf-t-off-road

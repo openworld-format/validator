@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-harrow-hills-1
+type: location
+parent: bf-harrow-hills
+shape: |
+  ...
+  >..
+origin:
+  x: 8
+  y: 0

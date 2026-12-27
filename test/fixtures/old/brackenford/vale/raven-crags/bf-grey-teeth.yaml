@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-grey-teeth
+type: location
+name: The Grey Teeth
+parent: bf-raven-crags
+description: Sheer pinnacles of grey rock. No path goes up them.
+ground: peaks
+shape: |2
+   .
+  >.
+origin:
+  x: 26
+  y: 4

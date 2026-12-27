@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-road-12
+type: location
+parent: bf-road
+description: A grassy stretch of road with a stone post at the verge.
+ground: grassland
+contents:
+  - id: bf-milestone
+    type: fixture
+    name: Milestone
+    description: "A stone post: BRACKENFORD III on one face, a weathered sun on the other."
+shape: |
+  ___
+  >  _
+origin:
+  x: 23
+  y: 10

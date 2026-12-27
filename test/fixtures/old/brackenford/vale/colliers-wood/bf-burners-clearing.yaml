@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-burners-clearing
+type: location
+name: Burners' Clearing
+parent: bf-colliers-wood
+description: A clearing of stumps and turf mounds under the oaks, the air blue with charcoal smoke.
+conditions:
+  - lightly obscured
+contents:
+  - id: bf-charcoal
+    type: npc
+    name: The charcoal burners
+    role: woodcutters
+    catalog: srd-5.2:commoner
+    attitude: neutral
+    description: A family of four around a smoking turf mound, black to the elbows.
+    goals: Sell charcoal at the shop and be left alone. They have heard digging under the hills at night.
+shape: |2
+    .
+  >.A
+   .
+legend:
+  A: bf-charcoal
+origin:
+  x: 2
+  y: 6

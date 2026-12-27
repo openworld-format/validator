@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-harrow-hills
+type: location
+name: The Harrow Hills
+parent: bf-vale
+group: true
+ground: hills
+description: Grassy hills along the north of the vale, between the brake and the fells, crossed by sheep paths going everywhere.
+contents:
+  - id: bf-harrow-hills-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road

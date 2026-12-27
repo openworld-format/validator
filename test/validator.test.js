@@ -60,7 +60,7 @@ const good = {
 
 for (const [name, doc] of Object.entries(good)) test(`schema accepts: ${name}`, () => assert.deepEqual(validateFile(doc), []));
 
-const world = (objects, version = "0.18") => ({ format: "openworld", version, world: { title: "t" }, objects });
+const world = (objects, version = "0.19") => ({ format: "openworld", version, world: { title: "t" }, objects });
 const room = { id: "r", type: "location" };
 
 test("a correct world", () => {
@@ -85,7 +85,7 @@ test("stairs against a wall may go down (0.6)", () => {
 });
 
 test("an older version is reported", () => {
-  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.18")));
+  assert.ok(validate(world([room], "0.6")).warnings.some((w) => w.includes("implements 0.19")));
 });
 
 test("the example world, as an .owf file and as a YAML folder", () => {
@@ -209,7 +209,7 @@ test("unbounded places (0.10): reached from neighbour to neighbour", () => {
 });
 
 test("kinds of ground (0.11)", () => {
-  const w = (kinds, objects, version = "0.18") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
+  const w = (kinds, objects, version = "0.19") => ({ format: "openworld", version, world: { title: "t", kinds }, objects });
   const root = (extra) => ({ id: "root", type: "location", name: "Root", ...extra });
   const ok = validate(w({ "ice-shelf": { name: "Ice shelf", moves: "difficult", color: "#dfeef5" }, forest: { moves: "impassable" } },
     [root({ ground: "ice-shelf" }), { id: "wood", type: "location", name: "Wood", parent: "root", ground: "forest" }]));
@@ -312,15 +312,26 @@ test("encounters on a journey (0.15)", () => {
   assert.deepEqual(run([table("t", { hours: 4 }), { ...table("u", { hours: 4 }), parent: "r2" }, { id: "r2", type: "location", name: "R2", parent: "root" }]).warnings, [], "tables in two places");
   // an older version
   assert.ok(errs([table("t", { hours: 4 })], "0.14").some((e) => e.includes("t: travel needs version 0.15, the world says 0.14")));
-  assert.ok(validate(world([root], "0.14")).warnings.some((w) => w.includes("implements 0.18")));
+  assert.ok(validate(world([root], "0.14")).warnings.some((w) => w.includes("implements 0.19")));
 });
 
-test("the examples of 0.18", () => {
+const example = (f) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}.owf`, import.meta.url), "utf8"));
+
+test("the crypt validates clean (0.19)", () => {
+  const owf = example("crypt");
+  assert.equal(owf.version, "0.19");
+  assert.deepEqual(validate(owf), { errors: [], warnings: [] });
+});
+
+test("the other examples are at 0.19 too", () => {
   for (const f of ["brackenford", "morgansfort"]) {
-    const owf = JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}.owf`, import.meta.url), "utf8"));
-    assert.equal(owf.version, "0.18");
+    const owf = example(f);
+    assert.equal(owf.version, "0.19");
     assert.deepEqual(validate(owf), { errors: [], warnings: [] }, f);
   }
+  // the 0.18 versions are kept: no error, and the version warning
+  const old = JSON.parse(fs.readFileSync(new URL("./fixtures/old/brackenford.owf", import.meta.url), "utf8"));
+  assert.deepEqual(validate(old), { errors: [], warnings: ["version 0.18: this checker implements 0.19"] });
 });
 
 test("light (0.15)", () => {
@@ -427,7 +438,11 @@ test("a game's copy (0.17, rule 23 and rule 3)", () => {
   assert.deepEqual(validate(w([root, goblin, { id: "n", type: "npc", name: "N" }], game())), { errors: [], warnings: [] });
   const e = validate(w([root, goblin])).errors;
   assert.ok(e.some((x) => x.startsWith("g has no parent")), e.join("\n"));
-  assert.ok(validate(w([root, { id: "l", type: "loot", items: [{ name: "x" }] }], game())).errors.some((x) => x === "l has no parent"));
+  // a loot that is gone (rules 3 and 23, from 0.19): in a game's copy, never in a world as prepared
+  const gone = { id: "l", type: "loot", items: [{ name: "x" }] };
+  assert.deepEqual(validate(w([root, gone], game())), { errors: [], warnings: [] });
+  assert.ok(validate(w([root, gone])).errors.some((x) => x.startsWith("l has no parent")));
+  assert.ok(validate({ ...w([root, gone], game()), version: "0.18" }).errors.some((x) => x.startsWith("l has no parent")));
   // game on a location, a bad hash
   assert.ok(validate(w([{ ...root, game: game() }])).errors.some((x) => x.includes("r: game belongs on the world, not on a location")));
   assert.ok(validate(w([root], game({ title: "t", version: "0.17", sha256: "ABC" }))).errors.some((x) => x.includes("world.game.of.sha256 is 64 lowercase hexadecimal digits")));
@@ -482,4 +497,33 @@ test("used entries of a sequence table (0.17, rule 24)", () => {
   const tpl = { id: "tpl", type: "encounter-table", template: true, mode: "sequence", entries: [{ text: "a" }, { text: "b" }] };
   assert.deepEqual(errs([tpl, { id: "t", type: "encounter-table", parent: "r", from: "tpl", used: [1] }]), []);
   assert.ok(errs([tpl, { id: "t", type: "encounter-table", parent: "r", from: "tpl", used: [2] }]).some((e) => e.includes("t.used: index 2 is out of range")));
+});
+
+// rules 26 to 29 and warning 11 are core's `checkStructure`, called by `lint`; one failing world each
+test("the structure of 0.19 (rules 26 to 29, warning 11)", () => {
+  const crypt = () => example("crypt");
+  const change = (id, f, version) => { const w = crypt(); f(w.objects.find((o) => o.id === id)); if (version) w.version = version; return validate(w); };
+  const has = (r, part) => assert.ok(r.errors.some((e) => e.includes(part)), `${part}: ${r.errors.join(" | ")}`);
+  // 26: the structure of 0.19 under an older version
+  has(change("crypt-groan", () => {}, "0.18"), "crypt-groan: uses the structure of 0.19 under version 0.18");
+  // 27: ids and types of what a condition, an effect, a trigger and a target name
+  has(change("crypt-groan", (o) => { o.if = { first_visit: "nowhere" }; }), "nowhere, which does not exist");
+  has(change("crypt-groan", (o) => { o.then = [{ do: "open", passage: "ogre" }]; }), "ogre, a mob, where a passage is needed");
+  // 28: an attribute that the type of the object does not have
+  has(change("crypt-groan", (o) => { o.if = { object: "brazier", alive: false }; }), "brazier is a fixture, which has no alive");
+  const again = crypt();
+  again.objects.find((o) => o.id === "altars-curse").repeat = "each";
+  again.objects.find((o) => o.id === "crypt-groan").if = { object: "altars-curse", happened: true };
+  has(validate(again), "altars-curse can happen again");
+  // 29: a fail without a check, a target outside the place, an action named twice
+  has(change("crypt-groan", (o) => { o.fail = [{ do: "show", text: "x" }]; }), "a fail without a check");
+  has(change("hall", (o) => { o.on.listen[0].target = "vault"; }), "is not in the place");
+  has(change("lever", (o) => { o.actions.push({ ...o.actions[0] }); }), "two actions named Pull the lever");
+  // warning 11: an effect that can never apply
+  const w = crypt();
+  w.objects.find((o) => o.id === "ossuary-arch").nature = "opening";
+  w.objects.find((o) => o.id === "crypt-groan").then = [{ do: "close", passage: "ossuary-arch" }];
+  const r = validate(w);
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some((x) => x.startsWith("crypt-groan:")), r.warnings.join(" | "));
 });

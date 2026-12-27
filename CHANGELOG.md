@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.0 — 2026-12-27
+
+Implements OWF 0.19 and play 0.4.0 (PLAY.md). Needs openworld-core 0.16.
+
+- Rules 26 to 29 and warning 11 are core's `checkStructure`, called by `lint`: the structure of 0.19 and the object form of `light` under an older version, ids and types of conditions, effects, triggers and targets, attributes that fit, `fail` next to a `check`, targets in the place, unique action names, an effect that can never apply.
+- Rules 3 and 23: a `loot` with no parent (one that is gone, after a `remove`) is allowed only in a game's copy, and only from 0.19; a world as prepared, or a copy of 0.18 or before, gets "has no parent". The message names what a copy may leave at large.
+- Play files of 0.4: `cause` on any action, `ext` on `add-character` and `remove` of a loot are checked against `play.schema.json` (copied from the spec) and replayed with core. Plays of 0.3, 0.2 and 0.1 are still accepted.
+- The light of a location that is neither a level nor `{ day, night }` gets one message, not two.
+- 0.19 is the version this checker implements; a world declaring another gets the warning. The fixtures are the spec's 0.19 examples (brackenford, morgansfort, crypt), which validate clean; the 0.18 ones are kept in `test/fixtures/old`.
+
 ## 0.13.0 — 2026-12-25
 
 Implements play 0.3.0 (PLAY.md). Needs openworld-core 0.15. The format stays 0.18.

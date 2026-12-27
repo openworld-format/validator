@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-shop-floor
+type: location
+name: Shop floor
+parent: bf-shop
+description: Shelves to the ceiling, a counter with brass scales, and a smell of tallow and leather.
+contents:
+  - id: bf-hobb
+    type: npc
+    name: Hobb Teasel
+    role: shopkeeper
+    catalog: srd-5.2:commoner
+    attitude: friendly
+    description: A small man with spectacles on a ribbon and ink on his fingers.
+    personality: Haggles for the joy of it.
+    goals: Sell the crate of picks and lanterns Master Orr ordered and never collected.
+  - id: bf-shop-service
+    type: service
+    name: Sundries
+    hours: dawn to dusk
+    offers:
+      - name: Rope, hempen (50 ft)
+        price: 1 gp
+        catalog: srd-5.2:rope
+      - name: Torch
+        price: 1 cp
+        catalog: srd-5.2:torch
+      - name: Lantern, hooded
+        price: 5 gp
+        catalog: srd-5.2:lantern-hooded
+      - name: Oil (flask)
+        price: 1 sp
+        catalog: srd-5.2:oil
+      - name: Rations (1 day)
+        price: 5 sp
+        catalog: srd-5.2:rations
+      - name: Crowbar
+        price: 2 gp
+        catalog: srd-5.2:crowbar
+      - name: Potion of Healing
+        price: 50 gp
+        catalog: srd-5.2:potion-of-healing
+shape: |
+  .B.D.C.
+  .......
+  .......
+  ...A...
+legend:
+  A: bf-p-shop-door
+  B: bf-p-shop-store
+  C: bf-p-shop-hobb
+  D: bf-hobb
+origin:
+  x: 0
+  y: 3

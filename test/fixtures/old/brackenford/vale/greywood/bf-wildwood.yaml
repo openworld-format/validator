@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-wildwood
+type: location
+name: The Wildwood
+parent: bf-greywood
+description: Trees no axe has touched, roots knotted over boulders. The woodcutters' marks stop at its edge.
+ground: deep-wood
+shape: |
+  >..
+   ..
+  > .
+origin:
+  x: 19
+  y: 13

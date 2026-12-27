@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/file.schema.json
+id: bf-p-midden-hall-garden
+type: passage
+name: Garden gate
+a: bf-midden-lane
+b: bf-hall-garden
+nature: gate
+closure: locked
+lock:
+  skill: Dexterity (Thieves' Tools)
+  dc: 13
+key:
+  - bf-steward-keys
+description: A green-painted door in the Hall's garden wall.

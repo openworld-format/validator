@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schema/file.schema.json
+id: bf-south-fells
+type: location
+name: The South Fells
+parent: bf-vale
+group: true
+ground: mountains
+description: Bare fells along the southern rim of the vale, and above them peaks no one climbs.
+contents:
+  - id: bf-south-fells-encounters
+    type: encounter-table
+    name: "Off the road: the hills"
+    from: bf-t-off-road
